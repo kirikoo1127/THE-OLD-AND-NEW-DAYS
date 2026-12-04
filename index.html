@@ -221,6 +221,11 @@ table tr:nth-child(even) td{background:#fcfcfd}
 .esttag{font-style:normal;font-size:10.5px;color:#8a929c;margin-left:6px;border-left:1px solid #dfe2e7;padding-left:6px}
 .estnote{color:#4c5561;background:#f7f8fa;border:1px dashed #d9dde3;border-radius:4px;padding:2px 7px;display:inline-block;line-height:1.7}
 nav a{border-radius:4px}
+.cmp-sub{margin:14px 0 6px;font-size:13px;font-weight:700;color:#2b2b2b;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.cmp-sub em{font-style:normal;font-weight:400;font-size:12px;color:#8a8a8a}
+#cmpClassTable tr.dep td:first-child span{color:#4a4a4a}
+.depmark{font-style:normal;font-size:10px;padding:1px 5px;border-radius:3px;background:#f3e8c8;color:#8a6d1f;margin-left:4px;vertical-align:1px}
+.cmp-empty td{padding:12px 14px;color:#9a9a9a;font-size:12.5px}
 </style>
 </head>
 <body>
@@ -276,9 +281,14 @@ nav a{border-radius:4px}
   </section>
 
   <section class="block" id="multiWrap" style="display:none">
-    <h2 class="sec">多方案横向对比 <span class="n">只比合计，绿底＝该项最高</span></h2>
+    <h2 class="sec">多方案横向对比 <span class="n">绿底＝该项最高；通用与职业限定分开比，两块相加才是总值</span></h2>
+    <div class="cmp-sub">通用效果 <em>换职业照样生效，比的是真实收益</em></div>
     <div class="tbl-wrap" style="max-height:none">
       <table id="cmpTable"></table>
+    </div>
+    <div class="cmp-sub">职业限定效果 <em>只在本职业成立；技能等级折算和技能伤害都在这里，玩别的职业这块直接归零</em></div>
+    <div class="tbl-wrap" style="max-height:none">
+      <table id="cmpClassTable"></table>
     </div>
   </section>
 
@@ -1116,55 +1126,87 @@ function renderSkill(){
 function renderMulti(){
   if(state.loadouts.length<2) return;
   const res = state.loadouts.map(compute);
-  const tbl = document.getElementById('cmpTable');
-  let html = '<thead><tr><th>指标</th>';
-  state.loadouts.forEach((lo,i)=>{
-    html += '<th>'+'ABC'[i]+' · '+esc(lo.name||('方案'+'ABC'[i]))+(i===state.active?' <span class="curdot">当前</span>':'')+'</th>';
-  });
-  html += '</tr></thead><tbody>';
 
-  const active = {};
-  STATS.forEach(s=>{ if(s.k && res.some(r=>(r.total[s.k]||0)!==0)) active[s.k]=1; });
+  // 通用 = 固定值 + 固定联动；职业限定 = 技能等级折算 + 等级联动
+  const gen = res.map(r=>mergeTotals(r.base, r.combo));
+  const cla = res.map(r=>mergeTotals(r.scaledEff||{}, r.comboCls||{}));
 
-  STATS.forEach(row=>{
-    if(row.g && !row.k){
-      const vis = STATS.filter(s=>s.k && s.g===row.g && active[s.k]);
-      if(!vis.length) return;
-      html += '<tr class="grp"><td colspan="'+(state.loadouts.length+1)+'"><span>'+row.g+'</span></td></tr>';
-      return;
-    }
-    if(!active[row.k]) return;
-    const vals = res.map(r=>r.total[row.k]||0);
+  const head = (label)=>{
+    let s = '<thead><tr><th>'+label+'</th>';
+    state.loadouts.forEach((lo,i)=>{
+      s += '<th>'+'ABC'[i]+' · '+esc(lo.name||('方案'+'ABC'[i]))+(i===state.active?' <span class="curdot">当前</span>':'')+'</th>';
+    });
+    return s+'</tr></thead><tbody>';
+  };
+  const rowOf = (label, k, vals, dep)=>{
     const max = Math.max.apply(null, vals);
     const uniq = new Set(vals.map(v=>Math.round(v*1000))).size>1;
-    html += '<tr><td><span>'+row.l+'</span></td>';
+    let s = '<tr'+(dep?' class="dep"':'')+'><td><span>'+label+(dep?' <i class="depmark">技能</i>':'')+'</span></td>';
     vals.forEach(v=>{
       const best = uniq && v!==0 && Math.abs(v-max)<1e-9;
-      html += '<td class="num '+(best?'best':(v===0?'zero':''))+'"><span>'+(v===0?'—':fmt(row.k,v))+'</span></td>';
+      s += '<td class="num '+(best?'best':(v===0?'zero':''))+'"><span>'+(v===0?'—':fmt(k,v))+'</span></td>';
     });
-    html += '</tr>';
+    return s+'</tr>';
+  };
+  const emptyRow = (txt)=>'<tr><td colspan="'+(state.loadouts.length+1)+'" class="cmp-empty"><span>'+txt+'</span></td></tr>';
+
+  /* ---- 通用 ---- */
+  const actGen = {};
+  STATS.forEach(s=>{ if(s.k && gen.some(v=>(v[s.k]||0)!==0)) actGen[s.k]=1; });
+  let g = head('指标');
+  let anyG = false;
+  STATS.forEach(row=>{
+    if(row.g && !row.k){
+      const vis = STATS.filter(s=>s.k && s.g===row.g && actGen[s.k]);
+      if(!vis.length) return;
+      g += '<tr class="grp"><td colspan="'+(state.loadouts.length+1)+'"><span>'+row.g+'</span></td></tr>';
+      return;
+    }
+    if(!actGen[row.k]) return;
+    anyG = true;
+    g += rowOf(row.l, row.k, gen.map(v=>v[row.k]||0));
+  });
+  if(!anyG) g += emptyRow('本方案没有任何通用加成，全靠职业技能撑');
+  document.getElementById('cmpTable').innerHTML = g+'</tbody>';
+
+  /* ---- 职业限定 ---- */
+  const actCls = {};
+  STATS.forEach(s=>{ if(s.k && cla.some(v=>(v[s.k]||0)!==0)) actCls[s.k]=1; });
+  let c = head('指标');
+  let anyC = false;
+  STATS.forEach(row=>{
+    if(row.g && !row.k){
+      const vis = STATS.filter(s=>s.k && s.g===row.g && actCls[s.k]);
+      if(!vis.length) return;
+      c += '<tr class="grp"><td colspan="'+(state.loadouts.length+1)+'"><span>'+row.g+'</span></td></tr>';
+      return;
+    }
+    if(!actCls[row.k]) return;
+    anyC = true;
+    c += rowOf(row.l, row.k, cla.map(v=>v[row.k]||0), true);
   });
 
-  // 技能伤害（合计）
   const skillSet = {};
   res.forEach(r=>{ Object.keys(r.total.技能||{}).forEach(k=>{ skillSet[k]=1; }); });
   const sList = Object.keys(skillSet).sort();
   if(sList.length){
-    html += '<tr class="grp"><td colspan="'+(state.loadouts.length+1)+'"><span>技能伤害 · '+sList.length+' 项</span></td></tr>';
+    c += '<tr class="grp"><td colspan="'+(state.loadouts.length+1)+'"><span>技能伤害 · '+sList.length+' 项</span></td></tr>';
     sList.forEach(name=>{
       const vals = res.map(r=>(r.total.技能 && r.total.技能[name])||0);
       const max = Math.max.apply(null, vals);
       const uniq = new Set(vals.map(v=>Math.round(v*1000))).size>1;
-      html += '<tr><td><span>'+esc(name)+'</span></td>';
+      c += '<tr class="dep"><td><span>'+esc(name)+' <i class="depmark">技能</i></span></td>';
       vals.forEach(v=>{
         const best = uniq && v!==0 && Math.abs(v-max)<1e-9;
-        html += '<td class="num '+(best?'best':(v===0?'zero':''))+'"><span>'+(v===0?'—':'+'+Math.round(v*100)/100+'%')+'</span></td>';
+        c += '<td class="num '+(best?'best':(v===0?'zero':''))+'"><span>'+(v===0?'—':'+'+Math.round(v*100)/100+'%')+'</span></td>';
       });
-      html += '</tr>';
+      c += '</tr>';
     });
+    anyC = true;
   }
-  html += '</tbody>';
-  tbl.innerHTML = html;
+
+  if(!anyC) c += emptyRow('本方案没有职业限定加成');
+  document.getElementById('cmpClassTable').innerHTML = c+'</tbody>';
 }
 
 function renderAll(){
