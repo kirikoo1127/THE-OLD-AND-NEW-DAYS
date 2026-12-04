@@ -214,6 +214,8 @@ select{max-width:100%}
 table th{background:#f7f8fa;color:#4a515b;font-weight:600;border-bottom:1px solid var(--line)}
 table tr:nth-child(even) td{background:#fcfcfd}
 .chip.est{background:#f5f6f8;color:#3a4553;border:1px dashed #c9ced6}
+.num.estn span{color:#4c5561}
+.esttag{font-style:normal;font-size:10.5px;color:#8a929c;margin-left:6px;border-left:1px solid #dfe2e7;padding-left:6px}
 .estnote{color:#4c5561;background:#f7f8fa;border:1px dashed #d9dde3;border-radius:4px;padding:2px 7px;display:inline-block;line-height:1.7}
 nav a{border-radius:4px}
 </style>
@@ -237,7 +239,7 @@ nav a{border-radius:4px}
 <div id="view-cmp" class="view on">
 
   <div class="hint">
-    <b>怎么用：</b>左边选五个部位，右边马上给出「这颗石自己干什么」和「它跟谁联动」；下面的总体效果拆成 <b>直接生效</b> 与 <b>联动生效</b> 两栏，套装加成不会被混进单品数值里。
+    <b>怎么用：</b>左边选五个部位，右边马上给出「这颗石自己干什么」和「它跟谁联动」；下面的总体效果拆成 <b>直接生效</b> / <b>满级折算</b> / <b>联动生效</b> 三栏，套装加成不会被混进单品数值里。
     默认只显示一个方案，要横向比才点 <b>＋ 新增方案</b>。
     双重槽是披肩第二槽专用，只有 15 种；石名后缀 (头上)(头中)(头下)(披肩)(双重) 是同一颗石的不同部位版本，效果不同。
   </div>
@@ -254,7 +256,7 @@ nav a{border-radius:4px}
   </div>
 
   <section class="block">
-    <h2 class="sec">总体效果 <span class="n">左＝五个部位自身的固定数值；右＝凑齐套装/联动后才出现的加成</span></h2>
+    <h2 class="sec">总体效果 <span class="n">左＝五个部位自身的固定数值；中＝「每+N级」按技能满级折算；右＝凑齐套装/联动后才出现的加成</span></h2>
     <div class="tbl-wrap" style="max-height:none">
       <table id="sumTable"></table>
     </div>
@@ -667,7 +669,7 @@ function mergeTotals(a, b){
   M[src].pairs.push({slot:slot, name:name, label:skill+' Lv'+lv+' 满级折算', note:'Lv'+lv+' 满级折算', eff:eff});
 });
 function compute(lo){
-  const base = {}, combo = {};
+  const base = {}, combo = {}, scaledEff = {};
   const scaled = [];
   const combos = [], pend = [], textOnly = [];
   const get = k => lo.slots[k] || '';
@@ -677,7 +679,7 @@ function compute(lo){
     const m = M[n] || {};
     if(!m.base && !SM[n] && (!m.pairs || !m.pairs.length)){ if(textOnly.indexOf(n)<0) textOnly.push(n); return; }
     if(m.base) addEff(base, m.base);
-    if(SM[n]){ addEff(base, SM[n].e); scaled.push({slot:k,name:n,text:SM[n].t,eff:SM[n].e}); }
+    if(SM[n]){ addEff(scaledEff, SM[n].e); scaled.push({slot:k,name:n,text:SM[n].t,eff:SM[n].e}); }
     if(!m.base && !SM[n] && (!m.pairs || !m.pairs.length)){ if(textOnly.indexOf(n)<0) textOnly.push(n); }
   });
 
@@ -705,7 +707,8 @@ function compute(lo){
     });
   });
 
-  return {base, combo, total:mergeTotals(base, combo), combos, pend, textOnly, scaled};
+  const total = mergeTotals(mergeTotals(base, scaledEff), combo);
+  return {base, scaledEff:scaledEff, combo, total:total, combos, pend, textOnly, scaled};
 }
 
 /* ===== 格式化 ===== */
@@ -923,8 +926,10 @@ function renderDetail(){
       h += '<div class="det-name"><span>'+esc(n)+'</span>'
          + '<span class="part-tag '+sl.part+'">'+sl.part+'</span>'
          + (info? (info.b.length? '<span class="boxnum">首见箱 '+info.b[0]+'</span>' : '<span class="boxnum">官方库补录</span>') : '') + '</div>';
-      if(own) h += '<div class="chiprow"><span class="clab">自身</span><span class="chip base">'+own+'</span></div>';
-      if(SM[n]) h += '<div class="chiprow"><span class="clab">满级</span><span class="chip est">'+effText(SM[n].e)+'（'+SM[n].t+' 满级折算）</span></div>';
+      let ownChips = '';
+      if(own) ownChips += '<span class="chip base">'+own+'</span>';
+      if(SM[n]) ownChips += '<span class="chip base">'+effText(SM[n].e)+'<em class="esttag">'+SM[n].t+' 满级</em></span>';
+      if(ownChips) h += '<div class="chiprow"><span class="clab">自身</span>'+ownChips+'</div>';
       else if(m && m.pairs && m.pairs.length) h += '<div class="chiprow"><span class="clab">自身</span><span class="chip none">自身无固定数值，全在联动里</span></div>';
       else h += '<div class="chiprow"><span class="clab">自身</span><span class="chip none">文本型（按等级成长 / 特殊触发），见下方原文</span></div>';
 
@@ -965,10 +970,10 @@ function renderDetail(){
 function renderSum(){
   const r = compute(cur());
   const tbl = document.getElementById('sumTable');
-  let html = '<thead><tr><th>指标</th><th>直接生效</th><th>联动生效</th><th>合计</th></tr></thead><tbody>';
+  let html = '<thead><tr><th>指标</th><th>直接生效</th><th>满级折算</th><th>联动生效</th><th>合计</th></tr></thead><tbody>';
 
   const active = {};
-  STATS.forEach(s=>{ if(s.k && ((r.base[s.k]||0)!==0 || (r.combo[s.k]||0)!==0)) active[s.k]=1; });
+  STATS.forEach(s=>{ if(s.k && ((r.base[s.k]||0)!==0 || (r.scaledEff[s.k]||0)!==0 || (r.combo[s.k]||0)!==0)) active[s.k]=1; });
   let hiddenCnt = 0;
 
   STATS.forEach(row=>{
@@ -977,13 +982,14 @@ function renderSum(){
       const vis = kids.filter(s=>showAllStats || active[s.k]);
       hiddenCnt += kids.length - vis.length;
       if(!vis.length) return;
-      html += '<tr class="grp"><td colspan="4"><span>'+row.g+(showAllStats?'':' · '+vis.length+' 项有值')+'</span></td></tr>';
+      html += '<tr class="grp"><td colspan="5"><span>'+row.g+(showAllStats?'':' · '+vis.length+' 项有值')+'</span></td></tr>';
       return;
     }
     if(!showAllStats && !active[row.k]) return;
-    const b = r.base[row.k]||0, c = r.combo[row.k]||0, t = b+c;
+    const b = r.base[row.k]||0, e = r.scaledEff[row.k]||0, c = r.combo[row.k]||0, t = b+e+c;
     html += '<tr><td><span>'+row.l+'</span></td>';
     html += '<td class="num '+(b?'':'zero')+'"><span>'+(b?fmt(row.k,b):'—')+'</span></td>';
+    html += '<td class="num '+(e?'estn':'zero')+'"><span>'+(e?fmt(row.k,e):'—')+'</span></td>';
     html += '<td class="num '+(c?'good':'zero')+'"><span>'+(c?fmt(row.k,c):'—')+'</span></td>';
     html += '<td class="num"><span style="font-weight:700">'+(t?fmt(row.k,t):'—')+'</span></td>';
     html += '</tr>';
@@ -994,14 +1000,14 @@ function renderSum(){
   const note = document.getElementById('zeroNote');
   let sn = '';
   if(r.scaled.length){
-    sn = '<br><span class="estnote">按技能满级折算 '+r.scaled.length+' 项：'
+    sn = '<br><span class="estnote">「满级折算」栏＝把「每+N级」按技能最高等级取最大值，共 '+r.scaled.length+' 项：'
        + r.scaled.map(x=>esc(x.name.replace(/\(.*?\)/,''))+'（'+x.text+' → '+effText(x.eff)+'）').join('、')
-       + '。假设＝技能练到最高等级，值＝每级值×满级。</span>';
+       + '。</span>';
   }
-  note.innerHTML = '<span>没用上的指标已折叠 '+hiddenCnt+' 项。</span>'+sn;
-    + '<button type="button" id="btnAll">'+(showAllStats?'只看有值的指标':'展开全部指标')+'</button>';
-  const b = document.getElementById('btnAll');
-  if(b) b.addEventListener('click', ()=>{ showAllStats = !showAllStats; renderSum(); });
+  note.innerHTML = '<span>没用上的指标已折叠 '+hiddenCnt+' 项。</span>'
+    + '<button type="button" id="btnAll">'+(showAllStats?'只看有值的指标':'展开全部指标')+'</button>' + sn;
+  const b2 = document.getElementById('btnAll');
+  if(b2) b2.addEventListener('click', ()=>{ showAllStats = !showAllStats; renderSum(); });
 }
 
 /* ===== 技能伤害 ===== */
@@ -1015,14 +1021,16 @@ function renderSkill(){
       + '<tr><td class="zero"><span>这个方案没有任何技能加成。职业石要「头上/头中/头下 + 同系披肩石」凑成一套才会点亮。</span></td></tr></tbody>';
     return;
   }
-  let h = '<thead><tr><th>技能</th><th>直接生效</th><th>联动生效</th><th>合计</th></tr></thead><tbody>';
+  let h = '<thead><tr><th>技能</th><th>直接生效</th><th>满级折算</th><th>联动生效</th><th>合计</th></tr></thead><tbody>';
   list.forEach(name=>{
     const b = (r.base.技能 && r.base.技能[name])||0;
+    const e = (r.scaledEff.技能 && r.scaledEff.技能[name])||0;
     const c = (r.combo.技能 && r.combo.技能[name])||0;
     h += '<tr><td><span>'+esc(name)+'</span></td>'
       +  '<td class="num '+(b?'':'zero')+'"><span>'+(b?'+'+b+'%':'—')+'</span></td>'
+      +  '<td class="num '+(e?'estn':'zero')+'"><span>'+(e?'+'+e+'%':'—')+'</span></td>'
       +  '<td class="num '+(c?'good':'zero')+'"><span>'+(c?'+'+c+'%':'—')+'</span></td>'
-      +  '<td class="num"><span style="font-weight:700">+'+Math.round((b+c)*100)/100+'%</span></td></tr>';
+      +  '<td class="num"><span style="font-weight:700">+'+Math.round((b+e+c)*100)/100+'%</span></td></tr>';
   });
   h += '</tbody>';
   st.innerHTML = h;
