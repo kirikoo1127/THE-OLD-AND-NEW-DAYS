@@ -1,0 +1,46 @@
+name: import-site
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/import-site.yml'
+
+permissions:
+  contents: write
+  pages: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download app
+        run: |
+          curl -sSL -A "Mozilla/5.0" "https://aka.doubaocdn.com/s/8UfbFDM7uH" -o index.html
+          test -s index.html
+          ls -l index.html
+          touch .nojekyll
+
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "site: import app from source" || echo "no change"
+          git push
+
+      - name: Enable GitHub Pages
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          curl -sS -X POST \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/pages" \
+            -d '{"source":{"branch":"main","path":"/"}}' | head -c 400 || true
+          curl -sS -X POST \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/pages/builds" | head -c 200 || true
