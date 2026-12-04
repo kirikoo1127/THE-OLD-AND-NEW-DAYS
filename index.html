@@ -259,7 +259,7 @@ nav a{border-radius:4px}
   </div>
 
   <section class="block">
-    <h2 class="sec">通用效果 <span class="n">换职业照样生效 · 左＝自身固定数值；中＝「每+N级」满级折算；右＝凑齐套装/联动后的加成</span></h2>
+    <h2 class="sec">通用效果 <span class="n">换职业照样生效 · 左＝自身固定数值；右＝凑齐套装/联动的加成；「每+N级」这类依赖技能的折算已归到下面的职业限定</span></h2>
     <div class="splitnote" id="sumSplit"></div>
     <div class="tbl-wrap" style="max-height:none">
       <table id="sumTable"></table>
@@ -270,6 +270,7 @@ nav a{border-radius:4px}
   <section class="block">
     <h2 class="sec">职业限定效果 <span class="n">只算「本职业技能的伤害加成」，玩别的职业这些全部作废；职业石要同系凑齐才点亮</span></h2>
     <div class="tbl-wrap" style="max-height:none">
+      <table id="classTable"></table>
       <table id="skillTable"></table>
     </div>
   </section>
@@ -686,9 +687,9 @@ M['抗性石(头中)'] = {base:{DEF:20, MDEF:4}};
 M['抗性石(头下)'] = {base:{DEF:20, MDEF:4}};
 M['魔法防御石(头下)'] = {base:{MDEF:4}};
 function compute(lo){
-  const base = {}, combo = {}, scaledEff = {};
+  const base = {}, combo = {}, scaledEff = {}, comboCls = {};
   const scaled = [];
-  const combos = [], pend = [], textOnly = [];
+  const combos = [], combosCls = [], pend = [], textOnly = [];
   const get = k => lo.slots[k] || '';
 
   SLOT_KEYS.forEach(k=>{
@@ -716,16 +717,16 @@ function compute(lo){
     if(!m || !m.pairs) return;
     m.pairs.forEach(p=>{
       if(get(p.slot)===p.name){
-        addEff(combo, p.eff);
-        combos.push({type:'pair', label:p.label || (n+' × '+p.name), eff:p.eff, owners:[k, p.slot]});
+        if(p.note){ addEff(comboCls, p.eff); combosCls.push({type:'pair', label:p.label || (n+' × '+p.name), note:p.note, src:n, dst:p.name, eff:p.eff, owners:[k, p.slot]}); }
+        else { addEff(combo, p.eff); combos.push({type:'pair', label:p.label || (n+' × '+p.name), eff:p.eff, owners:[k, p.slot]}); }
       }else{
         pend.push({slot:k, label:n, tip:'需要 '+p.slot+'：'+p.name, eff:p.eff});
       }
     });
   });
 
-  const total = mergeTotals(mergeTotals(base, scaledEff), combo);
-  return {base, scaledEff:scaledEff, combo, total:total, combos, pend, textOnly, scaled};
+  const total = mergeTotals(mergeTotals(mergeTotals(base, scaledEff), combo), comboCls);
+  return {base, scaledEff:scaledEff, combo, comboCls:comboCls, total:total, combos, combosCls:combosCls, pend, textOnly, scaled};
 }
 
 /* ===== 格式化 ===== */
@@ -960,7 +961,7 @@ function renderDetail(){
       const cd = ownCond(n), cls = cd.length ? 'chip cond' : 'chip base';
       const ctag = cd.length ? '<em class="esttag">条件：'+esc(cd.join('，'))+'</em>' : '';
       if(own) ownChips += '<span class="'+cls+'">'+own+ctag+'</span>';
-      if(SM[n]) ownChips += '<span class="'+cls+'">'+effText(SM[n].e)+'<em class="esttag">'+SM[n].t+' 满级'+(SM[n].p?' · '+SM[n].p:'')+'</em>'+ctag+'</span>';
+      if(SM[n]) ownChips += '<span class="'+cls+'">'+effText(SM[n].e)+'<em class="esttag">'+SM[n].t+' 满级'+(SM[n].p?' · '+SM[n].p:'')+' · 职业限定</em>'+ctag+'</span>';
       if(ownChips) h += '<div class="chiprow"><span class="clab">自身</span>'+ownChips+'</div>';
       else if(m && m.pairs && m.pairs.length) h += '<div class="chiprow"><span class="clab">自身</span><span class="chip none">自身无固定数值，全在联动里</span></div>';
       else h += '<div class="chiprow"><span class="clab">自身</span><span class="chip none">文本型（按等级成长 / 特殊触发），见下方原文</span></div>';
@@ -1002,10 +1003,10 @@ function renderDetail(){
 function renderSum(){
   const r = compute(cur());
   const tbl = document.getElementById('sumTable');
-  let html = '<thead><tr><th>指标</th><th>直接生效</th><th>满级折算</th><th>联动生效</th><th>合计</th></tr></thead><tbody>';
+  let html = '<thead><tr><th>指标</th><th>直接生效</th><th>联动生效</th><th>合计</th></tr></thead><tbody>';
 
   const active = {};
-  STATS.forEach(s=>{ if(s.k && ((r.base[s.k]||0)!==0 || (r.scaledEff[s.k]||0)!==0 || (r.combo[s.k]||0)!==0)) active[s.k]=1; });
+  STATS.forEach(s=>{ if(s.k && ((r.base[s.k]||0)!==0 || (r.combo[s.k]||0)!==0)) active[s.k]=1; });
   let hiddenCnt = 0;
 
   STATS.forEach(row=>{
@@ -1014,14 +1015,13 @@ function renderSum(){
       const vis = kids.filter(s=>showAllStats || active[s.k]);
       hiddenCnt += kids.length - vis.length;
       if(!vis.length) return;
-      html += '<tr class="grp"><td colspan="5"><span>'+row.g+(showAllStats?'':' · '+vis.length+' 项有值')+'</span></td></tr>';
+      html += '<tr class="grp"><td colspan="4"><span>'+row.g+(showAllStats?'':' · '+vis.length+' 项有值')+'</span></td></tr>';
       return;
     }
     if(!showAllStats && !active[row.k]) return;
-    const b = r.base[row.k]||0, e = r.scaledEff[row.k]||0, c = r.combo[row.k]||0, t = b+e+c;
+    const b = r.base[row.k]||0, c = r.combo[row.k]||0, t = b+c;
     html += '<tr><td><span>'+row.l+'</span></td>';
     html += '<td class="num '+(b?'':'zero')+'"><span>'+(b?fmt(row.k,b):'—')+'</span></td>';
-    html += '<td class="num '+(e?'estn':'zero')+'"><span>'+(e?fmt(row.k,e):'—')+'</span></td>';
     html += '<td class="num '+(c?'good':'zero')+'"><span>'+(c?fmt(row.k,c):'—')+'</span></td>';
     html += '<td class="num"><span style="font-weight:700">'+(t?fmt(row.k,t):'—')+'</span></td>';
     html += '</tr>';
@@ -1033,13 +1033,13 @@ function renderSum(){
   if(sp){
     const gCnt = Object.keys(active).filter(k=>k!=='技能').length;
     const sCnt = Object.keys(r.total.技能||{}).filter(k=>(r.total.技能[k]||0)!==0).length;
-    sp.innerHTML = '本方案：通用指标 <b>'+gCnt+'</b> 项已生效；职业限定 <b>'+sCnt+'</b> 项'
+    sp.innerHTML = '本方案：通用指标 <b>'+gCnt+'</b> 项已生效；职业限定 <b>'+(sCnt+r.scaled.length)+'</b> 项'
       + (sCnt? '（'+Object.keys(r.total.技能).filter(k=>r.total.技能[k]).join('、')+'，见下表）' : '（下表为空，换任何职业都不吃亏也不占便宜）');
   }
   const note = document.getElementById('zeroNote');
   let sn = '';
   if(r.scaled.length){
-    sn = '<br><span class="estnote">「满级折算」栏＝把「每+N级」按技能最高等级取最大值，共 '+r.scaled.length+' 项：'
+    sn = '<br><span class="estnote">依赖技能等级的折算共 '+r.scaled.length+' 项，已移到下方「职业限定效果」：'
        + r.scaled.map(x=>esc(x.name.replace(/\(.*?\)/,''))+'（'+x.text+' → '+effText(x.eff)+'）').join('、')
        + '。</span>';
   }
@@ -1050,6 +1050,43 @@ function renderSum(){
 }
 
 /* ===== 技能伤害 ===== */
+function renderClassSkills(){
+  const r = compute(cur());
+  const tb = document.getElementById('classTable');
+  if(!tb) return;
+  const rows = [];
+  (r.combosCls||[]).forEach(c=>{
+    Object.keys(c.eff).forEach(k=>{
+      if(k==='技能'){ Object.keys(c.eff.技能).forEach(sk=>rows.push({n:(c.src||'')+' × '+(c.dst||''), sk:c.label, per:c.note||'', stat:sk+' 伤害', v:'+'+c.eff.技能[sk]+'%'})); }
+      else { const s = STATS.find(z=>z.k===k); rows.push({n:(c.src||'')+' × '+(c.dst||''), sk:c.label, per:c.note||'', stat:(s?s.l:k), v:fmt(k, c.eff[k])}); }
+    });
+  });
+  r.scaled.forEach(x=>{
+    const it = STONES.find(s=>s.n===x.name) || {};
+    const p = (it.S && it.S.p) || '';
+    Object.keys(x.eff).forEach(k=>{
+      if(k==='技能'){
+        Object.keys(x.eff.技能).forEach(sk=>rows.push({n:x.name, sk:x.text, per:p, stat:sk+' 伤害', v:'+'+x.eff.技能[sk]+'%'}));
+      }else{
+        const s = STATS.find(z=>z.k===k);
+        rows.push({n:x.name, sk:x.text, per:p, stat:(s?s.l:k), v:fmt(k, x.eff[k])});
+      }
+    });
+  });
+  if(!rows.length){
+    tb.innerHTML = '<thead><tr><th>技能等级折算</th></tr></thead><tbody><tr><td class="zero"><span>没有：这套没用到「某技能每+1级」的石头。</span></td></tr></tbody>';
+    return;
+  }
+  let h = '<thead><tr><th>石头</th><th>依赖技能</th><th>每级</th><th>满级后</th></tr></thead><tbody>';
+  rows.forEach(x=>{
+    h += '<tr><td><span>'+esc(x.n)+'</span></td>'
+      +  '<td><span>'+esc(x.sk)+'</span></td>'
+      +  '<td><span style="color:#8a929c">'+esc(x.per||'—')+'</span></td>'
+      +  '<td><span>'+esc(x.stat)+' '+esc(x.v)+'</span></td></tr>';
+  });
+  h += '</tbody>';
+  tb.innerHTML = h;
+}
 function renderSkill(){
   const r = compute(cur());
   const st = document.getElementById('skillTable');
@@ -1134,6 +1171,7 @@ function renderAll(){
   renderTabs();
   renderPlanCard();
   renderDetail();
+  renderClassSkills();
   renderSum();
   renderSkill();
   renderMulti();
