@@ -214,6 +214,8 @@ select{max-width:100%}
 .card-h input{border-color:#dfe2e8;background:#fff}
 table th{background:#f7f8fa;color:#4a515b;font-weight:600;border-bottom:1px solid var(--line)}
 table tr:nth-child(even) td{background:#fcfcfd}
+.splitnote{font-size:12px;color:#6b737d;margin:0 0 8px;padding:0 2px}
+.splitnote b{color:#23272d}
 .chip.est{background:#f5f6f8;color:#3a4553;border:1px dashed #c9ced6}
 .num.estn span{color:#4c5561}
 .esttag{font-style:normal;font-size:10.5px;color:#8a929c;margin-left:6px;border-left:1px solid #dfe2e7;padding-left:6px}
@@ -240,7 +242,7 @@ nav a{border-radius:4px}
 <div id="view-cmp" class="view on">
 
   <div class="hint">
-    <b>怎么用：</b>左边选五个部位，右边马上给出「这颗石自己干什么」和「它跟谁联动」；下面的总体效果拆成 <b>直接生效</b> / <b>满级折算</b> / <b>联动生效</b> 三栏，套装加成不会被混进单品数值里。
+    <b>怎么用：</b>左边选五个部位，右边马上给出「这颗石自己干什么」和「它跟谁联动」；下面的通用效果拆成 <b>直接生效</b> / <b>满级折算</b> / <b>联动生效</b> 三栏，职业技能伤害单独列在「职业限定效果」里，套装加成不会被混进单品数值里。
     默认只显示一个方案，要横向比才点 <b>＋ 新增方案</b>。
     双重槽是披肩第二槽专用，只有 15 种；石名后缀 (头上)(头中)(头下)(披肩)(双重) 是同一颗石的不同部位版本，效果不同。
   </div>
@@ -257,7 +259,8 @@ nav a{border-radius:4px}
   </div>
 
   <section class="block">
-    <h2 class="sec">总体效果 <span class="n">左＝五个部位自身的固定数值；中＝「每+N级」按技能满级折算；右＝凑齐套装/联动后才出现的加成</span></h2>
+    <h2 class="sec">通用效果 <span class="n">换职业照样生效 · 左＝自身固定数值；中＝「每+N级」满级折算；右＝凑齐套装/联动后的加成</span></h2>
+    <div class="splitnote" id="sumSplit"></div>
     <div class="tbl-wrap" style="max-height:none">
       <table id="sumTable"></table>
     </div>
@@ -265,7 +268,7 @@ nav a{border-radius:4px}
   </section>
 
   <section class="block">
-    <h2 class="sec">技能伤害加成 <span class="n">职业石要同系凑齐才点亮，平铺不生效</span></h2>
+    <h2 class="sec">职业限定效果 <span class="n">只算「本职业技能的伤害加成」，玩别的职业这些全部作废；职业石要同系凑齐才点亮</span></h2>
     <div class="tbl-wrap" style="max-height:none">
       <table id="skillTable"></table>
     </div>
@@ -299,7 +302,7 @@ nav a{border-radius:4px}
 </main>
 
 <footer>
-  数据源：官方资料站 rodata.zhaouc.com 时装系统页（箱子 8~31），2026-12-04 抓取。数值汇总含两类：「固定数值型」直接计入；「每+N级」按技能最高等级折算取最大值后计入（明细里标「满级」，折算假设写在「总体效果」下方）。
+  数据源：官方资料站 rodata.zhaouc.com 时装系统页（箱子 8~31），2026-12-04 抓取。数值汇总含两类：「固定数值型」直接计入；「每+N级」按技能最高等级折算取最大值后计入（明细里标「满级」，折算假设写在「通用效果」下方）。
 </footer>
 
 <script>
@@ -1026,6 +1029,13 @@ function renderSum(){
   html += '</tbody>';
   tbl.innerHTML = html;
 
+  const sp = document.getElementById('sumSplit');
+  if(sp){
+    const gCnt = Object.keys(active).filter(k=>k!=='技能').length;
+    const sCnt = Object.keys(r.total.技能||{}).filter(k=>(r.total.技能[k]||0)!==0).length;
+    sp.innerHTML = '本方案：通用指标 <b>'+gCnt+'</b> 项已生效；职业限定 <b>'+sCnt+'</b> 项'
+      + (sCnt? '（'+Object.keys(r.total.技能).filter(k=>r.total.技能[k]).join('、')+'，见下表）' : '（下表为空，换任何职业都不吃亏也不占便宜）');
+  }
   const note = document.getElementById('zeroNote');
   let sn = '';
   if(r.scaled.length){
@@ -1047,7 +1057,7 @@ function renderSkill(){
   const list = Object.keys(sk).sort();
   if(!list.length){
     st.innerHTML = '<thead><tr><th>技能伤害加成</th></tr></thead><tbody>'
-      + '<tr><td class="zero"><span>这个方案没有任何技能加成。职业石要「头上/头中/头下 + 同系披肩石」凑成一套才会点亮。</span></td></tr></tbody>';
+      + '<tr><td class="zero"><span>这个方案没有任何职业限定效果——上面「通用效果」就是全部，换职业一样。<br>要出职业技能加成，得「头上/头中/头下 + 同系披肩石」凑成一套。</span></td></tr></tbody>';
     return;
   }
   let h = '<thead><tr><th>技能</th><th>直接生效</th><th>满级折算</th><th>联动生效</th><th>合计</th></tr></thead><tbody>';
