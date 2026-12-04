@@ -1,6 +1,7 @@
 name: pages-diag
 
 on:
+  push:
   workflow_dispatch:
 
 permissions:
