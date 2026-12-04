@@ -1,0 +1,34 @@
+== GET /pages
+HTTP 200
+{
+  "url": "https://api.github.com/repos/kirikoo1127/ro-costume-enchant/pages",
+  "status": "building",
+  "cname": null,
+  "custom_404": false,
+  "html_url": "https://kirikoo1127.github.io/ro-costume-enchant/",
+  "build_type": "legacy",
+  "source": {
+    "branch": "main",
+    "path": "/"
+  },
+  "public": true,
+  "protected_domain_state": null,
+  "pending_domain_unverified_at": null,
+  "https_enforced": true
+}
+
+== GET /pages/builds/latest
+HTTP 200
+{
+  "url": "https://api.github.com/repos/kirikoo1127/ro-costume-enchant/pages/builds/1430664781",
+  "status": "building",
+  "error": {
+    "message": null
+  },
+  "pusher": {
+    "login": "kirikoo1127",
+    "id": 42640142,
+    "node_id": "MDQ6VXNlcjQyNjQwMTQy",
+    "avatar_url": "https://avatars.githubusercontent.com/u/42640142?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/k
