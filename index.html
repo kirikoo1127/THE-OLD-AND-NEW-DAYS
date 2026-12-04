@@ -7,35 +7,34 @@
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@600;700&display=swap">
 <style>
 :root{
-  --navy:#173a6d; --navy2:#2f66c9; --gold:#2f66c9; --gold-l:#9dbef0;
-  --bg:#f3f7fc; --card:#fff; --line:#e3eaf5; --ink:#20303f; --mute:#7c8899;
-  --good:#1c7a52; --goodbg:#e7f7ef; --warn:#8a5a00; --warnbg:#fdf3e0;
+  --navy:#20242a; --navy2:#3a414b; --gold:#d7dae0; --gold-l:#8d95a1;
+  --bg:#f6f7f9; --card:#fff; --line:#e8eaee; --ink:#23272d; --mute:#7d848d;
+  --good:#1c7a52; --goodbg:#eef7f1; --warn:#8a5a00; --warnbg:#fdf6e8;
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
 body{
   font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
-  background:var(--bg); color:var(--ink); font-size:14px; line-height:1.6;
-  background-image:radial-gradient(circle at 12% 8%,rgba(201,162,39,.10),transparent 42%),
-                   radial-gradient(circle at 88% 0%,rgba(43,58,103,.10),transparent 38%);
+  background:#f6f7f9; color:var(--ink); font-size:14px; line-height:1.75;
+  -webkit-font-smoothing:antialiased;
 }
-a{color:var(--navy2)}
+a{color:#3f6da6}
 header{
   position:sticky; top:0; z-index:20;
-  background:linear-gradient(100deg,var(--navy),#253055 60%,#2f3d6b);
-  border-bottom:2px solid var(--gold); color:#fff;
-  padding:12px 22px 10px;
+  background:#fff;
+  border-bottom:1px solid var(--line); color:var(--ink);
+  padding:14px 22px 12px;
 }
-header .t1{font-family:"Noto Serif SC",serif;font-size:19px;letter-spacing:.5px}
-header .t1 em{font-style:normal;color:var(--gold-l)}
-header .t2{font-size:12px;color:#b9c2da;margin-top:2px}
+header .t1{font-size:18px;font-weight:700;letter-spacing:0;color:#1c2026}
+header .t1 em{font-style:normal;color:#4f5866;font-weight:600}
+header .t2{font-size:12.5px;color:#828a94;margin-top:3px}
 nav{display:flex;gap:6px;margin-left:auto}
 .topbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 nav a{
-  color:#dfe4f0;text-decoration:none;font-size:13px;padding:5px 12px;border:1px solid transparent;border-radius:2px;
+  color:#5f6771;text-decoration:none;font-size:13px;padding:5px 12px;border:1px solid transparent;border-radius:4px;
 }
-nav a:hover{border-color:rgba(201,162,39,.55);color:#fff}
-nav a.on{background:rgba(201,162,39,.18);border-color:var(--gold);color:#fff}
+nav a:hover{border-color:#e2e5ea;color:#1c2026}
+nav a.on{background:#f2f3f5;border-color:#e4e7ec;color:#1c2026}
 main{max-width:1420px;margin:0 auto;padding:20px 18px 70px}
 
 .hint{
@@ -80,7 +79,7 @@ main{max-width:1420px;margin:0 auto;padding:20px 18px 70px}
 .presets{display:flex;flex-wrap:wrap;gap:5px;padding:2px 10px 10px}
 .presets button{
   font-family:inherit;font-size:11.5px;padding:3px 8px;cursor:pointer;
-  border:1px solid #cfd6e6;background:#f6f8fc;color:var(--navy2);border-radius:2px;
+  border:1px solid #dde0e5;background:#f8f9fa;color:var(--navy2);border-radius:2px;
 }
 .presets button:hover{background:var(--navy2);color:#fff;border-color:var(--navy2)}
 
@@ -101,12 +100,12 @@ table td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowr
 #cmpTable th:first-child,#skillTable th:first-child{width:230px}
 #cmpTable thead th,#skillTable thead th{position:static}
 .zero-note{font-size:12px;color:var(--mute);margin:8px 0 0;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.zero-note button{font-family:inherit;font-size:11.5px;padding:3px 9px;border:1px solid #cfd6e6;background:#fff;color:var(--navy2);border-radius:2px;cursor:pointer}
+.zero-note button{font-family:inherit;font-size:11.5px;padding:3px 9px;border:1px solid #dde0e5;background:#fff;color:var(--navy2);border-radius:2px;cursor:pointer}
 .zero-note button:hover{background:var(--navy2);color:#fff;border-color:var(--navy2)}
-table tr.grp td{background:#f7faff;font-weight:700;font-size:12px;color:var(--navy2);letter-spacing:.4px}
+table tr.grp td{background:#f7f8fa;font-weight:700;font-size:12px;color:var(--navy2);letter-spacing:.4px}
 td.best{background:var(--goodbg);color:var(--good);font-weight:700}
 td.zero{color:#a9b4c2}
-.tag-l{display:inline-block;font-size:11px;padding:0 5px;border-radius:2px;background:#eef1f8;color:var(--navy2);margin-left:6px}
+.tag-l{display:inline-block;font-size:11px;padding:0 5px;border-radius:2px;background:#f3f4f6;color:var(--navy2);margin-left:6px}
 
 .combo{background:#fff;border:1px solid var(--line);border-radius:3px;padding:10px 12px}
 .combo h3{margin:0 0 6px;font-size:13px;color:var(--navy)}
@@ -115,7 +114,7 @@ td.zero{color:#a9b4c2}
 .combo li:last-child{border-bottom:none}
 .combo li .k{flex:none;font-size:10.5px;padding:1px 5px;border-radius:2px;height:18px;line-height:16px}
 .k.set{background:#fdf3e0;color:#8a5a00;border:1px solid #b9d0f0}
-.k.pair{background:#eef1f8;color:var(--navy2);border:1px solid #cfd8ea}
+.k.pair{background:#f3f4f6;color:var(--navy2);border:1px solid #dfe3e8}
 .combo li .v{color:var(--good);flex:none}
 .combo .none{color:var(--mute);font-size:12.5px}
 .pend{margin-top:8px;border-top:1px solid #eee;padding-top:7px}
@@ -131,12 +130,12 @@ td.zero{color:#a9b4c2}
 .chips{display:flex;gap:5px;flex-wrap:wrap}
 .chips button{
   font-family:inherit;font-size:12px;padding:4px 10px;border-radius:2px;cursor:pointer;
-  border:1px solid #cfd6e6;background:#fff;color:var(--navy2);
+  border:1px solid #dde0e5;background:#fff;color:var(--navy2);
 }
 .chips button.on{background:var(--navy2);color:#fff;border-color:var(--navy2)}
 .tbl-wrap{background:#fff;border:1px solid var(--line);max-height:640px;overflow:auto}
 .tbl-wrap table thead th{top:0;position:sticky}
-.part-tag{display:inline-block;font-size:11px;padding:0 6px;border-radius:2px;background:#eef1f8;color:var(--navy2);white-space:nowrap}
+.part-tag{display:inline-block;font-size:11px;padding:0 6px;border-radius:2px;background:#f3f4f6;color:var(--navy2);white-space:nowrap}
 .part-tag.双重{background:#fdf3e0;color:#8a5a00}
 .part-tag.披肩{background:#eaf3ec;color:#1f6b45}
 .boxnum{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px;color:#6b6558}
@@ -147,17 +146,17 @@ footer{max-width:1420px;margin:0 auto;padding:0 18px 40px;font-size:12px;color:v
 /* ===== 方案切换 / 左右分栏 / 部位明细 ===== */
 .planbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
 .tabs{display:flex;gap:6px;flex-wrap:wrap}
-.tab{font-family:inherit;font-size:13px;padding:6px 12px;border:1px solid #cfd6e6;background:#fff;color:var(--navy2);cursor:pointer;border-radius:2px;display:flex;align-items:center;gap:6px}
+.tab{font-family:inherit;font-size:13px;padding:6px 12px;border:1px solid #dde0e5;background:#fff;color:var(--navy2);cursor:pointer;border-radius:2px;display:flex;align-items:center;gap:6px}
 .tab.on{background:var(--navy2);color:#fff;border-color:var(--navy2)}
 .tab em{font-style:normal;opacity:.6;font-size:15px;line-height:1}
 .tab em:hover{color:#ffbcbc;opacity:1}
-.addbtn{font-family:inherit;font-size:12.5px;padding:6px 12px;border:1px dashed #b9c4dc;background:#f7f9fd;color:var(--navy2);cursor:pointer;border-radius:2px;margin-left:auto}
-.addbtn:hover{border-color:var(--navy2);background:#eef2fa}
+.addbtn{font-family:inherit;font-size:12.5px;padding:6px 12px;border:1px dashed #d3d8de;background:#f7f9fd;color:var(--navy2);cursor:pointer;border-radius:2px;margin-left:auto}
+.addbtn:hover{border-color:var(--navy2);background:#f2f3f5}
 .sq{position:relative;flex:1 1 230px;max-width:360px}
-.sq input{width:100%;font-family:inherit;font-size:12.5px;padding:6px 10px;border:1px solid #cfd6e6;border-radius:2px;background:#fff;color:var(--navy2)}
+.sq input{width:100%;font-family:inherit;font-size:12.5px;padding:6px 10px;border:1px solid #dde0e5;border-radius:2px;background:#fff;color:var(--navy2)}
 .sq input::placeholder{color:#a9a49a}
 .sq input:focus{outline:none;border-color:var(--navy2);box-shadow:0 0 0 2px rgba(30,50,95,.12)}
-.sq-list{position:absolute;left:0;right:0;top:calc(100% + 4px);background:#fff;border:1px solid #cfd6e6;box-shadow:0 10px 26px rgba(20,30,60,.16);max-height:330px;overflow:auto;z-index:40;display:none;border-radius:2px}
+.sq-list{position:absolute;left:0;right:0;top:calc(100% + 4px);background:#fff;border:1px solid #dde0e5;box-shadow:0 10px 26px rgba(20,30,60,.16);max-height:330px;overflow:auto;z-index:40;display:none;border-radius:2px}
 .sq-list.on{display:block}
 .sq-row{display:flex;gap:7px;align-items:baseline;padding:6px 9px;cursor:pointer;font-size:12px;border-bottom:1px solid #f4f7fc}
 .sq-row:last-child{border-bottom:none}
@@ -182,7 +181,7 @@ footer{max-width:1420px;margin:0 auto;padding:0 18px 40px;font-size:12px;color:v
 .chiprow{display:flex;gap:6px;align-items:baseline;margin-top:4px;font-size:12px}
 .clab{flex:none;font-size:10.5px;color:#8b98a9;border:1px solid #dfe8f5;border-radius:2px;padding:0 4px;line-height:16px}
 .chip{display:inline-block;padding:1px 7px;border-radius:2px;line-height:18px}
-.chip.base{background:#eef1f8;color:var(--navy2)}
+.chip.base{background:#f3f4f6;color:var(--navy2)}
 .chip.on{background:var(--goodbg);color:var(--good)}
 .chip.off{background:#eef4ff;color:var(--warn)}
 .chip.none{background:#f1f5fa;color:#7c8899}
@@ -203,20 +202,20 @@ td.good{color:var(--good);font-weight:600}
 .card, .slots, .slot{min-width:0}
 select{max-width:100%}
 
-/* ===== 蓝白主题（对齐 RO 小册子） ===== */
-.card,.block{background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 1px 2px rgba(23,58,109,.05)}
-header{background:linear-gradient(180deg,#173a6d 0%,#24508f 100%)}
-.hint{background:#eef4fe;border:1px solid #d8e6fb;border-left:3px solid var(--navy2);border-radius:6px}
-.tab,.addbtn,.presets button,.sq input,.slot select,.card-h input{border-radius:6px}
-.tab{border-color:#cfdcef}
-.presets button{border-radius:999px;background:#f7fafd}
-.presets button:hover{background:var(--navy2)}
-.card-h input{border-color:#cfdcef;background:#fbfdff}
-table th{background:#eef4fe;color:#173a6d;font-weight:600}
-table tr:nth-child(even) td{background:#fafcff}
-.chip.est{background:#e8f0fe;color:#1d4ea8;border:1px dashed #a8c3ec}
-.estnote{color:#1d4ea8;background:#eef4fe;border:1px dashed #c3d7f4;border-radius:4px;padding:2px 7px;display:inline-block;line-height:1.7}
-nav a{border-radius:6px}
+/* ===== 黑白灰主题（对齐 RO 小册子排版） ===== */
+.card,.block{background:#fff;border:1px solid var(--line);border-radius:6px;box-shadow:0 1px 1px rgba(16,24,40,.02)}
+.hint{background:#f8f9fa;border:1px solid var(--line);border-left:3px solid #d7dae0;border-radius:4px;color:#555c66}
+.tab,.addbtn,.sq input,.slot select,.card-h input,.presets button{border-radius:4px}
+.tab{border-color:#dfe2e8;color:#3f4550;background:#fff}
+.tab.on{background:#2b3138;border-color:#2b3138;color:#fff}
+.presets button{background:#fff;border-color:#dfe2e8;color:#4a515b}
+.presets button:hover{background:#f2f3f5;color:#1c2026;border-color:#d6dae0}
+.card-h input{border-color:#dfe2e8;background:#fff}
+table th{background:#f7f8fa;color:#4a515b;font-weight:600;border-bottom:1px solid var(--line)}
+table tr:nth-child(even) td{background:#fcfcfd}
+.chip.est{background:#f5f6f8;color:#3a4553;border:1px dashed #c9ced6}
+.estnote{color:#4c5561;background:#f7f8fa;border:1px dashed #d9dde3;border-radius:4px;padding:2px 7px;display:inline-block;line-height:1.7}
+nav a{border-radius:4px}
 </style>
 </head>
 <body>
