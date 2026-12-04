@@ -181,9 +181,10 @@ footer{max-width:1420px;margin:0 auto;padding:0 18px 40px;font-size:12px;color:v
 .chiprow{display:flex;gap:6px;align-items:baseline;margin-top:4px;font-size:12px}
 .clab{flex:none;font-size:10.5px;color:#8b98a9;border:1px solid #dfe8f5;border-radius:2px;padding:0 4px;line-height:16px}
 .chip{display:inline-block;padding:1px 7px;border-radius:2px;line-height:18px}
-.chip.base{background:#f3f4f6;color:var(--navy2)}
+.chip.base{background:var(--goodbg);color:var(--good)}
+.chip.cond{background:#fdf6e8;color:#8a5a00;border:1px dashed #e6cfa3}
 .chip.on{background:var(--goodbg);color:var(--good)}
-.chip.off{background:#eef4ff;color:var(--warn)}
+.chip.off{background:#fbf7ee;color:#8a5a00;border:1px dashed #e8d9bb}
 .chip.none{background:#f1f5fa;color:#7c8899}
 .det-more{margin-top:5px;font-size:11.5px;color:var(--mute)}
 .det-more summary{cursor:pointer;color:#7c8899}
@@ -555,6 +556,9 @@ const STATS = [
   {k:'MHP', l:'MHP', u:'%'},
   {k:'MSP', l:'MSP', u:'%'},
   {k:'MHP固定', l:'MaxHP（固定）', u:''},
+  {k:'MSP固定', l:'MaxSP（固定）', u:''},
+  {k:'DEF', l:'DEF', u:''},
+  {k:'MDEF', l:'MDEF', u:''},
   {k:'治疗量', l:'治愈/恢复量提升', u:'%'},
   {k:'秒回HP', l:'每 10 秒 HP 恢复', u:''},
   {k:'击杀回SP', l:'击杀回 SP', u:''},
@@ -672,6 +676,12 @@ function mergeTotals(a, b){
   if(M[src].pairs.some(p=>p.name===name)) return;
   M[src].pairs.push({slot:slot, name:name, label:skill+' Lv'+lv+' 满级 · '+(PER[skill]||''), note:PER[skill]||('Lv'+lv+' 满级折算'), eff:eff});
 });
+M['体力石(头下)'] = {base:{MHP固定:100}};
+M['魔力石(头下)'] = {base:{MSP固定:50}};
+M['防御石(头中)'] = {base:{DEF:20}};
+M['抗性石(头中)'] = {base:{DEF:20, MDEF:4}};
+M['抗性石(头下)'] = {base:{DEF:20, MDEF:4}};
+M['魔法防御石(头下)'] = {base:{MDEF:4}};
 function compute(lo){
   const base = {}, combo = {}, scaledEff = {};
   const scaled = [];
@@ -907,6 +917,19 @@ function renderPlanCard(){
 }
 
 /* ===== 右：逐部位效果明细 ===== */
+function ownCond(n){
+  const it = STONES.find(s=>s.n===n); if(!it) return [];
+  const d = it.d || ''; const out = [];
+  if(/LV\.?\s*120\s*以上/.test(d)) out.push('需角色 Lv120 以上');
+  let g, re=/习得([\u4e00-\u9fa5A-Za-z&·]{2,14}?)Lv\.?(\d+)/g;
+  while((g=re.exec(d))) out.push('需习得'+g[1]+' Lv'+g[2]);
+  if(/拳刃修练\s*\d+\s*级时/.test(d)) out.push('需拳刃修练 Lv10');
+  if(/以习得等级触发/.test(d)) out.push('按实际习得等级触发（仅 Lv3 起）');
+  if(/以\s*\d+\s*%?\s*(几率|机率|概率)/.test(d)) out.push('概率触发，不是常驻');
+  if(/攻城|pvp|PVP/.test(d)) out.push('攻城/PVP 地区无效');
+  if(/每\s*10\s*秒/.test(d)) out.push('每 10 秒触发一次');
+  return [...new Set(out)];
+}
 function renderDetail(){
   const lo = cur();
   const r = compute(lo);
@@ -931,8 +954,10 @@ function renderDetail(){
          + '<span class="part-tag '+sl.part+'">'+sl.part+'</span>'
          + (info? (info.b.length? '<span class="boxnum">首见箱 '+info.b[0]+'</span>' : '<span class="boxnum">官方库补录</span>') : '') + '</div>';
       let ownChips = '';
-      if(own) ownChips += '<span class="chip base">'+own+'</span>';
-      if(SM[n]) ownChips += '<span class="chip base">'+effText(SM[n].e)+'<em class="esttag">'+SM[n].t+' 满级'+(SM[n].p?' · '+SM[n].p:'')+'</em></span>';
+      const cd = ownCond(n), cls = cd.length ? 'chip cond' : 'chip base';
+      const ctag = cd.length ? '<em class="esttag">条件：'+esc(cd.join('，'))+'</em>' : '';
+      if(own) ownChips += '<span class="'+cls+'">'+own+ctag+'</span>';
+      if(SM[n]) ownChips += '<span class="'+cls+'">'+effText(SM[n].e)+'<em class="esttag">'+SM[n].t+' 满级'+(SM[n].p?' · '+SM[n].p:'')+'</em>'+ctag+'</span>';
       if(ownChips) h += '<div class="chiprow"><span class="clab">自身</span>'+ownChips+'</div>';
       else if(m && m.pairs && m.pairs.length) h += '<div class="chiprow"><span class="clab">自身</span><span class="chip none">自身无固定数值，全在联动里</span></div>';
       else h += '<div class="chiprow"><span class="clab">自身</span><span class="chip none">文本型（按等级成长 / 特殊触发），见下方原文</span></div>';
