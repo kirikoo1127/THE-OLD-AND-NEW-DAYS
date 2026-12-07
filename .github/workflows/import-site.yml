@@ -1,0 +1,21 @@
+name: import-site
+on:
+  push:
+    paths:
+      - '.github/workflows/import-site.yml'
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: download
+        run: curl -fsSL -o index.html 'https://aka.doubaocdn.com/s/RBEvMNQ1YE'
+      - name: commit
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add index.html
+          git commit -m 'site: multi-game shell' || echo nothing
+          git push
