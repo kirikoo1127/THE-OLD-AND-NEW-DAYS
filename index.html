@@ -852,6 +852,29 @@ M["喵尔的紫色脚印(披肩)"] = {btxt:"披肩第4洞特效：喵尔的紫�
 /* ===== 订正：官方原文里漏录的联动 ===== */
 M['魔法防御石(头下)'] = {base:{MDEF:4},pairs:[{slot:'头中',name:'防御石(头中)',eff:{HIT:5,FLEE:5}}]};
 M['抵抗抗性石(披肩)'] = {base:{DEF:100,MDEF:25,RES:20,MRES:20},pairs:[{slot:'双重',name:'耐力智慧石(双重)',eff:{RES:15,MRES:15}}]};
+/* ===== 修复：联动被并进「自身」/ 联动缺条 ===== */
+/* 1) 十字切割者石II(披肩)：自身只有暴伤+15%，头上那条联动被误并进自身且数值翻倍 */
+M['十字切割者石II(披肩)'] = {base:{暴伤:15}, btxt:'拳刃修练10级时，可使用二刀连击3lv（习得更高等级时以习得等级触发）',
+  pairs:[
+    {slot:'头上', name:'十字刺客石II(头上)', eff:{暴伤:15}, txt:'ATK+5%'},
+    {slot:'头中', name:'十字刺客石II(头中)', eff:{技能:{'反击斩':20}}},
+    {slot:'头下', name:'十字刺客石II(头下)', eff:{技能后延迟:5}}
+  ]};
+/* 2) 抗性石(头上)：三件套说明不再塞进「自身」，交给 res3 套装条 */
+M['抗性石(头上)'] = {base:{DEF:20,MDEF:4}};
+/* 2b) 变动咏唱石(双重)：原文写「和减变咏(披肩)同时装备」，站内石名对应「变动咏唱石(披肩)」 */
+M['变动咏唱石(双重)'] = {base:{变咏:5}, pairs:[{slot:'披肩', name:'变动咏唱石(披肩)', eff:{固咏:0.5}, label:'变动咏唱石(双重) × 变动咏唱石(披肩)（原文作「减变咏(披肩)」）'}]};
+/* 3) 漏掉的「按等级成长」联动，补成文本联动条 */
+M["大法师石(披肩)"] = {"base": {"技能": {"碧血陨石": 10}}, "pairs": [{"slot": "头上", "name": "超魔导师石(头上)", "eff": {"技能": {"碧血陨石": 15}}}, {"slot": "头下", "name": "超魔导师石(头下)", "eff": {"属性魔法": 5}, "label": "大法师石 × 超魔导师石(头下)"}, {"slot": "头中", "name": "超魔导师石(头中)", "eff": {}, "txt": "吸魂术每+2级，固定咏唱-0.1秒", "note": "按等级成长"}]};
+M["大法师石II(披肩)"] = {"base": {"技能": {"毁灭彗星": 15}}, "pairs": [{"slot": "头上", "name": "超魔导师石II(头上)", "eff": {"技能": {"毁灭彗星": 15}}}, {"slot": "头下", "name": "超魔导师石II(头下)", "eff": {"属性魔法": 5}, "label": "大法师石II × 超魔导师石II(头下)"}, {"slot": "头中", "name": "超魔导师石II(头中)", "eff": {}, "txt": "魔力增幅每+2级，固定咏唱-0.1秒", "note": "按等级成长"}]};
+M["枢机主教石(披肩)"] = {"base": {"技能": {"圣灵镇魂": 5}}, "pairs": [{"slot": "头上", "name": "大主教石(头上)", "eff": {"技能": {"圣灵镇魂": 10}}}, {"slot": "头下", "name": "大主教石(头下)", "eff": {"技能": {"圣裁天谴": 10}}}, {"slot": "头中", "name": "大主教石(头中)", "eff": {}, "txt": "忠诚灵魂每+2级，圣属性魔法伤害+3%", "note": "按等级成长"}]};
+M["传奇颂者&神话歌姬石(披肩)"] = {"pairs": [{"slot": "头中", "name": "漫游舞者/宫廷乐师石(头中)", "eff": {"技能": {"玫瑰绽放": 10}}}, {"slot": "头下", "name": "漫游舞者/宫廷乐师石(头下)", "eff": {"ATK固定": 3, "技能": {"节奏射击": 15}}}, {"slot": "头上", "name": "漫游舞者/宫廷乐师石(头上)", "eff": {}, "txt": "舞台礼仪每+1级，对所有属性敌人物理伤害+3%", "note": "按等级成长"}]};
+M["元素领主石(披肩)"] = {"pairs": [{"slot": "头上", "name": "元素使石(头上)", "eff": {"技能": {"熊熊烈火": 10, "大地崛起": 10}}}, {"slot": "头中", "name": "元素使石(头中)", "eff": {"技能": {"剧毒沼泽": 10}}}, {"slot": "头下", "name": "元素使石(头下)", "eff": {}, "txt": "咒术附魔每+1级，对全属性目标魔法伤害+3%", "note": "按等级成长"}]};
+M["天帝石(披肩)"] = {"base": {"CRI": 10}, "pairs": [{"slot": "头中", "name": "星帝石(头中)", "eff": {"技能": {"天晨一阳": 10}}}, {"slot": "头下", "name": "星帝石(头下)", "eff": {"技能": {"天阳": 15}}}, {"slot": "头上", "name": "星帝石(头上)", "eff": {}, "txt": "兵法修炼每+2级，CRI+1、C.RATE+1", "note": "按等级成长"}]};
+M["机械大师石(披肩)"] = {"pairs": [{"slot": "头上", "name": "机匠石(头上)", "eff": {"技能": {"三重激光": 10}}}, {"slot": "头下", "name": "机匠石(头下)", "eff": {"技能": {"火花四溅": 15}}}, {"slot": "头中", "name": "机匠石(头中)", "eff": {}, "txt": "双手斧防御每+2级，对全体型目标物理伤害+3%", "note": "按等级成长"}]};
+M["深渊行者石(披肩)"] = {"pairs": [{"slot": "头中", "name": "逐影石(头中)", "eff": {"CRI": 10, "技能": {"狂暴射击": 10}}}, {"slot": "头下", "name": "逐影石(头下)", "eff": {"技能": {"连锁射击": 15}}}, {"slot": "头上", "name": "逐影石(头上)", "eff": {}, "txt": "短剑&弓弩精通每+2级，对所有体型敌人物理伤害+3%", "note": "按等级成长"}]};
+M["终极初心者石(披肩)"] = {"base": {"技能": {"念力连击": 10}}, "pairs": [{"slot": "头中", "name": "超级初心者石(头中)", "eff": {"MATK固定": 5, "技能": {"雷鸣术风暴": 10}}}, {"slot": "头下", "name": "超级初心者石(头下)", "eff": {"技能": {"新霜冻术": 10}}}, {"slot": "头上", "name": "超级初心者石(头上)", "eff": {}, "txt": "新霜冻术每+2级，对全属性敌人魔法伤害+3%", "note": "按等级成长"}]};
+
 
 function compute(lo){
   const base = {}, combo = {}, scaledEff = {}, comboCls = {};
@@ -884,10 +907,10 @@ function compute(lo){
     if(!m || !m.pairs) return;
     m.pairs.forEach(p=>{
       if(get(p.slot)===p.name){
-        if(p.note){ addEff(comboCls, p.eff); combosCls.push({type:'pair', label:p.label || (n+' × '+p.name), note:p.note, src:n, dst:p.name, eff:p.eff, owners:[k, p.slot]}); }
-        else { addEff(combo, p.eff); combos.push({type:'pair', label:p.label || (n+' × '+p.name), eff:p.eff, owners:[k, p.slot]}); }
+        if(p.note){ addEff(comboCls, p.eff); combosCls.push({type:'pair', label:p.label || (n+' × '+p.name), note:p.note, txt:p.txt, src:n, dst:p.name, eff:p.eff, owners:[k, p.slot]}); }
+        else { addEff(combo, p.eff); combos.push({type:'pair', label:p.label || (n+' × '+p.name), txt:p.txt, eff:p.eff, owners:[k, p.slot]}); }
       }else{
-        pend.push({slot:k, label:n, tip:'需要 '+p.slot+'：'+p.name, eff:p.eff});
+        pend.push({slot:k, label:n, tip:'需要 '+p.slot+'：'+p.name, eff:p.eff, txt:p.txt, note:p.note});
       }
     });
   });
@@ -1101,6 +1124,13 @@ function ownCond(n){
   if(/每\s*10\s*秒/.test(d)) out.push('每 10 秒触发一次');
   return [...new Set(out)];
 }
+function pairText(eff, txt){
+  const e = effText(eff)||''; const t = txt? esc(txt) : '';
+  if(e && t) return ' → '+e+'（'+t+'）';
+  if(e) return ' → '+e;
+  if(t) return ' → '+t;
+  return '';
+}
 function renderDetail(){
   const lo = cur();
   const r = compute(lo);
@@ -1137,14 +1167,14 @@ function renderDetail(){
       else h += '<div class="chiprow"><span class="clab">自身</span><span class="chip none">文本型（按等级成长 / 特殊触发），见下方原文</span></div>';
 
       mine.forEach(c=>{
-        h += '<div class="chiprow"><span class="clab">'+(c.type==='set'?'套装':'联动')+'</span><span class="chip on">'+esc(c.label)+' → '+effText(c.eff)+(c.txt?'（'+esc(c.txt)+'）':'')+'</span></div>';
+        h += '<div class="chiprow"><span class="clab">'+(c.type==='set'?'套装':'联动')+'</span><span class="chip on">'+esc(c.label)+pairText(c.eff,c.txt)+'</span></div>';
       });
       mineCls.forEach(c=>{
-        h += '<div class="chiprow"><span class="clab">联动</span><span class="chip on">'+esc(c.label)+' → '+effText(c.eff)+(c.note&&c.label.indexOf('满级')<0?'<em class="esttag">'+esc(c.note)+' · 职业限定</em>':'')+(c.txt?'（'+esc(c.txt)+'）':'')+'</span></div>';
+        h += '<div class="chiprow"><span class="clab">联动</span><span class="chip on">'+esc(c.label)+pairText(c.eff,c.txt)+(c.note&&c.label.indexOf('满级')<0?' <em class="esttag">'+esc(c.note)+' · 职业限定</em>':'')+'</span></div>';
       });
       const myPend = r.pend.filter(p=>p.slot===sl.k);
       myPend.forEach(p=>{
-        h += '<div class="chiprow"><span class="clab">未凑</span><span class="chip off">'+esc(p.tip)+' → '+(p.txt? esc(p.txt) : effText(p.eff))+(p.note?'（'+p.note+'）':'')+'</span></div>';
+        h += '<div class="chiprow"><span class="clab">未凑</span><span class="chip off">'+esc(p.tip)+pairText(p.eff,p.txt)+(p.note?'（'+p.note+'）':'')+'</span></div>';
       });
       if(info) h += '<details class="det-more"><summary>看原文</summary><div>'+esc(info.d)+'</div></details>';
     }
