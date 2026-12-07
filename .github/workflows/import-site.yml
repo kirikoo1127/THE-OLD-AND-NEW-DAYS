@@ -1,0 +1,22 @@
+name: import-site
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/import-site.yml'
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download
+        run: curl -L -sS "https://aka.doubaocdn.com/s/Y3ID7tTKmr" -o index.html && wc -c index.html
+      - name: Commit
+        run: |
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add index.html
+          git commit -m "fix: 固定咏唱区分秒/% 两种计量" || echo nothing
+          git push
