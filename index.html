@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>仙境传说起源 · 时装附魔配装对比器</title>
+<title>我的游戏资料库 · 仙境传说 / 终末地 / 燕云十六声</title>
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@600;700&display=swap">
 <style>
 :root{
@@ -226,11 +226,217 @@ nav a{border-radius:4px}
 #cmpClassTable tr.dep td:first-child span{color:#4a4a4a}
 .depmark{font-style:normal;font-size:10px;padding:1px 5px;border-radius:3px;background:#f3e8c8;color:#8a6d1f;margin-left:4px;vertical-align:1px}
 .cmp-empty td{padding:12px 14px;color:#9a9a9a;font-size:12.5px}
+
+/* ===== 站点外壳 ===== */
+header.site{position:sticky;top:0;z-index:60;background:#1b1f24;border:0;padding:0;color:#fff}
+header.site .si{max-width:1420px;margin:0 auto;padding:9px 18px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.slogo{display:flex;align-items:baseline;gap:10px}
+.slogo b{font-size:15px;letter-spacing:.6px;color:#fff}
+.slogo span{font-size:11.5px;color:#8b939e}
+.sgames{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.sgames button,.subnav button{font-family:inherit;cursor:pointer;background:transparent;border:1px solid transparent;border-radius:4px}
+.sgames button{color:#b7bec7;font-size:13px;padding:5px 12px}
+.sgames button:hover{color:#fff}
+.sgames button.on{background:#313841;border-color:#3f4750;color:#fff;font-weight:600}
+.subnav{display:none;position:sticky;top:47px;z-index:55;background:#fff;border-bottom:1px solid var(--line);padding:0}
+.subnav.on{display:block}
+.subnav .si{max-width:1420px;margin:0 auto;padding:5px 18px;display:flex;gap:4px;flex-wrap:wrap}
+.subnav button{color:#5f6771;font-size:13px;padding:5px 12px;color:#5f6771}
+.subnav button.on{background:#f2f3f5;border-color:#e4e7ec;color:#1c2026;font-weight:600}
+.page{display:none}
+.page.on{display:block}
+header.orig{display:none;top:94px}
+body[data-mod="enchant"] header.orig{display:block}
+body[data-mod="enchant"] main#v-enchant{padding-top:16px}
+
+.wrap2{max-width:1180px;margin:0 auto;padding:26px 18px 64px}
+.wrap2 h1{font-size:22px;margin:0 0 6px;letter-spacing:.2px}
+.wrap2 .sub{color:#828a94;font-size:13px;margin:0 0 18px}
+.grid-k{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.gcard{background:#fff;border:1px solid var(--line);border-radius:6px;padding:16px 18px;cursor:pointer;transition:.15s}
+.gcard:hover{border-color:#c9d2e0;box-shadow:0 2px 10px rgba(30,40,60,.05)}
+.gcard b{display:block;font-size:16px;margin-bottom:2px}
+.gcard .gsub{font-size:12px;color:#8b939e;margin-bottom:10px}
+.gcard .row{font-size:12.5px;color:#5f6771;display:flex;justify-content:space-between;border-top:1px dashed #eceff3;padding:5px 0}
+.gcard .row:first-of-type{border-top:0}
+.gcard .num{color:#1c7a52;font-weight:600}
+.badge{display:inline-block;font-size:11.5px;padding:1px 8px;border-radius:99px;border:1px solid #e4e7ec;color:#7d848d;background:#fafbfc}
+.badge.g{color:#1c7a52;border-color:#cfe8d9;background:#f4fbf7}
+.badge.a{color:#8a5a00;border-color:#f0e0bd;background:#fdf8ec}
+.sec2{margin:30px 0 12px;font-size:15px;font-weight:700;padding-left:9px;border-left:3px solid #1c7a52}
+table.mt{width:100%;border-collapse:collapse;font-size:13px;background:#fff}
+table.mt thead th{position:static !important;top:auto !important;z-index:auto}
+footer{display:none}
+body[data-mod="enchant"] footer{display:block}
+table.mt th{background:#f7fafd;border:1px solid var(--line);padding:8px 10px;text-align:left;font-weight:600;color:#5f6771;font-size:12.5px;white-space:nowrap}
+table.mt td{border:1px solid var(--line);padding:8px 10px;vertical-align:top}
+table.mt tr:hover td{background:#fbfdff}
+table.mt td.lv{white-space:nowrap;color:#1c2026;font-weight:600}
+table.mt td.map{white-space:nowrap}
+table.mt td.mob{color:#5f6771;line-height:1.6}
+.tblwrap{overflow:auto;border-radius:6px}
+.steps4{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:0 0 6px;padding:0;list-style:none;counter-reset:s4}
+.steps4 li{counter-increment:s4;background:#fff;border:1px solid var(--line);border-radius:6px;padding:12px 14px 12px 40px;position:relative;font-size:12.5px;color:#5f6771}
+.steps4 li:before{content:counter(s4);position:absolute;left:12px;top:12px;width:20px;height:20px;border-radius:50%;background:#eef7f1;color:#1c7a52;font-size:11.5px;font-weight:700;display:grid;place-items:center}
+.steps4 b{display:block;color:#1c2026;font-size:13px;margin-bottom:2px}
+.note{border-left:3px solid #d7dae0;background:#fbfcfd;padding:10px 14px;font-size:12.5px;color:#5f6771;border-radius:0 4px 4px 0;margin:12px 0}
+.note.warn{border-color:#f0d9a8;background:#fdfaf2;color:#6b5223}
+.src{font-size:12px;color:#98a0a9;margin-top:16px}
+.ph{background:#fff;border:1px dashed #d7dbe2;border-radius:6px;padding:28px;text-align:center;color:#8b939e;font-size:13px}
+
 </style>
 </head>
 <body>
 
-<header>
+<header class="site">
+  <div class="si">
+    <div class="slogo"><b>我的游戏资料库</b><span>个人向 · 攻略与工具</span></div>
+    <div class="sgames" id="gameNav">
+      <button type="button" data-g="home">首页</button>
+      <button type="button" data-g="ro">仙境传说</button>
+      <button type="button" data-g="ef">终末地</button>
+      <button type="button" data-g="yy">燕云十六声</button>
+    </div>
+  </div>
+</header>
+<div class="subnav" id="roNav">
+  <div class="si">
+    <button type="button" data-m="hub">概览</button>
+    <button type="button" data-m="enchant">附魔搭配</button>
+    <button type="button" data-m="daidai">呆呆路线</button>
+    <button type="button" data-m="level">练级路线</button>
+    <button type="button" data-m="dungeon">副本</button>
+  </div>
+</div>
+
+<div id="v-home" class="page">
+  <div class="wrap2">
+    <h1>我的游戏资料库</h1>
+    <p class="sub">自用的攻略与工具站：查得动、改得快，数据都写在页面里，不依赖任何服务。</p>
+    <div class="grid-k">
+      <div class="gcard" data-go="#/ro">
+        <b>仙境传说 · 起源</b>
+        <div class="gsub">正式服（国服 zhaouc）</div>
+        <div class="row"><span>附魔搭配</span><span class="num">317 颗石</span></div>
+        <div class="row"><span>呆呆路线</span><span class="num">20 段</span></div>
+        <div class="row"><span>练级路线</span><span class="num">37 条</span></div>
+        <div class="row"><span>副本</span><span>待建</span></div>
+      </div>
+      <div class="gcard" data-go="#/ef">
+        <b>明日方舟 · 终末地</b>
+        <div class="gsub">模块规划中</div>
+        <div class="row"><span>干员 / 专武</span><span>待建</span></div>
+        <div class="row"><span>基建生产</span><span>待建</span></div>
+      </div>
+      <div class="gcard" data-go="#/yy">
+        <b>燕云十六声</b>
+        <div class="gsub">模块规划中</div>
+        <div class="row"><span>装备词条</span><span>待建</span></div>
+        <div class="row"><span>流派搭配</span><span>待建</span></div>
+      </div>
+    </div>
+    <div class="note">每个游戏一个主页，主页下挂模块；模块之间互不影响，加内容＝加数据。</div>
+  </div>
+</div>
+
+<div id="v-ro" class="page">
+  <div class="wrap2">
+    <h1>仙境传说 · 起源 <span class="badge g">正式服</span></h1>
+    <p class="sub">当前四个模块：附魔搭配已成型，呆呆与练级为首版数据，副本待建。</p>
+    <div class="grid-k">
+      <div class="gcard" data-go="#/ro/enchant"><b>附魔搭配</b><div class="gsub">时装附魔石五槽配装与多方案对比</div><div class="row"><span>石头 / 模型</span><span class="num">317 / 253</span></div></div>
+      <div class="gcard" data-go="#/ro/daidai"><b>呆呆路线</b><div class="gsub">每日 30 只 + 1 小时双倍怎么走</div><div class="row"><span>等级段</span><span class="num">20</span></div></div>
+      <div class="gcard" data-go="#/ro/level"><b>练级路线</b><div class="gsub">1–240+ 练级点与怪物等级</div><div class="row"><span>条目</span><span class="num">37</span></div></div>
+      <div class="gcard" data-go="#/ro/dungeon"><b>副本</b><div class="gsub">人数、CD、掉落、机制</div><div class="row"><span>状态</span><span>待建</span></div></div>
+    </div>
+  </div>
+</div>
+
+<div id="v-ef" class="page">
+  <div class="wrap2">
+    <h1>明日方舟 · 终末地</h1>
+    <p class="sub">先占位。等你想清楚要收哪几类信息，再按同一套数据格式填。</p>
+    <div class="ph">暂未录入内容</div>
+  </div>
+</div>
+
+<div id="v-yy" class="page">
+  <div class="wrap2">
+    <h1>燕云十六声</h1>
+    <p class="sub">先占位。装备词条、流派搭配这类信息，等你给口径再开工。</p>
+    <div class="ph">暂未录入内容</div>
+  </div>
+</div>
+
+<div id="v-daidai" class="page">
+  <div class="wrap2">
+    <h1>呆呆路线 <span class="badge a">首版</span></h1>
+    <p class="sub">每天一次「呆呆」任务：梦罗克 NPC 呆呆（morocc 154/97）领 30 只击杀，交任务拿 1 小时经验翻倍。下面按等级给「领呆之后去哪刷」。</p>
+
+    <ol class="steps4">
+      <li><b>领任务</b>梦罗克卡普拉左边找呆呆，每天一次，30 只指定怪。</li>
+      <li><b>顺手打</b>30 只就在主刷点打，不额外跑图；打完直接原地继续。</li>
+      <li><b>交任务</b>回梦罗克交付，拿呆呆 BUFF（1 小时经验 ×2，死亡消失）。</li>
+      <li><b>刷满 1 小时</b>按等级段表选点，怪等级压自身 +2~+10 最划算。</li>
+    </ol>
+
+    <div class="note warn"><b>BUFF 会掉：</b>死亡即消失，别在没复活手段时硬闯高密度图；挂机前先确认补给与复活道具。</div>
+
+    <h2 class="sec2">按等级选点</h2>
+    <div class="tblwrap"><table class="mt" id="ddTable"></table></div>
+
+    <h2 class="sec2">为什么这样选</h2>
+    <div class="note">
+      经验惩罚：怪比人高 <b>+10 级</b> 时 140%（最划算），+15 级掉到 115%，高 15 级以上只剩 40%；怪比人低 21 级以上直接 60% 以下。
+      所以表里刻意让「怪等级 − 自身等级」落在 +2~+10；等级差缩到 0 附近就该换图，不要恋战。
+    </div>
+    <div class="note">
+      100 级后可叠：呆呆 BUFF ＋ 幻影调查团每日（每图 100 只，给大额经验）；周末再叠周六/周日的周末副本。三者同一天做，经验最厚。
+    </div>
+    <p class="src">数据来源：官网「练级攻略」（2024-07-03）＋ 呆呆 BUFF 说明；等级段对应的怪物等级取自官网表。</p>
+  </div>
+</div>
+
+<div id="v-level" class="page">
+  <div class="wrap2">
+    <h1>练级路线 <span class="badge a">草稿</span></h1>
+    <p class="sub">先把官网那套「等级 → 练级点 → 怪物等级」原样收进来，作为底稿。展示方式按你的想法再改，数据先全。</p>
+
+    <h2 class="sec2">1–240+ 练级点</h2>
+    <div class="tblwrap"><table class="mt" id="lvTable"></table></div>
+
+    <h2 class="sec2">经验惩罚（决定选点）</h2>
+    <div class="tblwrap"><table class="mt" id="penTable"></table></div>
+
+    <h2 class="sec2">附加经验来源</h2>
+    <div class="tblwrap"><table class="mt">
+      <thead><tr><th>玩法</th><th>门槛</th><th>收益</th><th>备注</th></tr></thead>
+      <tbody>
+        <tr><td>呆呆任务</td><td>每日一次</td><td>1 小时经验 ×2</td><td>梦罗克 154/97，打 30 只；死亡消失</td></tr>
+        <tr><td>乐园团面板任务</td><td>86 级前</td><td>经验 + 免费传送</td><td>前期主线之外的补充</td></tr>
+        <tr><td>周末副本</td><td>周六、日各一次</td><td>高经验</td><td>怪弱经验高，建议组队</td></tr>
+        <tr><td>幻影调查团每日</td><td>100 级</td><td>每图 100 只大额经验</td><td>各幻影图内找团员接</td></tr>
+        <tr><td>噩梦吉特巴（钢琴本）</td><td>120 级</td><td>大量经验</td><td>副本形式</td></tr>
+        <tr><td>国王鞋跟</td><td>130 级</td><td>大量经验</td><td>副本形式</td></tr>
+      </tbody>
+    </table></div>
+
+    <div class="note warn"><b>这是草稿：</b>表格是「一条一行」的平铺结构，交互按你的思路再定（比如按等级滑杆、按职业、按可达性）。数据结构见页面脚本里的 <code>LV</code> / <code>DD</code> 数组，改数据即可。</div>
+    <p class="src">数据来源：官网「练级攻略」2024-07-03；怪物等级为官网标注值。</p>
+  </div>
+</div>
+
+<div id="v-dungeon" class="page">
+  <div class="wrap2">
+    <h1>副本</h1>
+    <p class="sub">人数、CD、掉落、机制要点——这块还没开始录。</p>
+    <div class="ph">待建：等你给一份副本清单（或截图），我按同一套数据格式铺进去。</div>
+  </div>
+</div>
+
+
+
+<header class="orig">
   <div class="topbar">
     <div>
       <div class="t1">仙境传说起源 · <em>时装附魔配装对比器</em></div>
@@ -238,12 +444,12 @@ nav a{border-radius:4px}
     </div>
     <nav>
       <a href="#cmp" class="on" data-view="cmp">配装对比</a>
-      <a href="#index" data-view="index">附魔石总表 326</a>
+      <a href="#index" data-view="index">附魔石总表 317</a>
     </nav>
   </div>
 </header>
 
-<main>
+<main id="v-enchant" class="page">
 <div id="view-cmp" class="view on">
 
   <div class="hint">
@@ -296,7 +502,7 @@ nav a{border-radius:4px}
 
 <div id="view-index" class="view">
   <div class="hint">
-    <b>全部 326 颗</b>（箱子 8~33 去重后，再用官方道具库补了漏项的 33 颗）。「首见箱」是它第一次出现的箱子编号，后面几期是否复刻看总表；同名石在不同箱子里重复出现已合并。
+    <b>全部 317 颗</b>（箱子 8~33 去重后，再用官方道具库补了漏项的 33 颗）。「首见箱」是它第一次出现的箱子编号，后面几期是否复刻看总表；同名石在不同箱子里重复出现已合并。
   </div>
   <div class="index-tools">
     <input type="search" id="q" placeholder="搜石名或效果，例如：变咏 / 彗星 / 暴击 / 披肩">
@@ -1577,7 +1783,7 @@ function renderChips(){
 /* ===== 路由与事件 ===== */
 function route(){
   const v = (location.hash||'#cmp').replace('#','');
-  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on', a.dataset.view===v));
+  document.querySelectorAll('header.orig nav a').forEach(a=>a.classList.toggle('on', a.dataset.view===v));
   document.getElementById('view-cmp').classList.toggle('on', v!=='index');
   document.getElementById('view-index').classList.toggle('on', v==='index');
   if(v==='index') renderIndex();
@@ -1676,5 +1882,128 @@ route();
   if(bad.length) console.warn('[模型校验]', bad);
 })();
 </script>
+
+
+<script>
+/* ===== 站点路由 ===== */
+const PAGES={home:'#v-home',ro:'#v-ro',enchant:'#v-enchant',daidai:'#v-daidai',level:'#v-level',dungeon:'#v-dungeon',ef:'#v-ef',yy:'#v-yy'};
+function parseHash(){
+  const h=(location.hash||'#/');
+  if(h==='#cmp'||h==='#index') return {g:'ro',m:'enchant'};
+  const p=h.replace(/^#\/?/,'').split('/').filter(Boolean);
+  if(!p.length) return {g:'home',m:'home'};
+  if(p[0]==='ro') return {g:'ro',m:p[1]||'hub'};
+  if(p[0]==='ef'||p[0]==='yy') return {g:p[0],m:'hub'};
+  return {g:'home',m:'home'};
+}
+function renderSite(){
+  const {g,m}=parseHash();
+  const key=(g==='ro')?((m&&m!=='hub')?m:'ro'):g;
+  document.body.dataset.game=g; document.body.dataset.mod=(g==='ro'?m||'hub':g);
+  Object.keys(PAGES).forEach(k=>{
+    const el=document.querySelector(PAGES[k]); if(!el) return;
+    el.classList.toggle('on', k===key);
+  });
+  document.getElementById('roNav').classList.toggle('on', g==='ro');
+  document.querySelectorAll('#gameNav button').forEach(b=>b.classList.toggle('on', b.dataset.g===g));
+  document.querySelectorAll('#roNav button').forEach(b=>b.classList.toggle('on', b.dataset.m===(m||'hub')));
+  if(key==='enchant' && typeof route==='function') route();
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange', renderSite);
+document.querySelectorAll('#gameNav button').forEach(b=>b.addEventListener('click',()=>{ location.hash = b.dataset.g==='home' ? '#/' : ('#/'+b.dataset.g); }));
+document.querySelectorAll('#roNav button').forEach(b=>b.addEventListener('click',()=>{ location.hash = b.dataset.m==='hub' ? '#/ro' : ('#/ro/'+b.dataset.m); }));
+document.querySelectorAll('[data-go]').forEach(el=>el.addEventListener('click',()=>{ location.hash = el.dataset.go; }));
+
+/* ===== 呆呆路线数据 ===== */
+const DD=[
+ ['1–10','普隆德拉南门外','波利[1]、宝贝波利[1]、疯兔[3]、绿棉虫[6]','30 只两分钟清完，交任务不耽误练级','新手直接在此打满 30 只再交'],
+ ['10–20','普隆德拉下左','蝗虫[15]、小野猪[14]','怪比人高 3–5 级，140% 区间','顺手捡蝗虫腿'],
+ ['20–30','斐扬下右','魔菇[18]、森灵[17]、青蛇[18]','密度高，30 只最省时','蘑菇孢子可以留'],
+ ['20–30','斐扬下右下','大脚熊[29]','单只经验高、血厚，效率看装备','装备弱就别硬来'],
+ ['30–55','斐扬下左','狼[45]、艾斯蜘蛛[47]','等级差合适，适合打满 1 小时','蜘蛛毒要带解毒'],
+ ['30–55','兽人村','兽人战士[44]、兽人女战士[45]、兽人婴儿[43]','三只同图，30 只轻松','抢怪多，错峰去'],
+ ['55–70','兽人洞穴','兽人腐尸[51]、邪骸兽人[53]、红蝙蝠[47]','洞穴密度大，站桩刷','注意红蝙蝠围攻'],
+ ['71–85','修道院（乐园团任务图）','恶灵[?]、闇神官[?]','面板任务 + 呆呆同图，跑一趟两件事','86 级前有免费传送'],
+ ['86–99','伯仁斯下','石头波利[95]','石头波利密度高，公认效率点','乐园团 30 只看板可并行'],
+ ['95–115','伯仁斯上上左','熔岩波利[110]','怪高 10–15 级，压在 140% 边缘','火抗装备更稳'],
+ ['106–127','梦魇金字塔 1 层','灭绝木乃伊[117]、灭绝木乃伊犬[115]、灭绝米洛斯[121]','密度双倍，1 小时能刷满','注意诅咒'],
+ ['110–125','依斯鲁得海底洞穴 6 层','赛杜拉[110]、深海电鳗[113]、酱缸章鱼[115]、大脚龙虾[117]','密度双倍，适合群刷','水图视野差'],
+ ['128–144','花开伊始的大地 / 喵族龙窟 2 层','花妖精[143]、花瓣怪虫[141] / 突击巴西利斯克[140]、丛林曼陀罗魔花[144]','两图二选一，看抗性','龙窟 2 层路线短'],
+ ['135–160','喵族龙窟 3 层 / 彩虹桥高塔 2 层','突击巴西利斯克[148]、果实食人蜘蛛[150] / 古灵精怪书[143]、恶灵之雾[146]等','高塔怪等级跨度大，选中间层','高塔可挂机'],
+ ['140–175','考古日常 / 深渊海底洞穴上层','深海乌贼[149]、深海人鱼[149]、深海狄奥斯[150]','幻影图无经验惩罚，挂机首选','先做前置任务'],
+ ['153–185','贝鲁兹中央广场 / 研究洞','修缮机器人[155]、勘查机器人[168]、探索机器人[171]','机器人经验高、刷新稳','组队更好清'],
+ ['175–200','深渊古城 / 深渊海底下层','污染邪骸浪人[187]、污染史汀[180]、深海异变鱼[199]','后期主力图，怪高 10 级左右','注意群体仇恨'],
+ ['200–230','实验体废弃场 / 尼芙菲姆密穴','巨型卡夫特[203]、普拉加里安[215]、南瓜灵[213]、无颅游魂[215]','200+ 两张图轮换','密穴怪密度高'],
+ ['215–240','废弃研究所阿米希提娅 1–2 层','变异凯美拉系列[227–244]','当前版本顶端练级点','需一定装备基础'],
+ ['240+','尼芙菲姆密穴 2 层 崩塌的歌剧院','小丑兔斯拉[255]、蓝月魔女[255]、喜庆鬼娃树[253]','满级后刷材料与经验','注意控场']
+];
+(function(){
+  const t=document.getElementById('ddTable');
+  let h='<thead><tr><th>等级段</th><th>主刷点</th><th>主要怪（等级）</th><th>为什么选它</th><th>备注</th></tr></thead><tbody>';
+  DD.forEach(r=>{ h+='<tr><td class="lv">'+r[0]+'</td><td class="map">'+r[1]+'</td><td class="mob">'+r[2]+'</td><td>'+r[3]+'</td><td>'+r[4]+'</td></tr>'; });
+  t.innerHTML=h+'</tbody>';
+})();
+
+/* ===== 练级路线数据 ===== */
+const LV=[
+ ['1~20','新手任务','跟主线走，出新手村前不用刻意刷'],
+ ['1~10','普隆德拉南门外','波利[1]、宝贝波利[1]、疯兔[3]、绿棉虫[6]'],
+ ['10~20','普隆德拉下左','蝗虫[15]、小野猪[14]'],
+ ['20~30','斐扬下右','魔菇[18]、森灵[17]、青蛇[18]'],
+ ['20~30','斐扬下右下','大脚熊[29]'],
+ ['30~55','斐扬下左','狼[45]、艾斯蜘蛛[47]'],
+ ['30~55','兽人村','兽人战士[44]、兽人女战士[45]、兽人婴儿[43]'],
+ ['55~70','兽人洞穴','兽人腐尸[51]、邪骸兽人[53]、红蝙蝠[47]'],
+ ['55~70','乐园团 交野猪毛任务','狩猎野猪的痕迹：野猪毛 ×30'],
+ ['71~85','乐园团 修道院任务','消灭恶灵 ×30、闇神官 ×30'],
+ ['86~99','伯仁斯下','石头波利[95]'],
+ ['95~115','伯仁斯上上左','熔岩波利[110]'],
+ ['85~110','诺可罗德 2 层','火焰妖[101]、七彩飞龙[105]、七彩地龙[105]、七彩梦魇[107]、赤焰小恶魔[104]、沙漠毒蝎[100]'],
+ ['106~127','梦魇金字塔 1 层','灭绝木乃伊[117]、灭绝木乃伊犬[115]、灭绝米洛斯[121]（密度双倍）'],
+ ['110~125','依斯鲁得海底洞穴 6 层','赛杜拉[110]、深海电鳗[113]、酱缸章鱼[115]、大脚龙虾[117]（密度双倍）'],
+ ['128~143','花开伊始的大地','花妖精[143]、花瓣怪虫[141]'],
+ ['129~144','喵族龙窟 2 层','突击巴西利斯克[140]、丛林曼陀罗魔花[144]'],
+ ['135~150','喵族龙窟 3 层','突击巴西利斯克[148]、果实食人蜘蛛[150]'],
+ ['134~160','彩虹桥高塔 2 层','古灵精怪书[143]、恶灵之雾[146]、元素鬼火(红)[149]、元素鬼火(褐)[147]'],
+ ['140~175','考古日常任务','140 级接前置任务，之后做日常'],
+ ['140+','深渊海底洞穴上层（幻影）','深海乌贼[149]、深海人鱼士兵[148]、深海人鱼[149]、深海电鳗[147]、深海狄奥斯[150]（无经验惩罚）'],
+ ['153~175','贝鲁兹中央广场','修缮机器人[155]、勘查机器人[168]'],
+ ['153~175','贝鲁兹研究洞','探索机器人[171]、修复机器人[158]'],
+ ['148~163','梦魇钟楼 3 层','大钟怪[163]'],
+ ['150+','幻影乌龟岛 1 层（幻影）','不祥果树龟[157]、不祥岩石龟[161]（无经验惩罚）'],
+ ['160+','北边洞穴 卢安达（幻影）','古代钟乳巨石怪[167]、古代邪恶摩艾[166]、古代伍坦战士[167]、古代伍坦防御者[169]、古代伍坦弹弓手[164]、古代石炮火树[166]、古代三叶虫[164]'],
+ ['170+','扭曲的迷藏森林（幻影）','混沌螳螂[174]、混沌幽灵波利[173]、混沌小巴风特[177]、混沌灰森灵[172]、混沌黑蛇[176]、混沌赤苍蝇[175]、混沌波波利[173]、混沌狂暴螳螂[177]'],
+ ['175~185','深渊古城','污染邪骸浪人[187]、污染史汀[180]、污染幽灵剑士[185]、污染幽灵弓箭手[184]、火魔巫师[189]、冰魔巫师[189]、越狱腐尸[186]、冰冻蝙蝠弓箭手[186]'],
+ ['180+','深渊海底洞穴下层（幻影）','深海异变鱼[199]、深海赛杜拉[199]、深海剑鱼[199]、深海海神[201]、深海大脚龙虾[205]（无经验惩罚）'],
+ ['180+','古代奥丁神殿','天使方体恶魔[196]、神圣皮影魔[202]、神圣彩色皮影魔[201]'],
+ ['180+','艾音贝赫矿山 3 层','紫色矿石魔[190]、绿色矿石魔[190]、红色矿石魔[190]、白色矿石魔[190]、珠宝蜘蛛[191]、深渊矿工魔[190]、绝命毒雾[188]、夺命毒雾[188]'],
+ ['190+','毁葛深渊湖水 地下洞穴 4 层','骷髅俄希托斯[207]、骷髅贝勒斯[206]、紫色贝勒斯[202]、银白光俄希托斯[205]、暗黑俄希托斯[205]'],
+ ['200+','实验体废弃场鲁杜斯 4 层','巨型卡夫特[203]、普拉加里安[215]、朵洛里安[214]、戴德雷[214]、贝纳迪[213]'],
+ ['200+','尼芙菲姆密穴 1 层 亡者宴会厅','南瓜灵[213]、幽灵魔[213]、无颅游魂[215]、残暴怪人[214]'],
+ ['215+','废弃研究所阿米希提娅 1 层 综合研究室','变异利图斯凯美拉[228]、变异水精灵凯美拉[230]、变异菲利亚凯美拉[229]、变异阿米特拉凯美拉[227]'],
+ ['230+','废弃研究所阿米希提娅 2 层 集中培养室','变异凯伦西斯凯美拉[244]、变异熔岩凯美拉[243]、变异纳佩奥凯美拉[244]、变异独角光辉凯美拉[244]'],
+ ['240+','尼芙菲姆密穴 2 层 崩塌的歌剧院','小丑兔斯拉[255]、小丑假面鬼[254]、蓝月魔女[255]、喜庆鬼娃树[253]']
+];
+const PEN=[
+ ['+15 以上','40%'],['+15','115%'],['+14','120%'],['+13','125%'],['+12','130%'],['+11','135%'],
+ ['+10','140%'],['+9','135%'],['+8','130%'],['+7','125%'],['+6','120%'],['+5','115%'],['+4','110%'],
+ ['+3','105%'],['+2 ~ −5','100%'],['−6 ~ −10','95%'],['−11 ~ −15','90%'],['−16 ~ −20','85%'],
+ ['−21 ~ −25','60%'],['−26 ~ −30','30%'],['−30 以下','10%']
+];
+(function(){
+  const t=document.getElementById('lvTable');
+  let h='<thead><tr><th>等级段</th><th>练级点 / 任务</th><th>主要怪（等级）</th></tr></thead><tbody>';
+  LV.forEach(r=>{ h+='<tr><td class="lv">'+r[0]+'</td><td class="map">'+r[1]+'</td><td class="mob">'+r[2]+'</td></tr>'; });
+  t.innerHTML=h+'</tbody>';
+  const p=document.getElementById('penTable');
+  let h2='<thead><tr><th>怪物等级 − 玩家等级</th><th>经验倍率</th></tr></thead><tbody>';
+  PEN.forEach(r=>{ h2+='<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>'; });
+  p.innerHTML=h2+'</tbody>';
+})();
+
+renderSite();
+</script>
+
 </body>
 </html>
