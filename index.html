@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>我的游戏资料库 · 仙境传说 / 终末地 / 燕云十六声</title>
+<title>THE OLD AND NEW DAYS · 仙境传说 / 终末地 / 燕云十六声</title>
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@600;700&display=swap">
 <style>
 :root{
@@ -283,6 +283,20 @@ table.mt td.mob{color:#5f6771;line-height:1.6}
 .note.warn{border-color:#f0d9a8;background:#fdfaf2;color:#6b5223}
 .src{font-size:12px;color:#98a0a9;margin-top:16px}
 .ph{background:#fff;border:1px dashed #d7dbe2;border-radius:6px;padding:28px;text-align:center;color:#8b939e;font-size:13px}
+/* ===== 首页封面卡 ===== */
+.covgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.covcard{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden;cursor:pointer;transition:.18s;display:flex;flex-direction:column}
+.covcard:hover{border-color:#c9d2e0;box-shadow:0 4px 18px rgba(30,40,60,.08)}
+.covcard .cov{position:relative;aspect-ratio:16/9;overflow:hidden;background:#eef0f3}
+.covcard .cov img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .45s ease}
+.covcard:hover .cov img{transform:scale(1.045)}
+.covcard .cov .chip{position:absolute;left:10px;top:10px;font-size:11px;padding:2px 8px;border-radius:3px;background:rgba(20,24,28,.72);color:#fff;letter-spacing:.3px}
+.covcard .gcbody{padding:13px 16px 14px}
+.covcard .gcbody b{display:block;font-size:16px;color:#1c2026;letter-spacing:.2px}
+.covcard .gcbody .gsub{font-size:12px;color:#8b939e;margin:2px 0 9px}
+.covcard .row{font-size:12.5px;color:#5f6771;display:flex;justify-content:space-between;padding:5px 0}
+.covcard .row+.row{border-top:1px dashed #eceff3}
+.covcard .num{color:#1c7a52;font-weight:600}
 
 </style>
 </head>
@@ -290,7 +304,7 @@ table.mt td.mob{color:#5f6771;line-height:1.6}
 
 <header class="site">
   <div class="si">
-    <div class="slogo"><b>我的游戏资料库</b><span>个人向 · 攻略与工具</span></div>
+    <div class="slogo"><b>THE OLD AND NEW DAYS</b><span>个人向 · 攻略与工具</span></div>
     <div class="sgames" id="gameNav">
       <button type="button" data-g="home">首页</button>
       <button type="button" data-g="ro">仙境传说</button>
@@ -311,28 +325,37 @@ table.mt td.mob{color:#5f6771;line-height:1.6}
 
 <div id="v-home" class="page">
   <div class="wrap2">
-    <h1>我的游戏资料库</h1>
+    <h1>THE OLD AND NEW DAYS</h1>
     <p class="sub">自用的攻略与工具站：查得动、改得快，数据都写在页面里，不依赖任何服务。</p>
-    <div class="grid-k">
-      <div class="gcard" data-go="#/ro">
-        <b>仙境传说 · 起源</b>
-        <div class="gsub">正式服（国服 zhaouc）</div>
-        <div class="row"><span>附魔搭配</span><span class="num">317 颗石</span></div>
-        <div class="row"><span>呆呆路线</span><span class="num">20 段</span></div>
-        <div class="row"><span>练级路线</span><span class="num">37 条</span></div>
-        <div class="row"><span>副本</span><span>待建</span></div>
+    <div class="covgrid">
+      <div class="covcard" data-go="#/ro">
+        <div class="cov"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/PGOebE06DoCCXLxEGCXcYfPgn3g" alt="仙境传说 · 起源"><span class="chip">正式服</span></div>
+        <div class="gcbody">
+          <b>仙境传说 · 起源</b>
+          <div class="gsub">国服 zhaouc · 4 个模块</div>
+          <div class="row"><span>附魔搭配</span><span class="num">317 颗石</span></div>
+          <div class="row"><span>呆呆路线</span><span class="num">20 段</span></div>
+          <div class="row"><span>练级路线</span><span class="num">37 条</span></div>
+          <div class="row"><span>副本</span><span>待建</span></div>
+        </div>
       </div>
-      <div class="gcard" data-go="#/ef">
-        <b>明日方舟 · 终末地</b>
-        <div class="gsub">模块规划中</div>
-        <div class="row"><span>干员 / 专武</span><span>待建</span></div>
-        <div class="row"><span>基建生产</span><span>待建</span></div>
+      <div class="covcard" data-go="#/ef">
+        <div class="cov"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/O2HWbkqu3okfVaxSpbfc3rMXnRd" alt="明日方舟 · 终末地"><span class="chip">规划中</span></div>
+        <div class="gcbody">
+          <b>明日方舟 · 终末地</b>
+          <div class="gsub">模块规划中</div>
+          <div class="row"><span>干员 / 专武</span><span>待建</span></div>
+          <div class="row"><span>基建生产</span><span>待建</span></div>
+        </div>
       </div>
-      <div class="gcard" data-go="#/yy">
-        <b>燕云十六声</b>
-        <div class="gsub">模块规划中</div>
-        <div class="row"><span>装备词条</span><span>待建</span></div>
-        <div class="row"><span>流派搭配</span><span>待建</span></div>
+      <div class="covcard" data-go="#/yy">
+        <div class="cov"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Vf5abplfyozdMjxYDdncAAyFnCf" alt="燕云十六声"><span class="chip">规划中</span></div>
+        <div class="gcbody">
+          <b>燕云十六声</b>
+          <div class="gsub">模块规划中</div>
+          <div class="row"><span>装备词条</span><span>待建</span></div>
+          <div class="row"><span>流派搭配</span><span>待建</span></div>
+        </div>
       </div>
     </div>
     <div class="note">每个游戏一个主页，主页下挂模块；模块之间互不影响，加内容＝加数据。</div>
