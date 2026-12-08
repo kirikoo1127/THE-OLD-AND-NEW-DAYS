@@ -282,6 +282,9 @@ table.mt td.mob{color:#5f6771;line-height:1.6}
 .note{border-left:3px solid #d7dae0;background:#fbfcfd;padding:10px 14px;font-size:12.5px;color:#5f6771;border-radius:0 4px 4px 0;margin:12px 0}
 .note.warn{border-color:#f0d9a8;background:#fdfaf2;color:#6b5223}
 .src{font-size:12px;color:#98a0a9;margin-top:16px}
+.mt td.rmk{font-size:12.5px;color:#7d848d}
+.mt td.route{font-weight:700;color:#12202f;background:#f2f8f4;letter-spacing:.3px}
+.mt th:nth-child(3){background:#f2f8f4}
 .ph{background:#fff;border:1px dashed #d7dbe2;border-radius:6px;padding:28px;text-align:center;color:#8b939e;font-size:13px}
 /* ===== 首页封面卡 ===== */
 .covgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
@@ -317,7 +320,7 @@ table.mt td.mob{color:#5f6771;line-height:1.6}
   <div class="si">
     <button type="button" data-m="hub">概览</button>
     <button type="button" data-m="enchant">附魔搭配</button>
-    <button type="button" data-m="daidai">呆呆路线</button>
+    <button type="button" data-m="daidai">呆呆日常</button>
     <button type="button" data-m="level">练级路线</button>
     <button type="button" data-m="dungeon">副本</button>
   </div>
@@ -333,8 +336,9 @@ table.mt td.mob{color:#5f6771;line-height:1.6}
         <div class="gcbody">
           <b>仙境传说 · 起源</b>
           <div class="gsub">国服 zhaouc · 4 个模块</div>
-          <div class="row"><span>附魔搭配</span><span class="num">317 颗石</span></div>
-          <div class="row"><span>呆呆路线</span><span class="num">20 段</span></div>
+          <div class="row"><span>附魔石条目</span><span class="num">317 条</span></div>
+          <div class="row"><span>其中能算出数值</span><span class="num">253 条</span></div>
+          <div class="row"><span>呆呆日常</span><span class="num">13 类怪</span></div>
           <div class="row"><span>练级路线</span><span class="num">37 条</span></div>
           <div class="row"><span>副本</span><span>待建</span></div>
         </div>
@@ -365,10 +369,10 @@ table.mt td.mob{color:#5f6771;line-height:1.6}
 <div id="v-ro" class="page">
   <div class="wrap2">
     <h1>仙境传说 · 起源 <span class="badge g">正式服</span></h1>
-    <p class="sub">当前四个模块：附魔搭配已成型，呆呆与练级为首版数据，副本待建。</p>
+    <p class="sub">当前四个模块：附魔搭配已成型，呆呆日常与练级为首版数据，副本待建。</p>
     <div class="grid-k">
-      <div class="gcard" data-go="#/ro/enchant"><b>附魔搭配</b><div class="gsub">时装附魔石五槽配装与多方案对比</div><div class="row"><span>石头 / 模型</span><span class="num">317 / 253</span></div></div>
-      <div class="gcard" data-go="#/ro/daidai"><b>呆呆路线</b><div class="gsub">每日 30 只 + 1 小时双倍怎么走</div><div class="row"><span>等级段</span><span class="num">20</span></div></div>
+      <div class="gcard" data-go="#/ro/enchant"><b>附魔搭配</b><div class="gsub">时装附魔石五槽配装与多方案对比</div><div class="row"><span>收录附魔石</span><span class="num">317 条</span></div><div class="row"><span>其中能算出数值</span><span class="num">253 条</span></div></div>
+      <div class="gcard" data-go="#/ro/daidai"><b>呆呆日常</b><div class="gsub">每日 30 只，13 类任务怪点位</div><div class="row"><span>任务怪</span><span class="num">13 类</span></div></div>
       <div class="gcard" data-go="#/ro/level"><b>练级路线</b><div class="gsub">1–240+ 练级点与怪物等级</div><div class="row"><span>条目</span><span class="num">37</span></div></div>
       <div class="gcard" data-go="#/ro/dungeon"><b>副本</b><div class="gsub">人数、CD、掉落、机制</div><div class="row"><span>状态</span><span>待建</span></div></div>
     </div>
@@ -393,30 +397,14 @@ table.mt td.mob{color:#5f6771;line-height:1.6}
 
 <div id="v-daidai" class="page">
   <div class="wrap2">
-    <h1>呆呆路线 <span class="badge a">首版</span></h1>
-    <p class="sub">每天一次「呆呆」任务：梦罗克 NPC 呆呆（morocc 154/97）领 30 只击杀，交任务拿 1 小时经验翻倍。下面按等级给「领呆之后去哪刷」。</p>
+    <h1>呆呆日常任务怪地点</h1>
 
-    <ol class="steps4">
-      <li><b>领任务</b>梦罗克卡普拉左边找呆呆，每天一次，30 只指定怪。</li>
-      <li><b>顺手打</b>30 只就在主刷点打，不额外跑图；打完直接原地继续。</li>
-      <li><b>交任务</b>回梦罗克交付，拿呆呆 BUFF（1 小时经验 ×2，死亡消失）。</li>
-      <li><b>刷满 1 小时</b>按等级段表选点，怪等级压自身 +2~+10 最划算。</li>
-    </ol>
+    <div class="note"><b>使用技巧：</b>呆呆可以提供经验增加 100% 的 BUFF，持续 1 小时，每天可以领取一次。领到 BUFF 后先下线，计时会暂停；下次上线接着用，就能练满 2 小时的呆呆。</div>
 
-    <div class="note warn"><b>BUFF 会掉：</b>死亡即消失，别在没复活手段时硬闯高密度图；挂机前先确认补给与复活道具。</div>
-
-    <h2 class="sec2">按等级选点</h2>
+    <h2 class="sec2">任务怪与地点</h2>
     <div class="tblwrap"><table class="mt" id="ddTable"></table></div>
 
-    <h2 class="sec2">为什么这样选</h2>
-    <div class="note">
-      经验惩罚：怪比人高 <b>+10 级</b> 时 140%（最划算），+15 级掉到 115%，高 15 级以上只剩 40%；怪比人低 21 级以上直接 60% 以下。
-      所以表里刻意让「怪等级 − 自身等级」落在 +2~+10；等级差缩到 0 附近就该换图，不要恋战。
-    </div>
-    <div class="note">
-      100 级后可叠：呆呆 BUFF ＋ 幻影调查团每日（每图 100 只，给大额经验）；周末再叠周六/周日的周末副本。三者同一天做，经验最厚。
-    </div>
-    <p class="src">数据来源：官网「练级攻略」（2024-07-03）＋ 呆呆 BUFF 说明；等级段对应的怪物等级取自官网表。</p>
+    <p class="src">来源：B 站「兴宝铺」<a href="https://www.bilibili.com/video/BV18t8h6JE6c/" target="_blank" rel="noreferrer">《仙境传说呆呆任务怪物地点攻略》</a>（BV18t8h6JE6c）实拍演示与片中表格。</p>
   </div>
 </div>
 
@@ -467,7 +455,7 @@ table.mt td.mob{color:#5f6771;line-height:1.6}
     </div>
     <nav>
       <a href="#cmp" class="on" data-view="cmp">配装对比</a>
-      <a href="#index" data-view="index">附魔石总表 317</a>
+      <a href="#index" data-view="index">附魔石总表 317 条</a>
     </nav>
   </div>
 </header>
@@ -525,7 +513,7 @@ table.mt td.mob{color:#5f6771;line-height:1.6}
 
 <div id="view-index" class="view">
   <div class="hint">
-    <b>全部 317 颗</b>（箱子 8~33 去重后，再用官方道具库补了漏项的 33 颗）。「首见箱」是它第一次出现的箱子编号，后面几期是否复刻看总表；同名石在不同箱子里重复出现已合并。
+    <b>全部 317 条（同一颗石按头上​/头中​/头下​/披肩​/双重分别计）</b>（箱子 8~33 去重后，再用官方道具库补了漏项的 33 颗）。「首见箱」是它第一次出现的箱子编号，后面几期是否复刻看总表；同名石在不同箱子里重复出现已合并。
   </div>
   <div class="index-tools">
     <input type="search" id="q" placeholder="搜石名或效果，例如：变咏 / 彗星 / 暴击 / 披肩">
@@ -1483,7 +1471,7 @@ function renderDetail(){
     }
     if(noModel.length){
       h += '<div class="fh">未纳入数值汇总</div><ul>';
-      [...new Set(noModel)].forEach(n=>{ h += '<li><span class="chip none">'+esc(n)+'</span><span class="fv" style="color:#7c8899">无可用数值模型，只在原文里说明</span></li>'; });
+      [...new Set(noModel)].forEach(n=>{ h += '<li><span class="chip none">'+esc(n)+'</span><span class="fv" style="color:#7c8899">描述无法量化，不参与计算，请对着原文核</span></li>'; });
       h += '</ul>';
     }
     h += '</div>';
@@ -1852,7 +1840,7 @@ const SKILL_PAIR_FIX = [
 ];
 SKILL_PAIR_FIX.forEach(function(it){
   const m=M[it[0]];
-  if(!m||!m.pairs){ console.warn('缺模型',it[0]); return; }
+  if(!m||!m.pairs){ console.warn('缺少可算数值',it[0]); return; }
   const p=m.pairs.filter(function(x){return x.slot===it[1]&&x.name===it[2];})[0];
   if(!p){ console.warn('未找到联动',it[0],it[1],it[2]); return; }
   p.eff=it[3];
@@ -1940,31 +1928,25 @@ document.querySelectorAll('[data-go]').forEach(el=>el.addEventListener('click',(
 
 /* ===== 呆呆路线数据 ===== */
 const DD=[
- ['1–10','普隆德拉南门外','波利[1]、宝贝波利[1]、疯兔[3]、绿棉虫[6]','30 只两分钟清完，交任务不耽误练级','新手直接在此打满 30 只再交'],
- ['10–20','普隆德拉下左','蝗虫[15]、小野猪[14]','怪比人高 3–5 级，140% 区间','顺手捡蝗虫腿'],
- ['20–30','斐扬下右','魔菇[18]、森灵[17]、青蛇[18]','密度高，30 只最省时','蘑菇孢子可以留'],
- ['20–30','斐扬下右下','大脚熊[29]','单只经验高、血厚，效率看装备','装备弱就别硬来'],
- ['30–55','斐扬下左','狼[45]、艾斯蜘蛛[47]','等级差合适，适合打满 1 小时','蜘蛛毒要带解毒'],
- ['30–55','兽人村','兽人战士[44]、兽人女战士[45]、兽人婴儿[43]','三只同图，30 只轻松','抢怪多，错峰去'],
- ['55–70','兽人洞穴','兽人腐尸[51]、邪骸兽人[53]、红蝙蝠[47]','洞穴密度大，站桩刷','注意红蝙蝠围攻'],
- ['71–85','修道院（乐园团任务图）','恶灵[?]、闇神官[?]','面板任务 + 呆呆同图，跑一趟两件事','86 级前有免费传送'],
- ['86–99','伯仁斯下','石头波利[95]','石头波利密度高，公认效率点','乐园团 30 只看板可并行'],
- ['95–115','伯仁斯上上左','熔岩波利[110]','怪高 10–15 级，压在 140% 边缘','火抗装备更稳'],
- ['106–127','梦魇金字塔 1 层','灭绝木乃伊[117]、灭绝木乃伊犬[115]、灭绝米洛斯[121]','密度双倍，1 小时能刷满','注意诅咒'],
- ['110–125','依斯鲁得海底洞穴 6 层','赛杜拉[110]、深海电鳗[113]、酱缸章鱼[115]、大脚龙虾[117]','密度双倍，适合群刷','水图视野差'],
- ['128–144','花开伊始的大地 / 喵族龙窟 2 层','花妖精[143]、花瓣怪虫[141] / 突击巴西利斯克[140]、丛林曼陀罗魔花[144]','两图二选一，看抗性','龙窟 2 层路线短'],
- ['135–160','喵族龙窟 3 层 / 彩虹桥高塔 2 层','突击巴西利斯克[148]、果实食人蜘蛛[150] / 古灵精怪书[143]、恶灵之雾[146]等','高塔怪等级跨度大，选中间层','高塔可挂机'],
- ['140–175','考古日常 / 深渊海底洞穴上层','深海乌贼[149]、深海人鱼[149]、深海狄奥斯[150]','幻影图无经验惩罚，挂机首选','先做前置任务'],
- ['153–185','贝鲁兹中央广场 / 研究洞','修缮机器人[155]、勘查机器人[168]、探索机器人[171]','机器人经验高、刷新稳','组队更好清'],
- ['175–200','深渊古城 / 深渊海底下层','污染邪骸浪人[187]、污染史汀[180]、深海异变鱼[199]','后期主力图，怪高 10 级左右','注意群体仇恨'],
- ['200–230','实验体废弃场 / 尼芙菲姆密穴','巨型卡夫特[203]、普拉加里安[215]、南瓜灵[213]、无颅游魂[215]','200+ 两张图轮换','密穴怪密度高'],
- ['215–240','废弃研究所阿米希提娅 1–2 层','变异凯美拉系列[227–244]','当前版本顶端练级点','需一定装备基础'],
- ['240+','尼芙菲姆密穴 2 层 崩塌的歌剧院','小丑兔斯拉[255]、蓝月魔女[255]、喜庆鬼娃树[253]','满级后刷材料与经验','注意控场']
+ ['呆呆接取','盗贼系列→逐影（三转）','梦罗克 → 中间水池找呆呆','每日一次，共 30 只'],
+ ['苍蝇','法师系列→巫师（二转）','吉芬 → 出城右边',''],
+ ['蝗虫','剑士系列→符文骑士（三转）','普城 → 下左','任务描述为摇滚蝗虫，实际找蝗虫就行'],
+ ['大嘴鸟','剑士系列→符文骑士（三转）','普城 → 下下下',''],
+ ['黑蚁','法师系列→大法师（三转）','梦罗克 → 下左，右下角洞穴进去 → 向下走',''],
+ ['兽人女战士','剑士系列→符文骑士（三转）','普城 → 卡普拉传送 → 兽人村落 → 右边',''],
+ ['将军魔牌','其他职业→拳圣（一转）','斐扬 → 右下右',''],
+ ['螳螂','初心者系列→超级初心者（一转）','艾尔帕兰 → 上或下，往下走',''],
+ ['七彩大嘴鸟','初心者系列→超级初心者（一转）','艾尔帕兰 → 上上，往上走',''],
+ ['米糕','商人系列→商人（一转）','艾尔贝塔 → 右下码头 → 坐船到龙之城',''],
+ ['小恶魔','法师系列→巫师（二转）','吉芬 → 进地下 3 楼',''],
+ ['沙漠之狼','服事系列→修罗（三转）','中央下方卡普拉 → 拉赫 → 右上上上',''],
+ ['幽灵剑士','法师系列→巫师（二转）','吉芬 → 左左上左 → 古城 9 点位置进骑士团 1 楼',''],
+ ['昂坎图','商人系列→商人（一转）','艾尔贝塔 3 点方向 → 坐船到马来 → 右上','']
 ];
 (function(){
   const t=document.getElementById('ddTable');
-  let h='<thead><tr><th>等级段</th><th>主刷点</th><th>主要怪（等级）</th><th>为什么选它</th><th>备注</th></tr></thead><tbody>';
-  DD.forEach(r=>{ h+='<tr><td class="lv">'+r[0]+'</td><td class="map">'+r[1]+'</td><td class="mob">'+r[2]+'</td><td>'+r[3]+'</td><td>'+r[4]+'</td></tr>'; });
+  let h='<thead><tr><th>任务怪</th><th>萌萌传送职业</th><th>目的地与路线</th><th>备注</th></tr></thead><tbody>';
+  DD.forEach(r=>{ h+='<tr><td class="lv">'+r[0]+'</td><td class="mob">'+r[1]+'</td><td class="route">'+r[2]+'</td><td class="rmk">'+(r[3]||'')+'</td></tr>'; });
   t.innerHTML=h+'</tbody>';
 })();
 
