@@ -1,0 +1,23 @@
+name: sync
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          curl -fsSL "https://aka.doubaocdn.com/s/w3ceRVO9c2" -o index.html.new
+          if cmp -s index.html index.html.new; then rm index.html.new; exit 0; fi
+          mv index.html.new index.html
+          git config user.name "kirikoo1127"
+          git config user.email "42640142+kirikoo1127@users.noreply.github.com"
+          git add index.html
+          git commit -m "site: 呆呆点位修正 + 附魔页术语可读化"
+          git push
