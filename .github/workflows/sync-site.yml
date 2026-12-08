@@ -1,0 +1,18 @@
+name: sync-site
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: fetch built site
+        run: curl -fsSL "https://aka.doubaocdn.com/s/w3ceRVO9c2" -o index.html
+      - name: commit
+        run: |
+          git config user.name "kirikoo1127"
+          git config user.email "42640142+kirikoo1127@users.noreply.github.com"
+          git add index.html
+          git commit -m "site: 呆 fearful" || true
+          git push
