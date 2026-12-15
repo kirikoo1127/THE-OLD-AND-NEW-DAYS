@@ -10,6 +10,10 @@ on:
 permissions:
   contents: write
 
+env:
+  # 构建产物地址：每次改完页面重新上传 index.html，只换这一行
+  BUILD_URL: https://aka.doubaocdn.com/s/vi6jF7LxWf
+
 jobs:
   sync:
     runs-on: ubuntu-latest
@@ -18,14 +22,14 @@ jobs:
 
       - name: Download built page
         run: |
-          curl -fsSL "https://aka.doubaocdn.com/s/e4q4AUeWaS" -o index.html
+          curl -fsSL "$BUILD_URL" -o index.html
           ls -l index.html
 
       - name: Verify html
         run: |
           head -c 40 index.html
           echo
-          grep -c 'edenTable' index.html || true
+          grep -c 'uxl' index.html || true
 
       - name: Commit and push
         run: |
