@@ -285,6 +285,8 @@ table.mt td.mob{color:#5f6771;line-height:1.6}
 .mt td.rmk{font-size:12.5px;color:#7d848d}
 .mt td.route{font-weight:700;color:#12202f;background:#f2f8f4;letter-spacing:.3px}
 .mt th:nth-child(3){background:#f2f8f4}
+#stSolT th:nth-child(3){background:#f7fafd}
+#stSolT th{font-weight:600}
 .ph{background:#fff;border:1px dashed #d7dbe2;border-radius:6px;padding:28px;text-align:center;color:#8b939e;font-size:13px}
 /* ===== 首页封面卡 ===== */
 .covgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
@@ -300,7 +302,404 @@ table.mt td.mob{color:#5f6771;line-height:1.6}
 .covcard .row{font-size:12.5px;color:#5f6771;display:flex;justify-content:space-between;padding:5px 0}
 .covcard .row+.row{border-top:1px dashed #eceff3}
 .covcard .num{color:#1c7a52;font-weight:600}
+.fx{color:#5f6771;font-size:12px}
+.gcard .gsub.only{margin-bottom:0;line-height:1.7;color:#5f6771;font-size:12.5px}
+/* ===== 素质点计算器 ===== */
+.stbar{display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:6px;padding:12px 16px;margin:0 0 14px}
+.stf{display:flex;align-items:center;gap:8px}
+.stf label{font-size:12.5px;color:#5f6771}
+#stLv{width:180px;accent-color:#1c7a52}
+#stLvN{width:66px;padding:4px 6px;border:1px solid #d7dbe2;border-radius:4px;font-family:inherit;font-size:13px;text-align:center}
+.stck{font-size:12.5px;color:#5f6771;display:flex;align-items:center;gap:6px;cursor:pointer}
+.stck input{accent-color:#1c7a52}
+.sttot{margin-left:auto;font-size:12.5px;color:#5f6771;white-space:nowrap}
+.sttot b{font-size:22px;color:#1c7a52;margin-left:6px;letter-spacing:.4px}
+.stgrid{background:#fff;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.shd,.srow{display:grid;grid-template-columns:64px 176px 140px 1fr;align-items:center;gap:10px;padding:11px 16px}
+.shd{background:#f7fafd;border-bottom:1px solid var(--line);font-size:12px;color:#5f6771;font-weight:600}
+.srow{border-bottom:1px dashed #eceff3}
+.srow:last-child{border-bottom:0}
+.srow b{font-size:13px;letter-spacing:.5px;color:#1c2026}
+.sctl{display:flex;align-items:center;gap:4px}
+.sctl button{width:26px;height:26px;border:1px solid #d7dbe2;background:#fff;border-radius:4px;cursor:pointer;color:#5f6771;font-size:14px;line-height:1;font-family:inherit}
+.sctl button:hover{border-color:#c9d2e0;color:#1c2026;background:#fafbfc}
+.sctl input{width:70px;padding:3px 6px;border:1px solid #d7dbe2;border-radius:4px;font-family:inherit;font-size:13px;text-align:center}
+.scost{font-size:13px;color:#1c2026}
+.scost em{font-style:normal;font-size:12px;color:#98a0a9;margin-left:2px}
+.spush{font-size:13px;color:#5f6771}
+.stsum{display:flex;gap:22px;flex-wrap:wrap;align-items:baseline;padding:11px 16px;margin:10px 0 0;border-radius:6px;background:#f4fbf7;border:1px solid #cfe8d9;font-size:13px;color:#1c7a52}
+.stsum b{font-size:18px;letter-spacing:.3px}
+.stsum.over{background:#fdf2f2;border-color:#f3cccc;color:#b53a3a}
+.stbtn{font-family:inherit;font-size:13px;padding:6px 14px;border-radius:4px;border:1px solid #1c7a52;background:#1c7a52;color:#fff;cursor:pointer}
+.stbtn.gh{background:#fff;color:#5f6771;border-color:#d7dbe2}
+.stbtn.gh:hover{color:#1c2026;background:#fafbfc}
+@media (max-width:760px){
+  .shd,.srow{grid-template-columns:56px 160px 1fr}
+  .shd>*:nth-child(4),.srow>*:nth-child(4){display:none}
+}
+/* ===== 等级竖轴（两列） ===== */
+.tlbar{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:2px 0 12px}
+.tlbar .lg{display:flex;align-items:center;gap:6px;font-size:12px;color:#7d848d}
+.tlbar .lg i{width:8px;height:8px;border-radius:50%;display:inline-block;border:2px solid #fff;box-shadow:0 0 0 1px currentColor}
+.tlbar .tip{margin-left:auto;font-size:12px;color:#a6aeb5}
+.vtl{position:relative;list-style:none;margin:0;padding:0}
+.vtl:before{content:"";position:absolute;left:11px;top:20px;bottom:30px;width:2px;background:linear-gradient(180deg,#1c7a52,#9ec9b2 12%,#dfeae4 45%,#e6efe9)}
+.vrow{position:relative;display:grid;grid-template-columns:212px minmax(0,1fr);gap:26px;padding:0 0 12px}
+.vdot{position:absolute;left:4px;top:16px;width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid #8fbfa5;box-sizing:border-box;z-index:1}
+.vrow[data-t="stage"] .vdot{border-color:#1c7a52;background:#1c7a52;box-shadow:0 0 0 3px rgba(28,122,82,.12)}
+.vrow[data-t="sys"] .vdot{border-color:#2f6b8f}
+.vrow[data-t="dun"] .vdot{border-color:#bf9440}
+.vside{padding:9px 0 0 40px}
+.vlv{display:inline-block;font-size:10.5px;font-weight:700;padding:1.5px 7px;border-radius:99px;background:#f2f3f5;color:#5f6771;font-variant-numeric:tabular-nums;letter-spacing:.2px}
+.vrow[data-t="stage"] .vlv{background:#eef7f2;color:#1c7a52}
+.vrow[data-t="sys"] .vlv{background:#eef4f8;color:#2f6b8f}
+.vrow[data-t="dun"] .vlv{background:#fdf6e8;color:#8a5a00}
+.vt{display:block;font-size:13.5px;font-weight:700;color:#1c2026;margin-top:5px;line-height:1.35}
+.vh{display:block;font-size:11.5px;color:#a2aab1;margin-top:3px;line-height:1.45}
+.vbody{background:#fff;border:1px solid var(--line);border-radius:8px;padding:11px 18px 7px}
+.ph2{background:#fff;border:1px solid var(--line);border-radius:8px;padding:13px 18px 8px;margin:0 0 10px}
+.ph2 h3{margin:0 0 6px;font-size:14.5px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.ph2 h3 em{font-style:normal;font-size:11.5px;font-weight:700;color:#1c7a52;background:#f1f8f4;border:1px solid #d7eadf;border-radius:3px;padding:1.5px 7px;letter-spacing:.3px;font-variant-numeric:tabular-nums}
+.ph2 h3 span{font-size:12px;color:#98a0a9;font-weight:400}
+.pt{display:grid;grid-template-columns:104px 236px 1fr;gap:0 14px;border-top:1px dashed #eef1f4;padding:6px 0}
+.pt>div{font-size:12.5px;line-height:1.6}
+.pt .a{color:#1c7a52;font-weight:600;font-variant-numeric:tabular-nums}
+.pt .b{color:#1c2026;font-weight:600}
+.pt .c{color:#5f6771}
+.ph2 .pin{margin:4px 0 2px;padding:7px 11px;border-radius:4px;background:#fbfcfd;border-left:2px solid #dde3e9;font-size:12px;color:#77808a;line-height:1.6}
+@media (max-width:760px){
+  .pt{grid-template-columns:96px 1fr;grid-template-areas:"a b" "a c"}
+  .pt .a{grid-area:a}.pt .b{grid-area:b}.pt .c{grid-area:c;color:#7d848d}
+  .tlbar .tip{display:none}
+}
 
+
+/* ===== 站点外壳 ===== */
+header.site{position:sticky;top:0;z-index:60;background:#1b1f24;border:0;padding:0;color:#fff}
+header.site .si{max-width:1420px;margin:0 auto;padding:9px 18px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.slogo{display:flex;align-items:baseline;gap:10px}
+.slogo b{font-size:15px;letter-spacing:.6px;color:#fff}
+.slogo span{font-size:11.5px;color:#8b939e}
+.sgames{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.sgames button,.subnav button{font-family:inherit;cursor:pointer;background:transparent;border:1px solid transparent;border-radius:4px}
+.sgames button{color:#b7bec7;font-size:13px;padding:5px 12px}
+.sgames button:hover{color:#fff}
+.sgames button.on{background:#313841;border-color:#3f4750;color:#fff;font-weight:600}
+.subnav{display:none;position:sticky;top:47px;z-index:55;background:#fff;border-bottom:1px solid var(--line);padding:0}
+.subnav.on{display:block}
+.subnav .si{max-width:1420px;margin:0 auto;padding:5px 18px;display:flex;gap:4px;flex-wrap:wrap}
+.subnav button{color:#5f6771;font-size:13px;padding:5px 12px;color:#5f6771}
+.subnav button.on{background:#f2f3f5;border-color:#e4e7ec;color:#1c2026;font-weight:600}
+.page{display:none}
+.page.on{display:block}
+header.orig{display:none;top:94px}
+body[data-mod="enchant"] header.orig{display:block}
+body[data-mod="enchant"] main#v-enchant{padding-top:16px}
+
+.wrap2{max-width:1180px;margin:0 auto;padding:26px 18px 64px}
+.wrap2 h1{font-size:22px;margin:0 0 6px;letter-spacing:.2px}
+.wrap2 .sub{color:#828a94;font-size:13px;margin:0 0 18px}
+.grid-k{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.gcard{background:#fff;border:1px solid var(--line);border-radius:6px;padding:16px 18px;cursor:pointer;transition:.15s}
+.gcard:hover{border-color:#c9d2e0;box-shadow:0 2px 10px rgba(30,40,60,.05)}
+.gcard b{display:block;font-size:16px;margin-bottom:2px}
+.gcard .gsub{font-size:12px;color:#8b939e;margin-bottom:10px}
+.gcard .row{font-size:12.5px;color:#5f6771;display:flex;justify-content:space-between;border-top:1px dashed #eceff3;padding:5px 0}
+.gcard .row:first-of-type{border-top:0}
+.gcard .num{color:#1c7a52;font-weight:600}
+.badge{display:inline-block;font-size:11.5px;padding:1px 8px;border-radius:99px;border:1px solid #e4e7ec;color:#7d848d;background:#fafbfc}
+.badge.g{color:#1c7a52;border-color:#cfe8d9;background:#f4fbf7}
+.badge.a{color:#8a5a00;border-color:#f0e0bd;background:#fdf8ec}
+.sec2{margin:30px 0 12px;font-size:15px;font-weight:700;padding-left:9px;border-left:3px solid #1c7a52}
+table.mt{width:100%;border-collapse:collapse;font-size:13px;background:#fff}
+table.mt thead th{position:static !important;top:auto !important;z-index:auto}
+footer{display:none}
+body[data-mod="enchant"] footer{display:block}
+table.mt th{background:#f7fafd;border:1px solid var(--line);padding:8px 10px;text-align:left;font-weight:600;color:#5f6771;font-size:12.5px;white-space:nowrap}
+table.mt td{border:1px solid var(--line);padding:8px 10px;vertical-align:top}
+table.mt tr:hover td{background:#fbfdff}
+table.mt td.lv{white-space:nowrap;color:#1c2026;font-weight:600}
+table.mt td.map{white-space:nowrap}
+table.mt td.mob{color:#5f6771;line-height:1.6}
+.tblwrap{overflow:auto;border-radius:6px}
+.steps4{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:0 0 6px;padding:0;list-style:none;counter-reset:s4}
+.steps4 li{counter-increment:s4;background:#fff;border:1px solid var(--line);border-radius:6px;padding:12px 14px 12px 40px;position:relative;font-size:12.5px;color:#5f6771}
+.steps4 li:before{content:counter(s4);position:absolute;left:12px;top:12px;width:20px;height:20px;border-radius:50%;background:#eef7f1;color:#1c7a52;font-size:11.5px;font-weight:700;display:grid;place-items:center}
+.steps4 b{display:block;color:#1c2026;font-size:13px;margin-bottom:2px}
+.note{border-left:3px solid #d7dae0;background:#fbfcfd;padding:10px 14px;font-size:12.5px;color:#5f6771;border-radius:0 4px 4px 0;margin:12px 0}
+.note.warn{border-color:#f0d9a8;background:#fdfaf2;color:#6b5223}
+.src{font-size:12px;color:#98a0a9;margin-top:16px}
+.mt td.rmk{font-size:12.5px;color:#7d848d}
+.mt td.route{font-weight:700;color:#12202f;background:#f2f8f4;letter-spacing:.3px}
+.mt th:nth-child(3){background:#f2f8f4}
+#stSolT th:nth-child(3){background:#f7fafd}
+#stSolT th{font-weight:600}
+.ph{background:#fff;border:1px dashed #d7dbe2;border-radius:6px;padding:28px;text-align:center;color:#8b939e;font-size:13px}
+/* ===== 首页封面卡 ===== */
+.covgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.covcard{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden;cursor:pointer;transition:.18s;display:flex;flex-direction:column}
+.covcard:hover{border-color:#c9d2e0;box-shadow:0 4px 18px rgba(30,40,60,.08)}
+.covcard .cov{position:relative;aspect-ratio:16/9;overflow:hidden;background:#eef0f3}
+.covcard .cov img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .45s ease}
+.covcard:hover .cov img{transform:scale(1.045)}
+.covcard .cov .chip{position:absolute;left:10px;top:10px;font-size:11px;padding:2px 8px;border-radius:3px;background:rgba(20,24,28,.72);color:#fff;letter-spacing:.3px}
+.covcard .gcbody{padding:13px 16px 14px}
+.covcard .gcbody b{display:block;font-size:16px;color:#1c2026;letter-spacing:.2px}
+.covcard .gcbody .gsub{font-size:12px;color:#8b939e;margin:2px 0 9px}
+.covcard .row{font-size:12.5px;color:#5f6771;display:flex;justify-content:space-between;padding:5px 0}
+.covcard .row+.row{border-top:1px dashed #eceff3}
+.covcard .num{color:#1c7a52;font-weight:600}
+.fx{color:#5f6771;font-size:12px}
+.gcard .gsub.only{margin-bottom:0;line-height:1.7;color:#5f6771;font-size:12.5px}
+/* ===== 素质点计算器 ===== */
+.stbar{display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:6px;padding:12px 16px;margin:0 0 14px}
+.stf{display:flex;align-items:center;gap:8px}
+.stf label{font-size:12.5px;color:#5f6771}
+#stLv{width:180px;accent-color:#1c7a52}
+#stLvN{width:66px;padding:4px 6px;border:1px solid #d7dbe2;border-radius:4px;font-family:inherit;font-size:13px;text-align:center}
+.stck{font-size:12.5px;color:#5f6771;display:flex;align-items:center;gap:6px;cursor:pointer}
+.stck input{accent-color:#1c7a52}
+.sttot{margin-left:auto;font-size:12.5px;color:#5f6771;white-space:nowrap}
+.sttot b{font-size:22px;color:#1c7a52;margin-left:6px;letter-spacing:.4px}
+.stgrid{background:#fff;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.shd,.srow{display:grid;grid-template-columns:64px 176px 140px 1fr;align-items:center;gap:10px;padding:11px 16px}
+.shd{background:#f7fafd;border-bottom:1px solid var(--line);font-size:12px;color:#5f6771;font-weight:600}
+.srow{border-bottom:1px dashed #eceff3}
+.srow:last-child{border-bottom:0}
+.srow b{font-size:13px;letter-spacing:.5px;color:#1c2026}
+.sctl{display:flex;align-items:center;gap:4px}
+.sctl button{width:26px;height:26px;border:1px solid #d7dbe2;background:#fff;border-radius:4px;cursor:pointer;color:#5f6771;font-size:14px;line-height:1;font-family:inherit}
+.sctl button:hover{border-color:#c9d2e0;color:#1c2026;background:#fafbfc}
+.sctl input{width:70px;padding:3px 6px;border:1px solid #d7dbe2;border-radius:4px;font-family:inherit;font-size:13px;text-align:center}
+.scost{font-size:13px;color:#1c2026}
+.scost em{font-style:normal;font-size:12px;color:#98a0a9;margin-left:2px}
+.spush{font-size:13px;color:#5f6771}
+.stsum{display:flex;gap:22px;flex-wrap:wrap;align-items:baseline;padding:11px 16px;margin:10px 0 0;border-radius:6px;background:#f4fbf7;border:1px solid #cfe8d9;font-size:13px;color:#1c7a52}
+.stsum b{font-size:18px;letter-spacing:.3px}
+.stsum.over{background:#fdf2f2;border-color:#f3cccc;color:#b53a3a}
+.stbtn{font-family:inherit;font-size:13px;padding:6px 14px;border-radius:4px;border:1px solid #1c7a52;background:#1c7a52;color:#fff;cursor:pointer}
+.stbtn.gh{background:#fff;color:#5f6771;border-color:#d7dbe2}
+.stbtn.gh:hover{color:#1c2026;background:#fafbfc}
+@media (max-width:760px){
+  .shd,.srow{grid-template-columns:56px 160px 1fr}
+  .shd>*:nth-child(4),.srow>*:nth-child(4){display:none}
+}
+/* ===== 等级竖轴（两列） ===== */
+.tlbar{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:2px 0 12px}
+.tlbar .lg{display:flex;align-items:center;gap:6px;font-size:12px;color:#7d848d}
+.tlbar .lg i{width:8px;height:8px;border-radius:50%;display:inline-block;border:2px solid #fff;box-shadow:0 0 0 1px currentColor}
+.tlbar .tip{margin-left:auto;font-size:12px;color:#a6aeb5}
+.vtl{position:relative;list-style:none;margin:0;padding:0}
+.vtl:before{content:"";position:absolute;left:11px;top:20px;bottom:30px;width:2px;background:linear-gradient(180deg,#1c7a52,#9ec9b2 12%,#dfeae4 45%,#e6efe9)}
+.vrow{position:relative;display:grid;grid-template-columns:212px minmax(0,1fr);gap:26px;padding:0 0 12px}
+.vdot{position:absolute;left:4px;top:16px;width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid #8fbfa5;box-sizing:border-box;z-index:1}
+.vrow[data-t="stage"] .vdot{border-color:#1c7a52;background:#1c7a52;box-shadow:0 0 0 3px rgba(28,122,82,.12)}
+.vrow[data-t="sys"] .vdot{border-color:#2f6b8f}
+.vrow[data-t="dun"] .vdot{border-color:#bf9440}
+.vside{padding:9px 0 0 40px}
+.vlv{display:inline-block;font-size:10.5px;font-weight:700;padding:1.5px 7px;border-radius:99px;background:#f2f3f5;color:#5f6771;font-variant-numeric:tabular-nums;letter-spacing:.2px}
+.vrow[data-t="stage"] .vlv{background:#eef7f2;color:#1c7a52}
+.vrow[data-t="sys"] .vlv{background:#eef4f8;color:#2f6b8f}
+.vrow[data-t="dun"] .vlv{background:#fdf6e8;color:#8a5a00}
+.vt{display:block;font-size:13.5px;font-weight:700;color:#1c2026;margin-top:5px;line-height:1.35}
+.vh{display:block;font-size:11.5px;color:#a2aab1;margin-top:3px;line-height:1.45}
+.vbody{background:#fff;border:1px solid var(--line);border-radius:8px;padding:11px 18px 7px}
+.ph2{background:#fff;border:1px solid var(--line);border-radius:8px;padding:13px 18px 8px;margin:0 0 10px}
+.ph2 h3{margin:0 0 6px;font-size:14.5px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.ph2 h3 em{font-style:normal;font-size:11.5px;font-weight:700;color:#1c7a52;background:#f1f8f4;border:1px solid #d7eadf;border-radius:3px;padding:1.5px 7px;letter-spacing:.3px;font-variant-numeric:tabular-nums}
+.ph2 h3 span{font-size:12px;color:#98a0a9;font-weight:400}
+.pt{display:grid;grid-template-columns:104px 236px 1fr;gap:0 14px;border-top:1px dashed #eef1f4;padding:6px 0}
+.pt>div{font-size:12.5px;line-height:1.6}
+.pt .a{color:#1c7a52;font-weight:600;font-variant-numeric:tabular-nums}
+.pt .b{color:#1c2026;font-weight:600}
+.pt .c{color:#5f6771}
+.ph2 .pin{margin:4px 0 2px;padding:7px 11px;border-radius:4px;background:#fbfcfd;border-left:2px solid #dde3e9;font-size:12px;color:#77808a;line-height:1.6}
+@media (max-width:760px){
+  .pt{grid-template-columns:96px 1fr;grid-template-areas:"a b" "a c"}
+  .pt .a{grid-area:a}.pt .b{grid-area:b}.pt .c{grid-area:c;color:#7d848d}
+  .tlbar .tip{display:none}
+}
+
+.vbody .pin{margin:5px 0 1px;padding:7px 11px;border-radius:4px;background:#fbfcfd;border-left:2px solid #dde3e9;font-size:12px;color:#77808a;line-height:1.6}
+.pengrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:940px}
+.pengrid table.mt td,.pengrid table.mt th{padding:6px 10px}
+@media (max-width:760px){.pengrid{grid-template-columns:1fr}}
+@media (max-width:820px){
+  .vrow{grid-template-columns:1fr;gap:6px;padding-bottom:14px}
+  .vside{padding:6px 0 0 40px}
+  .vbody{padding:10px 14px 5px;margin-left:26px}
+  .pt{grid-template-columns:88px 1fr;gap:0 10px}
+  .pt .a{grid-row:1/span 2;padding-top:7px}
+  .pt .c{color:#7d848d}
+  .pt>div{padding:6px 0}
+  .vbody .pin{font-size:11.5px}
+}
+
+/* ===== 等级解锁时间轴 ===== */
+.uxl{position:relative;list-style:none;margin:0;padding:0;max-width:1000px}
+.uxl:before{content:"";position:absolute;left:13px;top:26px;bottom:26px;width:2px;background:linear-gradient(180deg,#1c7a52,#7fb59a 18%,#cfdfd6 55%,#e2ece7)}
+.ux-row{position:relative;display:grid;grid-template-columns:168px minmax(0,1fr);gap:18px;padding:0 0 14px}
+.ux-dot{position:absolute;left:5px;top:19px;width:18px;height:18px;border-radius:50%;background:#fff;border:3px solid #8fbfa5;box-sizing:border-box;z-index:1}
+.ux-row[data-t="sys"] .ux-dot{border-color:#1c7a52;background:#1c7a52;box-shadow:0 0 0 3px rgba(28,122,82,.12)}
+.ux-row[data-t="task"] .ux-dot{border-color:#2f6b8f}
+.ux-row[data-t="dun"] .ux-dot{border-color:#bf9440}
+.ux-row[data-t="map"] .ux-dot{border-color:#4d8c78}
+.ux-row[data-t="eq"] .ux-dot{border-color:#7a5f9e}
+.ux-side{padding:8px 0 0 40px}
+.ux-lv{display:block;font-size:20px;font-weight:800;color:#12202f;letter-spacing:-.4px;font-variant-numeric:tabular-nums;line-height:1.1}
+.ux-lv small{font-size:11.5px;font-weight:700;color:#8b939c;letter-spacing:.4px;margin-right:3px;vertical-align:2px}
+.ux-name{display:block;font-size:12px;font-weight:600;color:#5f6771;margin-top:3px;line-height:1.35}
+.ux-row[data-t="sys"] .ux-lv{color:#1c7a52}
+.ux-row[data-t="task"] .ux-lv{color:#2f6b8f}
+.ux-row[data-t="dun"] .ux-lv{color:#8a5a00}
+.ux-body{background:#fff;border:1px solid var(--line);border-radius:8px;padding:4px 16px}
+.ux-item{display:grid;grid-template-columns:56px minmax(0,1fr);gap:10px;align-items:baseline;padding:10px 0;border-bottom:1px dashed #eef1f4}
+.ux-item:last-child{border-bottom:0}
+.ux-tag{font-size:11px;font-weight:700;text-align:center;padding:2px 0;border-radius:4px;letter-spacing:.5px}
+.ux-item[data-k="系统"] .ux-tag{background:#eef7f2;color:#1c7a52}
+.ux-item[data-k="任务"] .ux-tag{background:#eef4f8;color:#2f6b8f}
+.ux-item[data-k="副本"] .ux-tag{background:#fdf6e8;color:#8a5a00}
+.ux-item[data-k="地图"] .ux-tag{background:#eef6f2;color:#3c7566}
+.ux-item[data-k="装备"] .ux-tag{background:#f4f0f9;color:#6b5290}
+.ux-tx{font-size:13px;color:#3a424c;line-height:1.65}
+@media (max-width:820px){
+  .ux-row{grid-template-columns:1fr;gap:6px;padding-bottom:14px}
+  .ux-side{padding:8px 0 0 44px}
+  .ux-lv{font-size:19px}
+  .ux-body{padding:2px 13px;margin-left:24px}
+  .ux-item{grid-template-columns:50px minmax(0,1fr);gap:8px}
+  .ux-tx{font-size:12.5px}
+}
+
+/* ===== 解锁清单 ===== */
+.ux-cap{font-size:11.5px;font-weight:700;color:#8b939c;letter-spacing:1px;padding:11px 0 2px}
+ol.ux-list{margin:0;padding:0;list-style:none;counter-reset:u}
+ol.ux-list li{counter-increment:u;position:relative;padding:4px 0 4px 26px;font-size:13.5px;color:#2b333c;line-height:1.55}
+ol.ux-list li:before{content:counter(u)"、";position:absolute;left:0;top:4px;color:#9aa3ad;font-weight:600;font-variant-numeric:tabular-nums}
+ol.ux-list li em{font-style:normal;color:#7d848d;font-size:12.5px}
+
+.ux-note{margin-top:2px;border-top:1px dashed #eef1f4;padding:9px 0 10px;font-size:13px;line-height:1.65;color:#2b333c;outline:none;min-height:24px}
+.ux-note:empty:before{content:attr(data-ph);color:#c2c8cf}
+.ux-note:focus{background:#fcfdfe}
+
+/* ===== 左：时间轴 + 解锁；右：填写区 ===== */
+.uxl{position:relative;list-style:none;margin:0;padding:0;max-width:none}
+.uxl:before{content:"";position:absolute;left:13px;top:28px;bottom:28px;width:2px;background:linear-gradient(180deg,#1c7a52,#7fb59a 18%,#cfdfd6 55%,#e2ece7)}
+.ux-row{position:relative;display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:24px;padding:0 0 18px}
+.ux-dot{position:absolute;left:5px;top:19px;width:18px;height:18px;border-radius:50%;background:#fff;border:3px solid #8fbfa5;box-sizing:border-box;z-index:1}
+.ux-left{padding:8px 0 0 42px}
+.ux-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.ux-lv{font-size:20px;font-weight:800;color:#12202f;letter-spacing:-.4px;font-variant-numeric:tabular-nums;line-height:1.1}
+.ux-lv small{font-size:11px;font-weight:700;color:#8b939c;letter-spacing:.4px;margin-right:3px;vertical-align:2px}
+.ux-name{font-size:13px;font-weight:700;color:#5f6771}
+.ux-cap{font-size:11px;font-weight:700;color:#9aa3ad;letter-spacing:2px;padding:10px 0 0}
+ol.ux-list{margin:0;padding:0;list-style:none;counter-reset:u}
+ol.ux-list li{counter-increment:u;position:relative;padding:3px 0 3px 24px;font-size:13.2px;color:#2b333c;line-height:1.55}
+ol.ux-list li:before{content:counter(u)"、";position:absolute;left:0;top:3px;color:#9aa3ad;font-weight:600;font-variant-numeric:tabular-nums}
+.ux-note{background:#fff;border:1px dashed #dfe4e9;border-radius:8px;padding:12px 14px;font-size:13px;line-height:1.7;color:#2b333c;outline:none;min-height:78px}
+.ux-note:empty:before{content:attr(data-ph);color:#c2c8cf}
+.ux-note:focus{border-color:#b9c9c0;border-style:solid;background:#fdfefd}
+@media (max-width:820px){
+  .ux-row{grid-template-columns:1fr;gap:8px;padding-bottom:14px}
+  .ux-left{padding:8px 0 0 38px}
+  .ux-note{margin-left:24px;min-height:64px}
+  .ux-lv{font-size:18px}
+}
+
+/* ===== 转生回环通道 ===== */
+.uxl{padding-left:46px}
+.uxl:before{left:59px}
+.ux-row[data-lv="99"] .ux-dot{border-color:#1c7a52;background:#1c7a52;box-shadow:0 0 0 3px rgba(28,122,82,.14)}
+#ux-loop{position:absolute;left:0;top:0;pointer-events:none;z-index:0}
+#ux-loop text{font-family:inherit}
+@media (max-width:820px){
+  .uxl{padding-left:26px}
+  .uxl:before{left:39px}
+}
+/* ===== 卡片库 ===== */
+.crdtools{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:20px 0 12px}
+#crdQ{flex:1 1 320px;min-width:220px;padding:9px 14px;border:1px solid #d8d8d2;border-radius:8px;font:inherit;font-size:13.5px;background:#fff;color:#222}
+#crdQ:focus{outline:none;border-color:#1c7a52;box-shadow:0 0 0 3px rgba(28,122,82,.12)}
+.crdstat{display:flex;gap:12px;flex-wrap:wrap;font-size:12.5px;color:#6b6b64}
+.crdstat b{color:#1c7a52;font-weight:600}
+.crdbar{display:flex;flex-direction:column;gap:8px;margin-bottom:18px}
+.crdf{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.crdf em{font-style:normal;font-size:12px;color:#8a8a82;min-width:30px}
+.crdf button{padding:5px 11px;border:1px solid #dcdcd5;border-radius:999px;background:#fff;font:inherit;font-size:12.5px;color:#55554f;cursor:pointer;transition:background .15s,border-color .15s}
+.crdf button:hover{border-color:#1c7a52;color:#1c7a52}
+.crdf button.on{background:#1c7a52;border-color:#1c7a52;color:#fff}
+.crdwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.crdtbl{min-width:900px;table-layout:fixed}
+.crdtbl th:nth-child(1),.crdtbl td:nth-child(1){width:148px}
+.crdtbl th:nth-child(2),.crdtbl td:nth-child(2){width:60px}
+.crdtbl th:nth-child(3),.crdtbl td:nth-child(3){width:42px}
+.crdtbl th:nth-child(4),.crdtbl td:nth-child(4){width:250px}
+.crdtbl th:nth-child(5),.crdtbl td:nth-child(5){width:320px}
+.crdtbl th:nth-child(6),.crdtbl td:nth-child(6){width:80px}
+.crdtbl td{vertical-align:top}
+.crdn span{font-weight:600;color:#23231f;font-size:13px}
+.crdcell span{display:block;font-size:12.5px;line-height:1.6;color:#4a4a44;word-break:break-word}
+.crdcell .crdd{margin-top:6px;font-size:11.5px;line-height:1.55;color:#a34a37}
+.crdo{font-size:12.5px;line-height:1.65;color:#3f3f3a;word-break:break-word}
+.crdtag{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11.5px;white-space:nowrap;line-height:1.6}
+.crdtag.ok{background:rgba(28,122,82,.1);color:#1c7a52}
+.crdtag.fix{background:rgba(163,64,46,.1);color:#a3402e}
+.crdtag.todo{background:#eeeeea;color:#8a8a82}
+@media (max-width:820px){
+  .crdtbl{min-width:760px}
+  .crdtbl th:nth-child(1),.crdtbl td:nth-child(1){width:120px}
+  .crdtbl th:nth-child(4),.crdtbl td:nth-child(4){width:210px}
+  .crdtbl th:nth-child(5),.crdtbl td:nth-child(5){width:250px}
+}
+/* ===== 配装预览 ===== */
+.bldtop{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:18px 0 8px;padding:12px 14px;border:1px solid #e6e6e0;border-radius:10px;background:#fbfbf9}
+.bldf{display:flex;align-items:center;gap:6px}
+.bldf label{font-size:12px;color:#8a8a82;letter-spacing:.04em}
+.bldf select,.bldf input{height:32px;padding:0 8px;border:1px solid #deded8;border-radius:6px;background:#fff;font-size:13px;color:#23231f}
+.bldf input{width:62px}
+.bldf select{min-width:72px}
+.bldclr{height:32px;padding:0 14px;border:1px solid #deded8;border-radius:6px;background:#fff;font-size:12.5px;color:#4a4a44;cursor:pointer}
+.bldclr:hover{border-color:#c9c9c0;background:#f6f6f2}
+.bldclr.on{border-color:#1c7a52;color:#1c7a52;background:#f2f8f4}
+.bldsum{display:flex;flex-wrap:wrap;gap:16px;font-size:12px;color:#8a8a82;margin:0 0 14px;padding:0 2px}
+.bldsum b{color:#23231f;font-weight:600}
+.bldgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+.bldslots{border:1px solid #e6e6e0;border-radius:10px;padding:6px 14px 10px;background:#fff}
+.bslot{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid #f1f1ec}
+.bslot:last-child{border-bottom:0}
+.bsl{flex:none;width:62px;font-size:12.5px;color:#8a8a82}
+.bsel{flex:1;min-width:0;height:34px;padding:0 8px;border:1px solid #deded8;border-radius:6px;background:#fff;font-size:12.5px;color:#23231f}
+.bsel:hover{border-color:#c9c9c0}
+.bldout{border:1px solid #e6e6e0;border-radius:10px;padding:14px 16px;background:#fff;min-height:320px}
+/* 每槽精炼档 / 单槽清空 */
+.bref{flex:none;width:66px;height:34px;padding:0 4px;border:1px solid #deded8;border-radius:6px;background:#fff;font-size:12px;color:#23231f}
+.bref:hover{border-color:#c9c9c0}
+.bclr{flex:none;width:24px;height:34px;border:1px solid transparent;border-radius:6px;background:none;color:#b0b0a8;font-size:15px;line-height:1;cursor:pointer;padding:0}
+.bclr:hover{color:#23231f;border-color:#e0e0da;background:#fafaf7}
+
+/* 卡片表：插装列 */
+.crdact{width:96px;text-align:center}
+.crdbt{display:inline-block;min-width:72px;height:26px;padding:0 8px;border:1px solid #d8d8d1;border-radius:13px;background:#fff;font-size:11.5px;color:#4a4a44;cursor:pointer;white-space:nowrap}
+.crdbt:hover{border-color:#23231f;color:#23231f}
+.crdbt.on{border-color:#2f6b4f;background:#eef5f1;color:#2f6b4f}
+.crdrow-on{background:#f6faf7}
+
+.bgrp{margin-bottom:16px}
+.bgrp em{display:block;font-style:normal;font-size:11.5px;letter-spacing:.08em;color:#8a8a82;margin-bottom:6px}
+.brow{display:flex;justify-content:space-between;gap:12px;padding:3px 0;font-size:13px}
+.bn{color:#4a4a44}
+.bv{font-weight:600;font-variant-numeric:tabular-nums;color:#1c7a52;white-space:nowrap}
+.bv.neg{color:#a3402e}
+.bline{font-size:12.5px;line-height:1.75;color:#4a4a44;word-break:break-word}
+.bgrp.ok em{color:#1c7a52}
+.bgrp.hint em{color:#8a6a1f}
+.bgrp.note em{color:#a3402e}
+.bempty{margin:6px 0;font-size:13px;color:#8a8a82;line-height:1.8}
+@media (max-width:820px){
+  .bldgrid{grid-template-columns:minmax(0,1fr)}
+  .bsl{width:54px}
+  .bldout{min-height:0}
+}
 </style>
 </head>
 <body>
@@ -320,8 +719,11 @@ table.mt td.mob{color:#5f6771;line-height:1.6}
   <div class="si">
     <button type="button" data-m="hub">概览</button>
     <button type="button" data-m="enchant">附魔搭配</button>
+    <button type="button" data-m="status">素质配点</button>
     <button type="button" data-m="daidai">呆呆日常</button>
     <button type="button" data-m="level">练级路线</button>
+    <button type="button" data-m="cards">卡片库 · 配装</button>
+    <button type="button" data-m="eden">乐园看板</button>
     <button type="button" data-m="dungeon">副本</button>
   </div>
 </div>
@@ -335,12 +737,12 @@ table.mt td.mob{color:#5f6771;line-height:1.6}
         <div class="cov"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/PGOebE06DoCCXLxEGCXcYfPgn3g" alt="仙境传说 · 起源"><span class="chip">正式服</span></div>
         <div class="gcbody">
           <b>仙境传说 · 起源</b>
-          <div class="gsub">国服 zhaouc · 4 个模块</div>
-          <div class="row"><span>附魔石条目</span><span class="num">317 条</span></div>
-          <div class="row"><span>其中能算出数值</span><span class="num">253 条</span></div>
-          <div class="row"><span>呆呆日常</span><span class="num">13 类怪</span></div>
-          <div class="row"><span>练级路线</span><span class="num">37 条</span></div>
-          <div class="row"><span>副本</span><span>待建</span></div>
+          <div class="gsub">国服正式服（四转服）</div>
+          <div class="row"><span>附魔搭配</span><span class="fx">按槽位选石，多方案比数值</span></div>
+          <div class="row"><span>素质配点</span><span class="fx">基于 BASE LV200 级基本素质加点模拟</span></div>
+          <div class="row"><span>呆呆日常</span><span class="fx">快速查找呆呆经验 BUFF 领取任务涉及的怪物点位</span></div>
+          <div class="row"><span>练级路线</span><span class="fx">1–260 级长轴 + 分段详解</span></div>
+          <div class="row"><span>副本</span><span class="fx">待建</span></div>
         </div>
       </div>
       <div class="covcard" data-go="#/ef">
@@ -362,19 +764,20 @@ table.mt td.mob{color:#5f6771;line-height:1.6}
         </div>
       </div>
     </div>
-    <div class="note">每个游戏一个主页，主页下挂模块；模块之间互不影响，加内容＝加数据。</div>
   </div>
 </div>
 
 <div id="v-ro" class="page">
   <div class="wrap2">
     <h1>仙境传说 · 起源 <span class="badge g">正式服</span></h1>
-    <p class="sub">当前四个模块：附魔搭配已成型，呆呆日常与练级为首版数据，副本待建。</p>
     <div class="grid-k">
-      <div class="gcard" data-go="#/ro/enchant"><b>附魔搭配</b><div class="gsub">时装附魔石五槽配装与多方案对比</div><div class="row"><span>收录附魔石</span><span class="num">317 条</span></div><div class="row"><span>其中能算出数值</span><span class="num">253 条</span></div></div>
-      <div class="gcard" data-go="#/ro/daidai"><b>呆呆日常</b><div class="gsub">每日 30 只，13 类任务怪点位</div><div class="row"><span>任务怪</span><span class="num">13 类</span></div></div>
-      <div class="gcard" data-go="#/ro/level"><b>练级路线</b><div class="gsub">1–240+ 练级点与怪物等级</div><div class="row"><span>条目</span><span class="num">37</span></div></div>
-      <div class="gcard" data-go="#/ro/dungeon"><b>副本</b><div class="gsub">人数、CD、掉落、机制</div><div class="row"><span>状态</span><span>待建</span></div></div>
+      <div class="gcard" data-go="#/ro/enchant"><b>附魔搭配</b><div class="gsub only">按槽位选石，多方案并排比数值</div></div>
+      <div class="gcard" data-go="#/ro/status"><b>素质配点</b><div class="gsub only">基于 BASE LV200 级基本素质加点模拟</div></div>
+      <div class="gcard" data-go="#/ro/daidai"><b>呆呆日常</b><div class="gsub only">快速查找呆呆经验 BUFF 领取任务涉及的怪物点位</div></div>
+      <div class="gcard" data-go="#/ro/level"><b>练级路线</b><div class="gsub only">1–260 级长轴：每级解锁什么，一篇看完</div></div>
+      <div class="gcard" data-go="#/ro/cards"><b>卡片库</b><div class="gsub only">按部位/系别查效果，附官方核实与差异标注</div></div>
+      <div class="gcard" data-go="#/ro/eden"><b>乐园看板</b><div class="gsub only">130–190 级看板任务点位与走法，按等级筛</div></div>
+      <div class="gcard" data-go="#/ro/dungeon"><b>副本</b><div class="gsub only">人数、CD、掉落与机制要点（待建）</div></div>
     </div>
   </div>
 </div>
@@ -408,32 +811,70 @@ table.mt td.mob{color:#5f6771;line-height:1.6}
   </div>
 </div>
 
+<div id="v-eden" class="page">
+  <div class="wrap2">
+    <h1>乐园看板任务 <span class="badge g">130~190</span></h1>
+    <p class="sub">130 到 190 级乐园看板委托。档位、内容、EP 前置、Exp/Jexp 与硬币奖励均照抄游戏内看板界面，空缺条目留白待补。</p>
+
+    <div class="note"><b>看板规则：</b>每档只能接一个委托，完成后才刷新。红色是需要对应 EP 前置，橙色是该地区有进场条件（需先做开门/传送类任务），走法只作参考，实际按 NPC 传送优先。</div>
+
+    <div id="edenBar"></div>
+    <div class="crdstat" id="edenCnt" style="margin-bottom:10px"></div>
+    <div class="tblwrap"><table class="mt" id="edenTable"></table></div>
+
+    <p class="src">数据来源：游戏内乐园看板实拍界面；走法参考 B 站「兴宝铺」<a href="https://www.bilibili.com/video/BV1xNYg6xEY3/" target="_blank" rel="noreferrer">《仙境传说乐园看板任务地点》</a>（BV1xNYg6xEY3）。</p>
+  </div>
+</div>
+
 <div id="v-level" class="page">
   <div class="wrap2">
-    <h1>练级路线 <span class="badge a">草稿</span></h1>
-    <p class="sub">先把官网那套「等级 → 练级点 → 怪物等级」原样收进来，作为底稿。展示方式按你的想法再改，数据先全。</p>
+    <h1>练级路线 <span class="badge g">1–260</span></h1>
 
-    <h2 class="sec2">1–240+ 练级点</h2>
-    <div class="tblwrap"><table class="mt" id="lvTable"></table></div>
+    <ol class="uxl" id="uxl"></ol>
 
-    <h2 class="sec2">经验惩罚（决定选点）</h2>
-    <div class="tblwrap"><table class="mt" id="penTable"></table></div>
+    <h2 class="sec2">经验倍率</h2>
+    <div class="pengrid">
+      <div class="tblwrap"><table class="mt" id="penA"></table></div>
+      <div class="tblwrap"><table class="mt" id="penB"></table></div>
+    </div>
 
-    <h2 class="sec2">附加经验来源</h2>
-    <div class="tblwrap"><table class="mt">
-      <thead><tr><th>玩法</th><th>门槛</th><th>收益</th><th>备注</th></tr></thead>
-      <tbody>
-        <tr><td>呆呆任务</td><td>每日一次</td><td>1 小时经验 ×2</td><td>梦罗克 154/97，打 30 只；死亡消失</td></tr>
-        <tr><td>乐园团面板任务</td><td>86 级前</td><td>经验 + 免费传送</td><td>前期主线之外的补充</td></tr>
-        <tr><td>周末副本</td><td>周六、日各一次</td><td>高经验</td><td>怪弱经验高，建议组队</td></tr>
-        <tr><td>幻影调查团每日</td><td>100 级</td><td>每图 100 只大额经验</td><td>各幻影图内找团员接</td></tr>
-        <tr><td>噩梦吉特巴（钢琴本）</td><td>120 级</td><td>大量经验</td><td>副本形式</td></tr>
-        <tr><td>国王鞋跟</td><td>130 级</td><td>大量经验</td><td>副本形式</td></tr>
-      </tbody>
-    </table></div>
+    <h2 class="sec2">额外经验入口</h2>
+    <div class="tblwrap"><table class="mt" id="expTable"></table></div>
+  </div>
+</div>
 
-    <div class="note warn"><b>这是草稿：</b>表格是「一条一行」的平铺结构，交互按你的思路再定（比如按等级滑杆、按职业、按可达性）。数据结构见页面脚本里的 <code>LV</code> / <code>DD</code> 数组，改数据即可。</div>
-    <p class="src">数据来源：官网「练级攻略」2024-07-03；怪物等级为官网标注值。</p>
+<div id="v-cards" class="page">
+  <div class="wrap2">
+    <h1>卡片库 · 配装 <span class="badge g">Ragnarok</span></h1>
+    <p class="sub">上面设角色参数和十个装备位的卡，加成实时累加；下面表里点「插入」直接填进对应部位。效果描述只用官方原文。</p>
+
+    <div class="bldtop">
+      <div class="bldf"><label for="bldLv">BaseLv</label><input id="bldLv" type="number" min="1" max="260" value="160"></div>
+      <div class="bldf"><label for="bldINT">INT</label><input id="bldINT" type="number" min="0" max="130" value="130"></div>
+      <div class="bldf"><label for="bldSTR">STR</label><input id="bldSTR" type="number" min="0" max="130" placeholder="—"></div>
+      <div class="bldf"><label for="bldDEX">DEX</label><input id="bldDEX" type="number" min="0" max="130" placeholder="—"></div>
+      <div class="bldf"><label for="bldLUK">LUK</label><input id="bldLUK" type="number" min="0" max="130" placeholder="—"></div>
+      <button type="button" class="bldclr" id="bldClear">清空</button>
+    </div>
+    <div class="bldsum" id="bldSum"></div>
+
+    <div class="bldgrid">
+      <div class="bldslots" id="bldSlots"></div>
+      <div class="bldout" id="bldOut"></div>
+    </div>
+
+    <h2 class="sec2">卡片表</h2>
+    <div class="note"><b>效果取自官方：</b>每条都按国服官方资料站、RO小册子与 Divine Pride 的原始描述录入，精炼分档、组合条件、BaseLv 前置都照原文。上面的配装汇总就是按这些数值实算的。</div>
+
+    <div class="crdtools">
+      <input id="crdQ" type="search" placeholder="搜卡片名、部位或效果关键词…">
+      <div class="crdstat" id="crdCnt"></div>
+    </div>
+    <div class="crdbar" id="crdBar"></div>
+
+    <div class="tblwrap crdwrap"><table class="mt crdtbl" id="crdTable"></table></div>
+
+    <p class="src">下拉里竖线后是该卡数值最大的两项加成。精炼档按每件装备各自设定。卡片清单来源 B 站汇总表，官方效果核对自 twRO 公告、rodata 与 dvg 资料站。</p>
   </div>
 </div>
 
@@ -442,6 +883,22 @@ table.mt td.mob{color:#5f6771;line-height:1.6}
     <h1>副本</h1>
     <p class="sub">人数、CD、掉落、机制要点——这块还没开始录。</p>
     <div class="ph">待建：等你给一份副本清单（或截图），我按同一套数据格式铺进去。</div>
+  </div>
+</div>
+
+<div id="v-status" class="page">
+  <div class="wrap2">
+    <h1>素质点计算器</h1>
+
+    <div class="stbar">
+      <div class="stf"><label for="stLv">BaseLv</label><input type="range" id="stLv" min="1" max="200" step="1" value="200"><input type="number" id="stLvN" min="1" max="200" step="1" value="200"></div>
+      <label class="stck"><input type="checkbox" id="stReborn" checked> 转生角色</label>
+      <button type="button" class="stbtn gh" id="stReset">全部归 1</button>
+      <div class="sttot">可用总点<b id="stTot">4151</b></div>
+    </div>
+
+    <div class="stgrid" id="stGrid"></div>
+    <div class="stsum" id="stSum"></div>
   </div>
 </div>
 
@@ -1897,7 +2354,7 @@ route();
 
 <script>
 /* ===== 站点路由 ===== */
-const PAGES={home:'#v-home',ro:'#v-ro',enchant:'#v-enchant',daidai:'#v-daidai',level:'#v-level',dungeon:'#v-dungeon',ef:'#v-ef',yy:'#v-yy'};
+const PAGES={home:'#v-home',ro:'#v-ro',enchant:'#v-enchant',daidai:'#v-daidai',level:'#v-level',status:'#v-status',dungeon:'#v-dungeon',cards:'#v-cards',eden:'#v-eden',ef:'#v-ef',yy:'#v-yy'};
 function parseHash(){
   const h=(location.hash||'#/');
   if(h==='#cmp'||h==='#index') return {g:'ro',m:'enchant'};
@@ -1950,45 +2407,146 @@ const DD=[
   t.innerHTML=h+'</tbody>';
 })();
 
-/* ===== 练级路线数据 ===== */
-const LV=[
- ['1~20','新手任务','跟主线走，出新手村前不用刻意刷'],
- ['1~10','普隆德拉南门外','波利[1]、宝贝波利[1]、疯兔[3]、绿棉虫[6]'],
- ['10~20','普隆德拉下左','蝗虫[15]、小野猪[14]'],
- ['20~30','斐扬下右','魔菇[18]、森灵[17]、青蛇[18]'],
- ['20~30','斐扬下右下','大脚熊[29]'],
- ['30~55','斐扬下左','狼[45]、艾斯蜘蛛[47]'],
- ['30~55','兽人村','兽人战士[44]、兽人女战士[45]、兽人婴儿[43]'],
- ['55~70','兽人洞穴','兽人腐尸[51]、邪骸兽人[53]、红蝙蝠[47]'],
- ['55~70','乐园团 交野猪毛任务','狩猎野猪的痕迹：野猪毛 ×30'],
- ['71~85','乐园团 修道院任务','消灭恶灵 ×30、闇神官 ×30'],
- ['86~99','伯仁斯下','石头波利[95]'],
- ['95~115','伯仁斯上上左','熔岩波利[110]'],
- ['85~110','诺可罗德 2 层','火焰妖[101]、七彩飞龙[105]、七彩地龙[105]、七彩梦魇[107]、赤焰小恶魔[104]、沙漠毒蝎[100]'],
- ['106~127','梦魇金字塔 1 层','灭绝木乃伊[117]、灭绝木乃伊犬[115]、灭绝米洛斯[121]（密度双倍）'],
- ['110~125','依斯鲁得海底洞穴 6 层','赛杜拉[110]、深海电鳗[113]、酱缸章鱼[115]、大脚龙虾[117]（密度双倍）'],
- ['128~143','花开伊始的大地','花妖精[143]、花瓣怪虫[141]'],
- ['129~144','喵族龙窟 2 层','突击巴西利斯克[140]、丛林曼陀罗魔花[144]'],
- ['135~150','喵族龙窟 3 层','突击巴西利斯克[148]、果实食人蜘蛛[150]'],
- ['134~160','彩虹桥高塔 2 层','古灵精怪书[143]、恶灵之雾[146]、元素鬼火(红)[149]、元素鬼火(褐)[147]'],
- ['140~175','考古日常任务','140 级接前置任务，之后做日常'],
- ['140+','深渊海底洞穴上层（幻影）','深海乌贼[149]、深海人鱼士兵[148]、深海人鱼[149]、深海电鳗[147]、深海狄奥斯[150]（无经验惩罚）'],
- ['153~175','贝鲁兹中央广场','修缮机器人[155]、勘查机器人[168]'],
- ['153~175','贝鲁兹研究洞','探索机器人[171]、修复机器人[158]'],
- ['148~163','梦魇钟楼 3 层','大钟怪[163]'],
- ['150+','幻影乌龟岛 1 层（幻影）','不祥果树龟[157]、不祥岩石龟[161]（无经验惩罚）'],
- ['160+','北边洞穴 卢安达（幻影）','古代钟乳巨石怪[167]、古代邪恶摩艾[166]、古代伍坦战士[167]、古代伍坦防御者[169]、古代伍坦弹弓手[164]、古代石炮火树[166]、古代三叶虫[164]'],
- ['170+','扭曲的迷藏森林（幻影）','混沌螳螂[174]、混沌幽灵波利[173]、混沌小巴风特[177]、混沌灰森灵[172]、混沌黑蛇[176]、混沌赤苍蝇[175]、混沌波波利[173]、混沌狂暴螳螂[177]'],
- ['175~185','深渊古城','污染邪骸浪人[187]、污染史汀[180]、污染幽灵剑士[185]、污染幽灵弓箭手[184]、火魔巫师[189]、冰魔巫师[189]、越狱腐尸[186]、冰冻蝙蝠弓箭手[186]'],
- ['180+','深渊海底洞穴下层（幻影）','深海异变鱼[199]、深海赛杜拉[199]、深海剑鱼[199]、深海海神[201]、深海大脚龙虾[205]（无经验惩罚）'],
- ['180+','古代奥丁神殿','天使方体恶魔[196]、神圣皮影魔[202]、神圣彩色皮影魔[201]'],
- ['180+','艾音贝赫矿山 3 层','紫色矿石魔[190]、绿色矿石魔[190]、红色矿石魔[190]、白色矿石魔[190]、珠宝蜘蛛[191]、深渊矿工魔[190]、绝命毒雾[188]、夺命毒雾[188]'],
- ['190+','毁葛深渊湖水 地下洞穴 4 层','骷髅俄希托斯[207]、骷髅贝勒斯[206]、紫色贝勒斯[202]、银白光俄希托斯[205]、暗黑俄希托斯[205]'],
- ['200+','实验体废弃场鲁杜斯 4 层','巨型卡夫特[203]、普拉加里安[215]、朵洛里安[214]、戴德雷[214]、贝纳迪[213]'],
- ['200+','尼芙菲姆密穴 1 层 亡者宴会厅','南瓜灵[213]、幽灵魔[213]、无颅游魂[215]、残暴怪人[214]'],
- ['215+','废弃研究所阿米希提娅 1 层 综合研究室','变异利图斯凯美拉[228]、变异水精灵凯美拉[230]、变异菲利亚凯美拉[229]、变异阿米特拉凯美拉[227]'],
- ['230+','废弃研究所阿米希提娅 2 层 集中培养室','变异凯伦西斯凯美拉[244]、变异熔岩凯美拉[243]、变异纳佩奥凯美拉[244]、变异独角光辉凯美拉[244]'],
- ['240+','尼芙菲姆密穴 2 层 崩塌的歌剧院','小丑兔斯拉[255]、小丑假面鬼[254]、蓝月魔女[255]、喜庆鬼娃树[253]']
+/* ===== 练级路线：等级解锁时间轴 ===== */
+/* [等级, 节点名, [解锁条目...], [注意事项...]] */
+const NODES=[
+ ['10','一转',
+  ['乐园团加入（剑士城进乐园）','乐园套装','影子装备（可重复领）'],
+  ['20 级前接呆呆最省事：只需打蝗虫、苍蝇，不会遇到 BOSS 翻车；领完先下线，次日上线再接更简单的呆呆',
+   '乐园套 10 级才能穿，刚转生不到 10 级先用旧装备打呆呆',
+   '经验书要 100 个杰雷比结晶兑换，前期靠卖蝗虫掉落物、锤玻璃攒钱',
+   '36 级离开当前区域去腐尸洞；也可以 10 级直接过去，流程更短']],
+ ['36','腐尸洞',
+  ['腐尸洞'],
+  ['腐尸洞怪多，比兽人洞省时间，36 级就能来',
+   '缺蓝缺箭就用三开配置解决，别硬刷',
+   '洞外遇到 BOSS 别打，用飞行道具直接撤'] ],
+ ['Job 50','二转',
+  ['二转','乐园团二转职业武器'],
+  ['转职点别走错，二转和一转不是一个点',
+   '65 级二转后可去活动地图，怪每只 200 经验，补给统一在邮箱领',
+   '60 级是活动等级，活动头、活动 BUFF 都能白嫖，赶活动期冲级；补给统一在邮箱领',
+   '二转后回乐园可直接领对应阶段的新武器，没有前置'] ],
+ ['71','看板空窗',
+  ['魔枪图呆呆','朱诺调查团任务','沉默之塔'],
+  ['旧版 71–85 乐园看板已经取消，别再照老视频做',
+   '这个阶段没有看板，用传送去魔枪图刷呆呆，一轮约 1 小时',
+   '也可以走朱诺调查团任务，或等沉默之塔（3 天 CD）',
+   '沉默塔半小时的收益不如周本一小时，但胜在省时间'] ],
+ ['85','换图',
+  ['乐园套固咏激活','周末 80 本','修罗转职图'],
+  ['乐园套最后一段固咏到 85 级才激活，之前别急着换装',
+   '周末 80 本在斐扬右上角、弓箭手村左上角，只有周六日开',
+   '85 级前别去猫二：怪硬容易翻车；火二能打但卡顿、效率低',
+   '修罗转职图用可直接传送，图上上左是龙岩玻璃，可以一路刷到 99'] ],
+ ['99','转生',
+  ['转生（卸坐骑 / 宠物 / 手推车、负重低于 1000、技能点用完）'],
+  ['转生前必须卸掉手推车、猎鹰、大嘴鸟坐骑，负重低于 1000，技能点全部加完，否则会被踢出来',
+   '牧师这类脆职业做转生任务难，找打手或双开大号带过战斗环节',
+   '等级到 99 但 Job 没满也能先转，转完找职业导师补二转',
+   '转生后从头再走 1–99，50 Job 完成转职'] ],
+ ['100','三转',
+  ['乐园装备更新','幻影调查团（首都西门）','幻影月夜猫','幻影斐扬日常','EP16.1 主线','EP16.1 必游支线','贵族套','沙拉副本','深渊海底洞穴'],
+  ['99 级转职前通常有溢出经验，随便打只怪就能升到 100',
+   '到 100 先用材料换新乐园装备（15 橡皮筋 + 15 十字镐 + 3 犬妖之矛，主教多备 6 个时间结晶）',
+   '主教可去古城做灵巧时空鞋，凑到 120 DEX 减 0.5 秒读条',
+   '月夜猫前置在斐扬做，做完 100 只大约到 105',
+   'EP16.1 在梦罗克南门附近开启；主线是线性的，16.1 → 16.2 → 17.1 一路做下去',
+   '16.1 单人副本可以组队取巧：队长先打完，交接队长再进，跳过副本里的废话',
+   '16 主线全程约 4 小时，分几天做，一次肝完很难受；商城也有 16 主线跳过券',
+   '三转后主线是必做项，无脑刷野图会提前触发弃坑线，之后还得回头补',
+   '沙拉副本（100 级 · 首都中间次元裂缝）已过气，经验低，只用来凑 110',
+   '深渊海底是 100 级后第一只呆的推荐点；150–230 之间打不动，别浪费时间',
+   '主教优先出集结技能，多开一键拉人，控号难度和单开差不多'] ],
+ ['110','EP16.2 → 17.1',
+  ['EP16.2 主线','EP17.1 主线'],
+  ['16.2 做完大约 110，110 才能开 17.1',
+   '16.2 开局先备好企业记录点，右侧弹出的 16.1 必游支线可以先搁着',
+   '16.2 顺路接找猫、派传单支线，交完能换 125 帝国套',
+   '17.1 副本：对话全交给队长，队员别点交互，选项统一选第三个',
+   '机关顺序：右上蓝 → 左下红 → 右下白 → 左上黄，触发完再打 BOSS'] ],
+ ['120','幻影冰洞',
+  ['幻影冰洞','钢琴副本','EP17.1 日常','帝国套（125 · 16.2 地图换）'],
+  ['17.1 做完约 120，解锁 17.1 日常，纯对话就能完成，单号一天约 10 万，三开三倍',
+   '幻影冰洞（100 怪）难度高、容易翻车，等 130 有吸血鬼后可以跳过',
+   '钢琴副本只是给卡 129 凑不到 130 的人用',
+   '125 换帝国套在 16.2 主线地图，主线送的材料不够，做周边感叹号任务补齐',
+   '120–130 官方没有新增内容，沿用旧方法即可'] ],
+ ['130','幻影吸血鬼',
+  ['幻影吸血鬼（积分塔 B2）','乐园看板（一键接全部）','EP17.2 主线','古城副本'],
+  ['乐园看板 130 级可以一键接全部 30 多个任务，都是击杀掉道具交货',
+   '幻影吸血鬼在积分塔地下二楼，比冰洞简单，配 125 帝国套能轻松过',
+   '吸血鬼低于 140 打会溢经验，怕浪费就先升到 140 多再打',
+   '17.2 旧版要 170，乐园版本 130 就能开，起点在科尔右上角',
+   '17.2 前备 1 个天地树叶、10 个荧光色液体、10 个破裂之剑；路过图书馆顺手接支线',
+   '130 后每天刷古城副本攒钱，一本约 19–20 分钟',
+   '130–150 建议找公会，零基础单开很难推'] ],
+ ['140','次元裂缝',
+  ['蛇皮副本','土色本','猫三'],
+  ['蛇皮本（次元裂缝 · 12–15 分钟）每天多攒约 100 万',
+   '土色本要偷窃技能才好通关，产五色碎片，可以摆摊卖',
+   '考古先输入「亚奈德考古团」，再签到时用机票飞过去存档，才能永久传送',
+   '不打三王本的话，考古这一整套没必要做',
+   '猫二 130 级、猫三 140 级，都在猫城二楼、三楼'] ],
+ ['150','N 点套',
+  ['N 点套（17.1 主线地图兑换）'],
+  ['150 在 17.1 主线地图兑换 N 点套，材料能摆摊卖，125 帝国套其实够用，兑不兑自己权衡',
+   '150 之后主要靠 17 系列主线加日常推，白嫖套能自强到 200',
+   '幻影海底也能刷到 150，不打呆一样能上'] ],
+ ['160','小日常',
+  ['160 本','乌龟 / 泰迪熊（160 后可不打）'],
+  ['进阶二转后可以直接打 160 本，跳过旧路线的 100 本',
+   '160 后乌龟、泰迪熊可以不碰，只做蚂蚁、卢安达、幻森',
+   '沉默塔 160 档怪强度接近蚂蚁，但危险度低，约每小时 2–3 级；SP 掉得快，带回蓝道具'] ],
+ ['170','EP18',
+  ['EP18 主线（需声望）','灰狼村日常','青蛙看板','蟾蜍洞','迷宫幻影','扭曲的迷藏森林','欧兹 一楼','超时空头冠'],
+  ['170 是本版本最容易弃坑的节点，主线别断，主线加日常才推得动',
+   'EP18 主线要声望：先做送水、找小卡拉米、蛤蟆洞三个低难度日常凑够',
+   '路上怪能躲就躲，实在挡路再清；和 NPC 交互时站远一点，防野怪偷袭',
+   '副本第一个 BOSS 用圣属性，第二个用暗属性',
+   '推进时可以把游侠临时下线，避免精英狙击空转',
+   'EP18 后半段战力不够，建议四转 225 后再打，也可以直接组大佬带，副本没有进度同步要求',
+   '灰狼日常共 9 项（3 个聊天 + 6 个打怪），整套约半小时；打不过就只做聊天和送水，摆到 180',
+   '170 级打 80 只青蛙的看板性价比高，地图小怪密集，能叠灰狼日常的经验',
+   '交任务前先把溢出经验清掉，记得吃经验书'] ],
+ ['175','火三',
+  ['火三（朱诺往下再往右）'],
+  ['火三门口能接专属日常；火二是挂机圣地，别去抢怪',
+   '175 走完一轮幻影小日常只有约 1.2 级，效率低，要配乐园看板补'] ],
+ ['180','大日常',
+  ['乐园任务批量提交','储藏室下层','古代奥丁神殿','矿山 3 层','幻影海底洞穴','灰狼装备'],
+  ['180 后乐园看板任务可以一次性批量提交，换乐园币买破防',
+   '180 别自己硬打死塔，奥丁难度相对低，用暗属性输出',
+   '储藏室上层 170 无前置，下层 180 要专属前置才能进',
+   '灰狼村野怪要 200 级四转后才好打'] ],
+ ['190','龙寺与死塔',
+  ['龙寺（四转主教传送 · 存点增至 6）','死塔日常（前台解锁 · 9–12 楼）','龙四','第二发电厂（193）','深渊湖水 4 层'],
+  ['龙寺 190 级进：要四转主教做传送任务，做完自定义存点能到 6 个',
+   '死塔日常首次去前台解锁，共 4 个，之后可传送到 9–12 楼',
+   '龙四 190 级有 4 个日常，四转后走传送阵直达最省事',
+   '第二发电厂日常比奥丁、龙四都快，可以插进流程里',
+   '幻影海底二楼要回新手村，在 140 海底一楼接 100 只任务解锁，二楼有 2 个日常',
+   '大日常顺序：死塔 → 龙四 → 奥丁 → 矿三；交任务前先吃经验书'] ],
+ ['200','四转',
+  ['四转','蟾蜍洞二楼','鲁杜斯 4 层','尼芙菲姆密穴 1 层'],
+  ['四转后灰狼村、蟾蜍洞的野怪就好打了；蟾蜍洞二楼要 200 级才能接',
+   '老三样（骑士 / 刺客 / 游侠）四转后偏弱，主教、元素更吃香',
+   '三转后有一次免费洗点，建议留到 230 级之后再用'] ],
+ ['215','阿米希提娅 1 层',
+  ['综合研究室'],
+  ['综合研究室怪 227–230，等级差超过一定值经验会被惩罚，先确认倍率表'] ],
+ ['225','EP18 后半段',
+  ['EP18 后半段（四转后打）'],
+  ['EP18 后半段拖到 225 级再做会轻松很多，前面已解锁的日常不受影响'] ],
+ ['230','阿米希提娅 2 层',
+  ['白嫖洗点（四转后使用）','集中培养室'],
+  ['白嫖洗点建议 230 后使用；平日想洗点不如重练号，活动洗点看官方公众号'] ],
+ ['240','尼芙菲姆密穴 2 层',
+  ['崩塌的歌剧院'],
+  ['歌剧院怪 255，等级差大会吃经验惩罚，别在 240 就硬刷'] ],
+ ['260','等级上限',
+  ['260 级封顶'],
+  ['260 是当前版本上限'] ]
 ];
 const PEN=[
  ['+15 以上','40%'],['+15','115%'],['+14','120%'],['+13','125%'],['+12','130%'],['+11','135%'],
@@ -1996,19 +2554,809 @@ const PEN=[
  ['+3','105%'],['+2 ~ −5','100%'],['−6 ~ −10','95%'],['−11 ~ −15','90%'],['−16 ~ −20','85%'],
  ['−21 ~ −25','60%'],['−26 ~ −30','30%'],['−30 以下','10%']
 ];
+const EXP=[
+ ['呆呆任务','每日一次','1 小时经验 ×2'],
+ ['乐园团面板任务','86 级前','经验 + 免费传送'],
+ ['周末副本','周六、日各一次','高经验'],
+ ['沉默之塔','40–249 级','3 天 1 次，5 层结一次'],
+ ['幻影调查团','100 级起','每图 100 只 · 250 万 → 6500 万'],
+ ['乐园高级看板','130 级起','任务代币换影子装备'],
+ ['考古日常','140 级起','每日任务']
+];
 (function(){
-  const t=document.getElementById('lvTable');
-  let h='<thead><tr><th>等级段</th><th>练级点 / 任务</th><th>主要怪（等级）</th></tr></thead><tbody>';
-  LV.forEach(r=>{ h+='<tr><td class="lv">'+r[0]+'</td><td class="map">'+r[1]+'</td><td class="mob">'+r[2]+'</td></tr>'; });
-  t.innerHTML=h+'</tbody>';
-  const p=document.getElementById('penTable');
-  let h2='<thead><tr><th>怪物等级 − 玩家等级</th><th>经验倍率</th></tr></thead><tbody>';
-  PEN.forEach(r=>{ h2+='<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>'; });
-  p.innerHTML=h2+'</tbody>';
+  const ol=document.getElementById('uxl');
+  if(ol){
+    let h='';
+    NODES.forEach(function(n){
+      h+='<li class="ux-row" data-lv="'+n[0]+'"><div class="ux-dot"></div>'+
+         '<div class="ux-left"><div class="ux-head"><span class="ux-lv"><small>Lv</small>'+n[0]+'</span>'+
+         '<span class="ux-name">'+n[1]+'</span></div>'+
+         '<div class="ux-cap">解锁</div><ol class="ux-list">';
+      n[2].forEach(function(x){ h+='<li>'+x+'</li>'; });
+      h+='</ol></div><div class="ux-note" contenteditable="true" data-lv="'+n[0]+'" data-ph="填写具体内容 / 注意事项">'+
+         (n[3]||[]).map(function(x){ return '<div>· '+x+'</div>'; }).join('')+'</div></li>';
+    });
+    ol.innerHTML=h;
+  }
+
+  const half=11;
+  [['penA',PEN.slice(0,half)],['penB',PEN.slice(half)]].forEach(function(t){
+    const el=document.getElementById(t[0]);
+    if(!el) return;
+    let h2='<thead><tr><th>怪物等级 − 玩家等级</th><th>经验倍率</th></tr></thead><tbody>';
+    t[1].forEach(function(r){ h2+='<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>'; });
+    el.innerHTML=h2+'</tbody>';
+  });
+
+  const ex=document.getElementById('expTable');
+  if(ex){
+    let h3='<thead><tr><th>入口</th><th>门槛</th><th>收益</th></tr></thead><tbody>';
+    EXP.forEach(function(r){ h3+='<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>'; });
+    ex.innerHTML=h3+'</tbody>';
+  }
+
+
+  /* 99 转生 → 回到 1 级的回环箭头 */
+    function arrow3(box,bb,xd,y99,narrow){
+      const r100=box.querySelector('.ux-row[data-lv="100"] .ux-dot');
+      if(!r100) return '';
+      const b10=r100.getBoundingClientRect();
+      const y100=b10.top-bb.top+b10.height/2;
+      const ym=(y99+y100)/2;
+      const tx=narrow?xd+10:xd+13;
+      return '<line x1="'+xd+'" y1="'+(ym-30)+'" x2="'+xd+'" y2="'+(ym-12)+'" stroke="#1c7a52" stroke-width="1.8"/>'+
+        '<polygon points="'+(xd-4.6)+','+(ym-13)+' '+(xd+4.6)+','+(ym-13)+' '+xd+','+(ym-3)+'" fill="#1c7a52"/>'+
+        '<text x="'+tx+'" y="'+(ym+4)+'" fill="#1c7a52" font-size="11.5" font-weight="700">完成三转职业任务后</text>';
+    }
+  function drawLoop(){
+    const box=document.getElementById('uxl');
+    if(!box||box.offsetWidth<40||box.offsetHeight<100) return false;
+    const old=document.getElementById('ux-loop'); if(old) old.remove();
+    const r1=box.querySelector('.ux-row[data-lv="10"] .ux-dot')||box.querySelector('.ux-dot');
+    const r99=box.querySelector('.ux-row[data-lv="99"] .ux-dot');
+    if(!r1||!r99) return false;
+    const bb=box.getBoundingClientRect(),b1=r1.getBoundingClientRect(),b9=r99.getBoundingClientRect();
+    const y1=b1.top-bb.top+b1.height/2, y99=b9.top-bb.top+b9.height/2, xd=b9.left-bb.left+b9.width/2;
+    const narrow=window.innerWidth<=820, lane=narrow?12:24, r=10, xa=xd-12;
+    const d='M '+xa+' '+y99+' H '+(lane+r)+' Q '+lane+' '+y99+' '+lane+' '+(y99-r)+
+            ' V '+(y1+r)+' Q '+lane+' '+y1+' '+(lane+r)+' '+y1+' H '+xa;
+    const W=box.offsetWidth,H=box.offsetHeight;
+    const svg='<svg id="ux-loop" width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'">'+
+      '<defs><marker id="uxarw" markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto">'+
+      '<path d="M0,0 L6,3 L0,6 z" fill="#1c7a52"/></marker></defs>'+
+      '<path d="'+d+'" fill="none" stroke="#1c7a52" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#uxarw)"/>'+
+      (narrow?'':'<text x="11" y="'+(y99-52)+'" fill="#1c7a52" font-size="11.5" font-weight="700" text-anchor="middle">'+
+        '<tspan x="11" dy="0">转</tspan><tspan x="11" dy="13">生</tspan></text>')+
+      arrow3(box,bb,xd,y99,narrow)+'</svg>';
+    box.insertAdjacentHTML('afterbegin',svg);
+    return true;
+  }
+  let _t=0,_n=0;
+  _t=setInterval(function(){ if(drawLoop()||++_n>50) clearInterval(_t); },100);
+  window.addEventListener('hashchange',function(){ setTimeout(drawLoop,80); });
+  window.addEventListener('resize',function(){ drawLoop(); });
+
+  const KEY='ro_level_notes_v1';
+  let store={};
+  try{ store=JSON.parse(localStorage.getItem(KEY)||'{}'); }catch(e){ store={}; }
+  document.querySelectorAll('.ux-note').forEach(function(el){
+    const lv=el.getAttribute('data-lv');
+    if(typeof store[lv]==='string' && store[lv].trim()!=='') el.innerHTML=store[lv];
+    el.addEventListener('input',function(){
+      store[lv]=el.innerHTML;
+      try{ localStorage.setItem(KEY,JSON.stringify(store)); }catch(e){}
+    });
+  });
 })();
 
-renderSite();
-</script>
+/* ===== 卡片资料库 =====
+   n=卡片名 p=部位 s=系(物/法) v=视频表原文 o=官方核实 d=差异说明 st=核验状态
+   st: ok=与官方一致  fix=与官方有出入  todo=尚未核对
+   e=无条件效果 r=精炼分档 pair=组合效果 st2=每属性点 st3=属性达标 lv=BaseLv 门槛 c=未计入条件说明
+   效果键见 builder.js 的 LBL 表，除 catk/cmatk/cri/int/str/dex/luk 外单位均为 % */
+const CARDX=[
+/* --- 图1 头饰·物理 --- */
+{n:'深海大脚龙虾',p:'头饰',s:'物',v:'atk增加，搭配大脚龙虾 MHP+15%',o:'MHP-5%。精炼每+3时，ATK+1%。与大脚龙虾卡片同时装备时，STR+4，MHP+15%。',d:'漏 MHP-5%、精炼每+3 ATK+1%、组合 STR+4',st:'fix',e:{mhp:-5},r:{step:3,add:{atk:1}},pair:[{w:'大脚龙虾',a:{str:4,mhp:15}}]},
+{n:'坚硬七彩飞龙',p:'头饰',s:'物',v:'Mhp+5%，搭配独眼怪卡 Mhp+5%',o:'MHP+5%。搭配独眼怪卡片时，MHP追加+5%。',d:'',st:'ok',e:{mhp:5},pair:[{w:'独眼怪',a:{mhp:5}}]},
+{n:'卡特琳',p:'头饰',s:'物',v:'变动咏唱-5%',o:'卡特琳·维格纳卡片：变动咏唱-5%。搭配斯皮卡·内里乌斯、尼希尔M.海尔内时，对小型/动物型魔法伤害+7%；搭配沃尔夫·雷根布尔格、保罗·雷哈特时，对中型魔法伤害+7%、技能后延迟-5%。',d:'原表漏两组组合',st:'ok',e:{cast:5}},
+{n:'艾萨卡',p:'头饰',s:'物',v:'技能延迟-5%',o:'艾萨·维格纳卡片：技能后延迟-5%。搭配尤尔根·魏格纳、阿格奈丝·雷根弗赖格时，对小型/动物型物理伤害+7%；搭配沃尔夫/包孚·雷根弗赖格、包理查时，对中型物理伤害+7%、延迟再-3%。',d:'原表漏两组组合',st:'ok',e:{delay:5}},
+{n:'紫色贝勒斯',p:'头饰',s:'物',v:'atk+3%，Mhp-5%，精炼每+4 atk+1%',o:'ATK+3%，MHP-5%，MSP-5%，精炼每+4，ATK+1%。搭配俄希托斯卡片时，鞋子精炼每+4，MHP+4%，MSP+4%。',d:'漏 MSP-5%；漏俄希托斯卡片组合',st:'fix',e:{atk:3,mhp:-5,msp:-5},r:{step:4,add:{atk:1}},pair:[{w:'俄希托斯',a:{mhp:4,msp:4},n:'鞋子精炼每+4'}]},
+{n:'青翅巨鸟',p:'头饰',s:'物',v:'akt+10，远程物理+3%，精炼+9时再+2%，sp消耗+7%',o:'',d:'「akt+10」为 ATK+10 笔误',st:'fix',e:{patk:1,catk:10,ranged:3,spcost:7},r:{at:{9:{ranged:2}}}},
+{n:'闪亮海带',p:'头饰',s:'物',v:'近距离物理伤害+3%，精炼+9时再+2%，sp消耗+7%',o:'ATK+10，P.ATK+1。近距离物理伤害+3%，使用技能时SP消耗量+7%。精炼+9时，近距离物理伤害再+2%。精炼+11时，变动咏唱-5%。',d:'漏 ATK+10、P.ATK+1、精炼+11 变动咏唱-5%',st:'fix',e:{patk:1,melee:3,spcost:7},r:{at:{9:{melee:2}}}},
+/* --- 图2 武器·物理 --- */
+{n:'污染幽灵弓箭手',p:'武器',s:'物',v:'远程物理伤害+10%',o:'远程物理伤害+10%。与强化邪骸弓箭手卡片同时装备时，远程物理伤害追加+5%。',d:'漏组合',st:'fix',e:{ranged:10}},
+{n:'梦魇研究助理机械人',p:'武器',s:'物',v:'装备矛时远程物理+10%，精炼+2 远程+2%',o:'若装备武器为单手矛、双手矛时，远程物理伤害+10%。武器精炼每+2时，远程物理伤害再+2%。',d:'原表未写单手/双手矛限定',st:'ok',e:{ranged:10},r:{step:2,add:{ranged:2}},c:['需装备矛']},
+{n:'污染邪骸浪人',p:'武器',s:'物',v:'对中大体型物理伤害+30%',o:'对中型、大型敌人的物理伤害+30%。',d:'',st:'ok',e:{vsM:30,vsL:30}},
+{n:'白骑士团',p:'武器',s:'物',v:'大中体型+20%伤害，搭配卡利斯格骑士大中体+15%',o:'ATK+15。对中、大型敌人的物理伤害+20%。与卡利斯格骑士团卡片同时装备时，对中、大型敌人的物理伤害再+15%，受到中、大型敌人的物理/魔法伤害-5%。',d:'漏 ATK+15、漏组合的 -5% 减伤',st:'fix',e:{vsM:20,vsL:20},pair:[{w:'卡利斯格骑士',a:{vsM:15,vsL:15}}]},
+{n:'反叛者艾丝特',p:'武器',s:'物',v:'远程物理+10%，大小体型+15%，搭配高尼卡 大小体型+15%',o:'远程物理伤害+10%。对小型、大型敌人物理伤害+15%。装备双手剑/矛/杖/斧、拳刃、弓、风魔飞镖、枪支时，受到小型、大型敌人的物理/魔法伤害-7%。搭配反叛者高尼卡片时，对小型、大型敌人物理伤害再+15%，对人型(含玩家)、无型魔物物理伤害+15%。',d:'漏 7% 减伤；漏组合的人型/无型 +15%',st:'fix',e:{ranged:10,vsS:15,vsL:15},pair:[{w:'反叛者高尼',a:{vsS:15,vsL:15}}]},
+{n:'反叛者高尼',p:'武器',s:'物',v:'远程物理+10%，无形、人型+15%',o:'远程物理伤害+10%。对人型(含玩家)、无型魔物物理伤害+15%。装备双手系列/拳刃/弓/风魔飞镖/枪支时，受到人型、无型敌人的物理/魔法伤害-7%。',d:'漏 7% 减伤',st:'fix',e:{ranged:10,vsFormless:15,vsHuman:15}},
+{n:'反叛者埃琳娜',p:'武器',s:'物',v:'近战物理+10%，大小体型+15%，搭配反叛者小虫卡片对小大型+15%',o:'近距离物理伤害+10%。对小型、大型敌人物理伤害+15%。装备双手系列/拳刃/弓/风魔飞镖/枪支时，受到小型、大型敌人的物理/魔法伤害-7%。搭配反叛者小虫卡片时，对小型、大型敌人物理伤害再+15%，对人型(含玩家)、无型物理伤害+15%。',d:'漏 7% 减伤；漏组合的人型/无型 +15%',st:'fix',e:{melee:10,vsS:15,vsL:15},pair:[{w:'反叛者小虫',a:{vsS:15,vsL:15}}]},
+{n:'反叛者小虫',p:'武器',s:'物',v:'近战物理+10%，无形、人型+15%',o:'近距离物理伤害+10%。对人型(含玩家)、无型魔物物理伤害+15%。装备双手系列/拳刃/弓/风魔飞镖/枪支时，受到人型、无型敌人的物理/魔法伤害-7%。',d:'漏 7% 减伤',st:'fix',e:{melee:10,vsFormless:15,vsHuman:15}},
+{n:'燃烧梦魇',p:'武器',s:'物',v:'装备斧头时，ATK+5%，远程物理+10%，每精炼+3远程物理+5%',o:'ATK+5%。装备单手斧/双手斧时，远程物理伤害+10%，武器精炼每+3时远程物理伤害再+2%；装备者BaseLv200以上且精炼每+3时，再+3%。',d:'精炼档应 +2% 非 +5%；漏 ATK+5%；漏 BaseLv200 追加',st:'fix',e:{atk:5,ranged:10},r:{step:3,add:{ranged:5}},c:['需装备斧头','精炼档 +5% 未核，同类多 +2%']},
+{n:'拳套锹形虫',p:'武器',s:'物',v:'装备拳套时，近战物理伤害+10%，每精炼+3时近战物理+5%',o:'ATK+5%。装备拳套时，近距离物理伤害+10%，武器精炼每+3时再+2%；BaseLv200以上且精炼每+3时，再+3%。',d:'精炼档应 +2% 非 +5%；漏 ATK+5%；漏 BaseLv200 追加',st:'fix',e:{melee:10},r:{step:3,add:{melee:5}},c:['需装备拳套','精炼档 +5% 未核']},
+{n:'雷根贝勒高级护卫',p:'武器',s:'物',v:'ATK+5%，装备双手矛时，远程物理+10%，限定武器每精炼+3，远程物理+5%',o:'ATK+5%。装备单手矛/双手矛时，远距离物理伤害+10%；限定武器精炼每+3时，远距离物理伤害再+2%。当装备者BaseLv200以上，且限定武器精炼每+3时，远距离物理伤害再+3%。',d:'精炼档应为每+3 +2%；漏 BaseLv200 加成；漏单手矛也可触发',st:'fix',e:{atk:5,ranged:10},r:{step:3,add:{ranged:2}},c:['需装备单手/双手矛'],lv:{at:200,step:3,add:{ranged:3}}},
+{n:'雷根贝勒护卫',p:'武器',s:'物',v:'ATK+5%，装备剑时，近战物理+10%，限定武器每精炼+3，近战物理+5%',o:'ATK+5%。装备短剑/单手剑/双手剑时，近距离物理伤害+10%；限定武器精炼每+3时，近距离物理伤害再+2%。当装备者BaseLv200以上，且限定武器精炼每+3时，近距离物理伤害再+3%。',d:'精炼档应为每+3 +2%；漏 BaseLv200 加成',st:'fix',e:{atk:5,melee:10},r:{step:3,add:{melee:2}},c:['需装备短剑/单手剑/双手剑'],lv:{at:200,step:3,add:{melee:3}}},
+/* --- 图3 盾牌 / 衣服·物理 --- */
+{n:'卡利斯格骑士',p:'盾牌',s:'物',v:'受大中体型减伤25%，搭配白骑士 受中大体型物理-5%',o:'DEF+20。受到中、大型敌人的物理/魔法伤害-25%。与白骑士团卡片同时装备时，受到中/大型敌人物理/魔法伤害再-5%，对中/大型敌人物理伤害+15%。',d:'漏 DEF+20；漏组合的对中大型物伤 +15%',st:'fix',e:{physred:25},pair:[{w:'白骑士',a:{physred:5}}],c:['减伤仅对中/大型']},
+{n:'被改造的高级蠕虫',p:'盾牌',s:'物',v:'全种族物理/魔法伤害-15%，精炼11以下受伤+25%，精炼12以上受伤-25%',o:'受到全种族物理/魔法伤害-15%(玩家型除外)。精炼+11以下时受到全体型物魔伤+25%；精炼+12以上时受到全体型物魔伤-25%。防具Lv2时 RES+50、MRES+50。',d:'原表漏“玩家型除外”与防具Lv2 的 RES/MRES',st:'ok',e:{physred:15,magred:15,res:50,mres:50},r:{cut:12,low:{physred:-25,magred:-25},high:{physred:25,magred:25}},c:['精炼≤11 受伤 +25%，≥12 受伤 -25%']},
+{n:'赫尔穆特',p:'衣服',s:'物',v:'精炼每+3近战和远程伤害+4%',o:'赫尔穆特·雷根布尔格卡片：使用技能时SP消耗量+10%。武器精炼每+3时，近距离、远距离物理伤害+4%。搭配斯琪亚·内里乌斯卡片时，ATK+3%；搭配凯瑟琳·吉尔伯格时，近距离物理伤害+5%；搭配克鲁斯·帕音德时，远距离物理伤害+5%。',d:'原表漏 SP消耗+10% 与三组组合',st:'fix',e:{spcost:10},r:{step:3,add:{melee:4,ranged:4}}},
+{n:'愤怒九尾狐',p:'衣服',s:'物',v:'cri+5，爆伤+10%，精炼+10时 CRI+10',o:'CRI+5，暴击伤害+10%。精炼+10时，CRI+10。与九尾狐卡片一起装备时，近距离物理攻击有几率变身为九尾狐5秒，变身时FLEE+10。',d:'原表漏变身组合',st:'fix',e:{cri:5,crate:10},r:{at:10,add:{cri:10}}},
+{n:'变异阿米特拉凯美拉',p:'衣服',s:'物',v:'MHP+20%',o:'MHP+10%。装备者BaseLv200以上时，MHP再+10%。',d:'20% 需 200 级才成立，160 级只有 10%',st:'fix',e:{mhp:10},lv:{at:200,add:{mhp:10}}},
+{n:'普拉梅姆',p:'衣服',s:'物',v:'cri+20，STR110以上时CRI再加20',o:'受到物理攻击时有很高几率触发强酸攻击Lv5（消耗盐酸瓶）。CRI+20。STR110以上时，CRI再+20。',d:'原表漏触发强酸攻击',st:'fix',e:{cri:20},st3:{s:'str',at:110,a:{cri:20}}},
+{n:'邪心猎人AT',p:'衣服',s:'物',v:'精炼每+3远程物理+4%，搭配青翅膀巨鸟时 ATK+10%',o:'P.ATK+1。使用技能时SP消耗量+7%。武器精炼每+3时，远距离物理伤害+4%。搭配青翅巨鸟卡片时，ATK+10%。',d:'原表漏 P.ATK+1 与 SP消耗+7%',st:'fix',e:{patk:1,spcost:7},r:{step:3,add:{ranged:4}}},
+{n:'冰霜花',p:'衣服',s:'物',v:'精炼每+3近距离物理伤害+4%，搭配闪亮海带卡时 ATK+10%',o:'P.ATK+1。使用技能时SP消耗量+7%。武器精炼每+3时，近距离物理伤害+4%。搭配闪亮海带卡片时，ATK+10%。',d:'原表漏 P.ATK+1 与 SP消耗+7%',st:'fix',e:{patk:1,spcost:7},r:{step:3,add:{melee:4}}},
+{n:'双眼多洛虾',p:'衣服',s:'物',v:'精炼+11以下MHP-30%、atk-10%、matk-10%，精炼+12以上MHP+30%、atk+10%、matk+10%',o:'DEF+100，RES+50。精炼+11以下时MHP-30%、ATK-10%、MATK-10%；精炼+12以上时MHP+30%、ATK+10%、MATK+10%。防具Lv2时RES再+50。',d:'原表漏 DEF+100 与 RES+50',st:'ok',r:[{cut:12,low:{mhp:-30,atk:-10,matk:-10},high:{mhp:30,atk:10,matk:10}}]},
+/* --- 图4 披肩 / 鞋子·物理 --- */
+{n:'克鲁斯',p:'披肩',s:'物',v:'远程物理伤害+5%，每精炼加2，远程物理伤害+4%',o:'克鲁斯·帕音德卡片：对无属性攻击的抗性-10%。远距离物理伤害+5%。精炼每+2时，远距离物理伤害再+4%。与赫尔穆特·雷根布尔格卡片同时装备时，远距离物理伤害+5%。',d:'原表漏无属性抗性-10% 与组合',st:'fix',e:{ranged:5,neutralRes:-10},r:{step:2,add:{ranged:4}}},
+{n:'吉尔伯格',p:'披肩',s:'物',v:'近战物理+5%，每精炼+2，近战物理伤害+4%',o:'凯瑟琳·吉尔伯格卡片：对无属性攻击的抗性-10%。近距离物理伤害+5%。精炼每+2时，近距离物理伤害再+4%。与赫尔穆特·雷根布尔格卡片同时装备时，近距离物理伤害+5%。',d:'原表漏无属性抗性-10% 与组合',st:'fix',e:{melee:5,neutralRes:-10},r:{step:2,add:{melee:4}}},
+{n:'体谅堕天使',p:'披肩',s:'物',v:'远程物理伤害+10%，搭配监视者卡 DEX每+40时 增加远程物理伤害15%',o:'远距离物理伤害+10%，MSP-25%。搭配监视者卡片、BaseLv200以上、且净DEX每+40时，远距离物理伤害再+15%。',d:'原表漏 MSP-25%，组合条件含 BaseLv200 前置',st:'fix',e:{ranged:10,msp:-25},c:['搭监视者卡片、BaseLv200 以上、净DEX 每 +40 时，远距离物理伤害再 +15%（未计入）']},
+{n:'幸福堕天使',p:'披肩',s:'物',v:'近战物理伤害+10%，搭配安息者卡 STR每+40时 增加近战物理伤害15%',o:'近距离物理伤害+10%，MSP-25%。搭配安息者卡片、BaseLv200以上、且净STR每+40时，近距离物理伤害再+15%。',d:'原表漏 MSP-25%，组合条件含 BaseLv200 前置',st:'fix',e:{melee:10,msp:-25},c:['搭安息者卡片、BaseLv200 以上、净STR 每 +40 时，近距离物理伤害再 +15%（未计入）']},
+{n:'变异凯伦西斯',p:'披肩',s:'物',v:'纯luk+10，cri+2，luk达到125 爆伤+30%',o:'净LUK每+10时，CRI+2。净LUK125以上时，暴击伤害+30%。',d:'',st:'ok',e:{cri:2,luk:10},st3:{s:'LUK',at:125,a:{crate:30}}},
+{n:'布鲁德哈载',p:'鞋子',s:'物',v:'远程伤害+5%，atk+3%',o:'ATK+3%。远程物理伤害+5%。',d:'',st:'ok',e:{ranged:5,atk:3}},
+{n:'斗技场雅乐西',p:'鞋子',s:'物',v:'全体型伤害+5%',o:'对全体型魔物的伤害+5%，MHP+1000，FLEE+35。',d:'原表漏 MHP+1000 与 FLEE+35',st:'ok',e:{body:5,mhpF:1000}},
+{n:'深海人鱼士兵',p:'鞋子',s:'物',v:'STR每15时，ATK+4，与深海大脚龙虾一起爆伤+15%',o:'净STR每+15时，ATK+4。与深海大脚龙虾卡片同时装备时，暴击伤害+15%。',d:'',st:'ok',st2:{s:'STR',per:15,a:{catk:4}},pair:[{w:'深海大脚龙虾',a:{crate:15}}]},
+{n:'斗技场伊佛德斯',p:'鞋子',s:'物',v:'近战物理+7%',o:'攻击速度增加（攻击后延迟-7%）。近距离物理伤害+7%。',d:'原表漏攻击后延迟-7%',st:'fix',e:{melee:7,delay:-7}},
+{n:'惊骇森灵皇后',p:'鞋子',s:'物',v:'Mhp-10%，CRI+15，精炼+1 cri+1、爆伤+1%',o:'MHP-10%，CRI+15。每精炼+1时，CRI+1，暴击伤害+1%。',d:'',st:'ok',e:{mhp:-10,cri:15},r:{step:1,add:{cri:1,crate:1}}},
+{n:'蜷曲的中级蠕虫',p:'鞋子',s:'物',v:'CRI+5，精炼11以下CRI-15、爆伤-10%，精炼12以上CRI+15、爆伤+10%',o:'CRI+5。精炼+11以下时，CRI-15、暴击伤害-10%；精炼+12以上时，CRI+15、暴击伤害+10%。防具Lv2时C.RATE+5。',d:'原表漏防具Lv2 的 C.RATE+5',st:'ok',e:{cri:5,crateF:5},r:{cut:12,low:{cri:-15,crate:-10},high:{cri:15,crate:10}}},
+{n:'死亡土狼',p:'鞋子',s:'物',v:'靴子精炼+9时，ATK+10%',o:'ATK+5%。精炼+7时，ATK+3%。精炼+9时，ATK再+2%。',d:'原表把三档简化成 +9 时 ATK+10%',st:'fix',e:{atk:5},r:[{at:7,add:{atk:3}},{at:9,add:{atk:2}}]},
+/* --- 图5 饰品·物理 --- */
+{n:'恶灵邪恶箱',p:'饰品',s:'物',v:'爆伤+15%，搭配珠宝邪恶箱 爆伤+15%',o:'暴击伤害+15%。搭配珠宝邪恶箱卡片、且BaseLv200以上时，暴击伤害再+15%。',d:'原表漏组合的 BaseLv200 前置',st:'fix',e:{crate:15},pair:[{w:'珠宝邪恶箱',a:{crate:15}}]},
+{n:'朵洛里安',p:'饰品',s:'物',v:'恶魔型物伤+20%',o:'对恶魔型魔物的物理伤害+5%。装备者BaseLv200以上时，对恶魔型魔物的物理伤害再+15%。',d:'原表把 5%+15% 合并成无条件 +20%',st:'fix',e:{vsDevil:5},lv:{at:200,add:{vsDevil:15}}},
+{n:'暑假王后',p:'饰品',s:'物',v:'物理/魔法伤害加3%',o:'暑假教皇卡片：近距离、远距离物理伤害、全属性魔法伤害+3%。搭配瑟斯隆尼勒纪念戒指时，同三项再+7%。',d:'原表把三项合并成“物理/魔法+3%”，且漏组合',st:'fix',e:{melee:3,ranged:3,allmagic:3},c:['搭瑟斯隆尼勒纪念戒指时，近/远物伤与全属魔法再 +7%']},
+{n:'珠宝蜘蛛',p:'饰品',s:'物',v:'物理攻击触发超自然波',o:'近距离物理攻击时，有几率触发自动念咒超自然波1Lv。搭配温古力安特卡片时，无属性魔法伤害+30%。',d:'原表漏组合',st:'fix',c:['物理攻击时触发超自然波，无固定数值加成']},
+{n:'灰狼',p:'饰品',s:'物',v:'近距离物理伤害+6%，搭配幽灵灰狼卡，近距离再+8%',o:'近距离物理伤害+6%。搭配幽灵灰狼卡片时，近距离物理伤害再+8%。',d:'',st:'ok',e:{melee:6},pair:[{w:'幽灵灰狼',a:{melee:8}}]},
+{n:'幽灵灰狼',p:'饰品',s:'物',v:'近距离物理伤害+6%',o:'近距离物理伤害+6%。',d:'',st:'ok',e:{melee:6}},
+{n:'艾佩勒蜈蚣',p:'饰品',s:'物',v:'远距离物理伤害+6%，搭配紫树精卡时，远程物理再+8%',o:'远距离物理伤害+6%。搭配紫树精卡片时，远距离物理伤害再+8%。',d:'',st:'ok',e:{ranged:6},pair:[{w:'紫树精',a:{ranged:8}}]},
+{n:'紫树精',p:'饰品',s:'物',v:'远程物理伤害+6%',o:'远距离物理伤害+6%。',d:'',st:'ok',e:{ranged:6}},
+{n:'中级蠕虫',p:'饰品',s:'物',v:'CRI+6，搭配最下级蠕虫 爆伤+10%',o:'CRI+6，C.RATE+1。搭配最下级蠕虫卡片时，暴击伤害+10%。',d:'原表漏 C.RATE+1',st:'fix',e:{cri:6,crateF:1}},
+{n:'最下级蠕虫',p:'饰品',s:'物',v:'CRI+6',o:'CRI+6，C.RATE+1。',d:'原表漏 C.RATE+1',st:'fix',e:{cri:6,crateF:1}},
+{n:'下级蠕虫',p:'饰品',s:'物',v:'近距离物理伤害+8%，搭配原始蠕虫变动咏唱-8%',o:'近距离物理伤害+8%。搭配原始蠕虫卡片时，变动咏唱-8%。',d:'',st:'ok',e:{melee:8},pair:[{w:'原始蠕虫',a:{cast:8}}]},
+/* --- 图6 头饰·魔法 --- */
+{n:'超魔导师',p:'头饰',s:'法',v:'变动咏唱-9%，精炼9以上时，MATK增加2%',o:'以头盔的精炼%单位减少变动施法时间，精炼到9以上时，MATK增加2%。',d:'机制是「以头盔精炼%为单位减变咏」，非固定 -9%',st:'fix',r:[{step:1,add:{cast:1}},{at:{9:{matk:2}}}],c:['变咏减少量＝头盔精炼值']},
+{n:'普拉加',p:'头饰',s:'法',v:'精炼+9时无属性魔法+10%',o:'MATK+10，无属性魔法伤害+5%。精炼+9以上时，无属性魔法伤害追加+5%。',d:'原表只写精炼+9 +10%，漏 MATK+10 与基础 +5%',st:'fix',r:{at:{9:{neutral:10}}}},
+{n:'普拉加里安',p:'头饰',s:'法',v:'MATK+15，无属性魔法伤害+7%',o:'MATK+15。无属性魔法伤害+7%，使用技能时SP消耗量+5%。',d:'漏 SP消耗+5%',st:'fix',e:{cmatk:15,neutral:7}},
+{n:'变异水精灵凯美拉',p:'头饰',s:'法',v:'MATK+15。水属性魔法伤害+7%',o:'MATK+15。水属性魔法伤害+7%，使用技能时SP消耗量+5%。',d:'漏 SP消耗+5%',st:'fix',e:{cmatk:15,water:7,spcost:5}},
+{n:'变异利图斯凯美拉',p:'头饰',s:'法',v:'MATK+15。风属性魔法伤害+7%',o:'MATK+15。风属性魔法伤害+7%，使用技能时SP消耗量+5%。',d:'漏 SP消耗+5%',st:'fix',e:{cmatk:15,wind:7,spcost:5}},
+{n:'变异菲利亚凯美拉',p:'头饰',s:'法',v:'MATK+15。火属性魔法伤害+7%',o:'MATK+15。火属性魔法伤害+7%，使用技能时SP消耗量+5%。',d:'漏 SP消耗+5%',st:'fix',e:{cmatk:15,fire:7,spcost:5}},
+{n:'变异熔岩凯美拉',p:'头饰',s:'法',v:'MATK+15。暗属性魔法伤害+7%',o:'MATK+15。暗属性魔法伤害+7%，使用技能时SP消耗量+5%。',d:'漏 SP消耗+5%',st:'fix',e:{cmatk:15,dark:7,spcost:5}},
+{n:'变异独角光辉凯美拉',p:'头饰',s:'法',v:'MATK+15。地属性魔法伤害+7%',o:'MATK+15。地属性魔法伤害+7%，使用技能时SP消耗量+5%。',d:'漏 SP消耗+5%',st:'fix',e:{cmatk:15,earth:7,spcost:5}},
+{n:'戴德雷',p:'头饰',s:'法',v:'MATK+15。圣属性魔法伤害+7%',o:'MATK+15。圣属性魔法伤害+7%，使用技能时SP消耗量+5%。',d:'漏 SP消耗+5%',st:'fix',e:{cmatk:15,holy:7}},
+{n:'贝纳迪',p:'头饰',s:'法',v:'MATK+15。毒属性魔法伤害+7%',o:'MATK+15。毒属性魔法伤害+7%，使用技能时SP消耗量+5%。',d:'漏 SP消耗+5%',st:'fix',e:{cmatk:15,poison:7}},
+{n:'元素鬼火（绿）',p:'头饰',s:'法',v:'念属性+5%，精炼+9时念属性再+5%',o:'MATK+10，念属性魔法伤害+5%。精炼+9以上时，念属性魔法伤害再+5%。',d:'漏 MATK+10',st:'fix',e:{ghost:5},r:{at:{9:{ghost:5}}}},
+{n:'高级萨纳雷',p:'头饰',s:'法',v:'圣属性+5%，精炼+9时圣属性再+5%',o:'MATK+10，圣属性魔法伤害+5%。精炼+9以上时，圣属性魔法伤害追加+5%。',d:'漏 MATK+10',st:'fix',e:{holy:5},r:{at:{9:{holy:5}}}},
+/* --- 图7 武器 / 盾 / 衣服·魔法 --- */
+{n:'变异白色骑士',p:'武器',s:'法',v:'对中大体型魔法伤害+20%',o:'MATK+15。对中型、大型敌人的魔法伤害+20%。与变异卡利斯格卡片同时装备时，受到中型、大型敌人的物理/魔法伤害再-5%。',d:'原表漏 MATK+15 与组合',st:'fix',e:{matk:15,magM:20,magL:20}},
+{n:'雷根修芦科学家',p:'武器',s:'法',v:'装备双手杖全魔法+10%，限定武器时魔法伤害+15%',o:'MATK+5%。装备双手杖时，全属性魔法伤害+10%；限定武器精炼每+3时，全属性魔法伤害再+2%。若装备者的BaseLv200以上，且限定武器精炼每+3时，全属性魔法伤害再+3%。',d:'漏 MATK+5%；「魔法伤害+15%」不存在，实为精炼每+3 +2%',st:'fix',e:{matk:5,allmagic:10},r:{step:3,add:{allmagic:2}},c:['需装备双手杖'],lv:{at:200,step:3,add:{allmagic:3}}},
+{n:'菲洛芬泰斯',p:'武器',s:'法',v:'魔法伤害+10%，对大小体型魔法+15%，搭配雷基卡对大小体型魔法+15%、人型+15%',o:'全属性魔法伤害+10%。对小型、大型敌人的魔法伤害+15%。装备双手系列/拳刃/弓/风魔飞镖/枪支时，受到小型、大型敌人的物理/魔法伤害-7%。搭配秘密之翼雷基卡片时，对小型、大型魔法伤害再+15%，对人型（含玩家）魔法伤害+15%。',d:'原表漏组合的具体数值对象',st:'fix',e:{allmagic:10,magS:15,magL:15}},
+{n:'秘密之翼雷基',p:'武器',s:'法',v:'所有属性魔法伤害+10%，双手武器受人型伤害-7%',o:'全属性魔法伤害+10%。对人型（含玩家）、无型魔物的魔法伤害+15%。装备双手系列/拳刃/弓/风魔飞镖/枪支时，受到人型、无型敌人的物理/魔法伤害-7%。',d:'原表漏对人型/无型魔法+15%',st:'fix',e:{allmagic:10,magHuman:15},c:['对无型魔物的魔法伤害 +15%（本表无对应键，未计入）']},
+{n:'死亡捕虫草',p:'武器',s:'法',v:'MATK+5%，装备单手杖时，魔法伤害+10%，精炼每3魔法伤害+5%',o:'MATK+5%。装备单手杖时，全属性魔法伤害+10%，武器精炼每+3时，全属性魔法伤害再+2%，当装备者BaseLv200以上，且精炼每+3时，全属性魔法伤害再+3%。',d:'精炼档应为每+3 +2%，非 +5%',st:'fix',e:{matk:5,allmagic:10},r:{step:3,add:{allmagic:2}},c:['需装备单手杖'],lv:{at:200,step:3,add:{allmagic:3}}},
+{n:'变异卡利斯格',p:'盾牌',s:'法',v:'对中大体型伤害减少25%，搭配变异白骑士伤害+5%',o:'MDEF+10。受到中型、大型敌人的物理/魔法伤害-25%。搭配变异白色骑士卡片时，受到中型、大型敌人的物理/魔法伤害再-5%，对中型、大型敌人的魔法伤害+5%。',d:'原表漏 MDEF+10 与组合的魔法伤害+5%',st:'fix',e:{physred:25,magred:25}},
+{n:'迈耶、雷根布尔格',p:'衣服',s:'法',v:'精炼+3增加4%魔法伤害',o:'使用技能时SP消耗量+10%。武器精炼每+3时，全属性魔法伤害+4%。搭配克罗内克尔·G·海尔内卡片时，MATK+3%。',d:'原表漏 SP消耗+10% 与组合',st:'fix',e:{spcost:10},r:{step:3,add:{allmagic:4}}},
+{n:'闇答莱尸',p:'衣服',s:'法',v:'MATK+15%，所有阶级物理伤害+15%，每1秒hp掉666、sp掉66',o:'对所有阶级敌人的物理伤害+15%，MATK+15%。每4秒HP损失666、SP损失66。卸除装备时HP损失6666、SP损失666。',d:'掉血周期为每 4 秒，非每 1 秒',st:'fix',e:{matk:15,classPhys:15},c:['每 4 秒 HP-666、SP-66']},
+{n:'觉醒闇答莱尸',p:'衣服',s:'法',v:'MATK+20%，所有阶级物理伤害+20%，每6秒hp掉666、sp掉66',o:'对所有阶级敌人的物理伤害+20%，MATK+20%。每6秒HP损失666、SP损失66。卸除装备时HP损失6666、SP损失666。',d:'',st:'ok',e:{matk:20,classPhys:20},c:['每 6 秒 HP-666、SP-66']},
+{n:'纳户特基格',p:'衣服',s:'法',v:'念属性魔法+30%',o:'念属性魔法伤害+30%。',d:'',st:'ok',e:{ghost:30}},
+/* --- 图8 披肩 / 靴子·魔法 --- */
+{n:'弗里德里希S海尔内',p:'披肩',s:'法',v:'全属性魔法伤害+5%，每精炼+2时，所有魔法伤害增加4%',o:'弗里德里希·S·海涅卡片：对无属性攻击的抗性-10%。全属性魔法伤害+5%。精炼每+2时，全属性魔法伤害再+4%。搭配迈耶·雷根布尔格卡片时，全属性魔法伤害+5%。',d:'原表漏无属性抗性-10% 与组合',st:'fix',e:{allmagic:5,neutralRes:-10},r:{step:2,add:{allmagic:4}}},
+{n:'千年老妖',p:'披肩',s:'法',v:'念属性+10%，配合衣服监视者卡时，INT每+40时念属性魔法+15%',o:'念属性魔法伤害+10%，MSP-25%。搭配监视者卡片、BaseLv200以上、且净INT每+40时，念属性魔法伤害再+15%。',d:'原表漏 MSP-25%，组合条件含 BaseLv200 前置',st:'fix',e:{ghost:10,msp:-25},c:['搭监视者卡片、BaseLv200 以上、净INT 每 +40 时，念属性魔法伤害再 +15%（未计入）']},
+{n:'洞穴灯笼鱼',p:'披肩',s:'法',v:'精炼每+1时，念属性魔法伤害+3%，对无属性攻击抗性+15%',o:'对无属性攻击的抗性+15%。精炼每+1时，念属性魔法伤害+3%。搭配废弃的原始蠕虫卡片时，对无属性攻击的抗性再+5%。',d:'原表漏组合',st:'fix',e:{neutralRes:15},r:{step:1,add:{ghost:3}}},
+{n:'惊骇森灵幼虫',p:'披肩',s:'法',v:'精炼每+1时，水属性魔法伤害+3%',o:'对无属性攻击的抗性+15%。精炼每+1时，水属性魔法伤害+3%。与惊骇森灵卵卡片同时装备时，对无属性攻击的抗性再+5%。',d:'原表漏无属性抗性+15% 与组合',st:'fix',e:{neutralRes:15},r:{step:1,add:{water:3}}},
+{n:'黄肉食人火龙果',p:'披肩',s:'法',v:'精炼每+1时圣属性魔法伤害+3%',o:'对无属性攻击的抗性+15%。精炼每+1时，圣属性魔法伤害+3%。搭配热池马克卡片时，对无属性攻击的抗性再+5%。',d:'原表漏无属性抗性+15% 与组合',st:'fix',e:{neutralRes:15},r:{step:1,add:{holy:3}}},
+{n:'紫肉食人火龙果',p:'披肩',s:'法',v:'精炼每+1时无属性魔法伤害+3%',o:'对无属性攻击的抗性+15%。精炼每+1时，无属性魔法伤害+3%。搭配热池马克卡片时，对无属性攻击的抗性再+5%。',d:'原表漏无属性抗性+15% 与组合',st:'fix',e:{neutralRes:15},r:{step:1,add:{neutral:3}}},
+{n:'变异纳佩奥凯美拉',p:'披肩',s:'法',v:'INT每+10时，MATK+5，净INT125时MATK再+60',o:'基本属性INT每+10时，MATK+5。基本属性INT125以上时，MATK再+60。',d:'',st:'ok',st2:{s:'INT',per:10,a:{cmatk:5}},st3:{s:'INT',at:125,a:{cmatk:60}}},
+{n:'灭绝木乃伊犬',p:'鞋子',s:'法',v:'MATK+5%，精炼加9时Matk+5%',o:'MATK+5%。精炼+7时、MATK+3%。精炼+9时、MATK+2%。',d:'+7 时 MATK+3%、+9 时再+2%，非 +9 时 +5%',st:'fix',e:{matk:5},r:{at:{7:{matk:3},9:{matk:2}}}},
+/* --- 图9 饰品·魔法 --- */
+{n:'嗜血蚊子',p:'饰品',s:'法',v:'变动咏唱-7%',o:'变动咏唱-7%。攻击速度减少（攻击后延迟+3%）。',d:'原表漏攻速惩罚',st:'fix',e:{cast:-7,delay:3}},
+{n:'狄瓦伊',p:'饰品',s:'法',v:'无属性、暗属性魔法伤害+20%',o:'无属性、暗属性魔法伤害+20%。',d:'',st:'ok',e:{neutral:20,dark:20}},
+{n:'埃维亚',p:'饰品',s:'法',v:'风念魔法+20%伤害',o:'风属性、念属性魔法的攻击力增加20%。',d:'',st:'ok',e:{wind:20,ghost:20}},
+{n:'森林妖精',p:'饰品',s:'法',v:'火地魔法+20%伤害',o:'火属性、地属性魔法伤害+20%。',d:'',st:'ok',e:{fire:20,earth:20}},
+{n:'无头骡',p:'饰品',s:'法',v:'水圣属性+20%',o:'水属性、圣属性魔法伤害+20%。',d:'',st:'ok',e:{water:20,holy:20}},
+{n:'流浪魔法书',p:'饰品',s:'法',v:'MHP+5%，MSP+5%，碧血陨石、毁灭彗星伤害+10%',o:'INT+3。MHP+5%，MSP+5%，碧血陨石、毁灭彗星伤害+10%。搭配红肉食人火龙果卡片、研究助理机器人卡片时，碧血陨石、毁灭彗星伤害+20%。鞋子精炼每+2时，毁灭彗星伤害再+5%，武器精炼每+2时，碧血陨石伤害再+5%。',d:'漏 INT+3；漏三卡组合与精炼加成',st:'fix',e:{int:3,mhp:5,msp:5,comet:10},pair:[{w:'红肉食人火龙果',w2:'梦魇研究助理机械人',x:1,a:{comet:20}}],c:['鞋子精炼每+2 毁灭彗星 +5%、武器精炼每+2 碧血陨石 +5%（未计入）']},
+{n:'废弃的中级蠕虫',p:'饰品',s:'法',v:'念属性魔法伤害+35%，sp消耗+10%',o:'念属性魔法伤害+35%。使用技能时SP消耗量+10%。',d:'',st:'ok',e:{ghost:35,spcost:10}},
+{n:'克拉波利',p:'饰品',s:'法',v:'水属性魔法伤害+35%，sp消耗+10%',o:'水属性魔法伤害+35%。使用技能时SP消耗量+10%。',d:'',st:'ok',e:{water:35,spcost:10}},
+{n:'废弃的原始蠕虫',p:'饰品',s:'法',v:'暗属性魔法伤害+35%，sp消耗+10%',o:'暗属性魔法伤害+35%。使用技能时SP消耗量+10%。',d:'',st:'ok',e:{dark:35,spcost:10}},
+{n:'洞穴克拉波利',p:'饰品',s:'法',v:'毒属性魔法伤害+35%，sp消耗+10%',o:'毒属性魔法伤害+35%。使用技能时SP消耗量+10%。',d:'',st:'ok',e:{poison:35,spcost:10}},
+{n:'熔岩蟾蜍',p:'饰品',s:'法',v:'火属性魔法伤害+35%，sp消耗+10%',o:'火属性魔法伤害+35%。使用技能时，SP消耗量+10%。',d:'',st:'ok',e:{fire:35,spcost:10}},
+{n:'灰烬蟾蜍',p:'饰品',s:'法',v:'地属性魔法伤害+35%，sp消耗+10%',o:'地属性魔法伤害+35%。使用技能时，SP消耗量+10%。',d:'',st:'ok',e:{earth:35,spcost:10}},
+{n:'灰烬蝗虫',p:'饰品',s:'法',v:'无属性魔法伤害+35%，sp消耗+10%',o:'无属性魔法伤害+35%。使用技能时，SP消耗量+10%。',d:'',st:'ok',e:{neutral:35,spcost:10}},
+{n:'迪斯波卡',p:'饰品',s:'法',v:'圣属性魔法伤害+35%，sp消耗+10%',o:'圣属性魔法伤害+35%。使用技能时SP消耗量+10%。',d:'',st:'ok',e:{holy:35,spcost:10}},
+{n:'克罗内克尔',p:'饰品',s:'法',v:'变动咏唱-5%',o:'克罗内克尔·G·海涅卡片：变动咏唱-5%。搭配尼西·M·海涅卡片时，技能后延迟-3%。',d:'原表漏组合',st:'fix',e:{cast:5}}
+];
 
-</body>
-</html>
+/* ===== 卡片页渲染 ===== */
+(function(){
+  var T=document.getElementById('crdTable'); if(!T) return;
+  var qEl=document.getElementById('crdQ'),
+      barEl=document.getElementById('crdBar'),
+      cntEl=document.getElementById('crdCnt');
+  var F={s:'all',p:'all',t:'all'};
+
+  var GROUPS=[
+    {k:'s',label:'系',opts:[['all','全部'],['物','物理'],['法','魔法']]},
+    {k:'p',label:'部位',opts:[['all','全部'],['头饰','头饰'],['武器','武器'],['盾牌','盾牌'],['衣服','衣服'],['披肩','披肩'],['鞋子','鞋子'],['饰品','饰品']]},
+    {k:'t',label:'效果',opts:[['all','全部'],['refine','含精炼'],['pair','含组合'],['cond','有条件']]}
+  ];
+
+  function buildBar(){
+    var h='';
+    GROUPS.forEach(function(g){
+      h+='<div class="crdf"><em>'+g.label+'</em>';
+      g.opts.forEach(function(o){
+        h+='<button type="button" data-k="'+g.k+'" data-v="'+o[0]+'">'+o[1]+'</button>';
+      });
+      h+='</div>';
+    });
+    barEl.innerHTML=h;
+    barEl.addEventListener('click',function(e){
+      var b=e.target.closest('button[data-k]'); if(!b) return;
+      F[b.dataset.k]=b.dataset.v; paintBar(); draw();
+    });
+    paintBar();
+  }
+  function paintBar(){
+    barEl.querySelectorAll('button[data-k]').forEach(function(b){
+      b.classList.toggle('on', F[b.dataset.k]===b.dataset.v);
+    });
+  }
+
+  T.addEventListener('click',function(e){
+    var b=e.target.closest('button[data-fit]'); if(!b) return;
+    var nm=b.dataset.fit, B=window.CARDBRIDGE; if(!B) return;
+    if(B.picked()[nm]) B.remove(nm); else B.insert(nm);
+  });
+  window.CARDUI={redraw:draw};
+
+  function draw(){
+    var kw=(qEl.value||'').trim();
+    var rows=CARDX.filter(function(c){
+      if(F.s!=='all' && c.s!==F.s) return false;
+      if(F.p!=='all' && c.p!==F.p) return false;
+      if(F.t==='refine' && !c.r) return false;
+      if(F.t==='pair' && !c.pair) return false;
+      if(F.t==='cond' && !c.c) return false;
+      if(kw && (c.n+' '+c.p+' '+c.o).indexOf(kw)<0) return false;
+      return true;
+    });
+    var pk=(window.CARDBRIDGE&&window.CARDBRIDGE.picked())||{};
+    var h='<thead><tr><th>卡片</th><th>部位</th><th>系</th><th>效果（官方资料站）</th><th>插装</th></tr></thead><tbody>';
+    rows.forEach(function(c){
+      var on=pk[c.n];
+      h+='<tr'+(on?' class="crdrow-on"':'')+'>'+
+        '<td class="crdn"><span>'+c.n+'</span></td>'+
+        '<td><span>'+c.p+'</span></td>'+
+        '<td><span>'+c.s+'</span></td>'+
+        '<td class="crdcell crdo">'+(c.o||'—')+'</td>'+
+        '<td class="crdact">'+(on
+          ? '<button class="crdbt on" data-fit="'+c.n+'" title="点击移出">'+on+' ×</button>'
+          : '<button class="crdbt" data-fit="'+c.n+'" title="插入对应部位">插入</button>')+'</td>'+
+      '</tr>';
+    });
+    T.innerHTML=h+'</tbody>';
+    cntEl.innerHTML='<span>共 <b>'+CARDX.length+'</b> 条</span><span>筛选出 <b>'+rows.length+'</b> 条</span><span>全部取自官方资料站</span>';
+  }
+
+  buildBar();
+  qEl.addEventListener('input',draw);
+  draw();
+})();
+
+/* ===== 乐园看板任务（130~190）数据 =====
+   数据来自游戏内看板实拍（EP 前置与奖励照抄界面原文），空缺条目留空待补。
+   字段：档位, 任务名, 内容, 前置, 前置类型(ep 需EP主线 / zone 该地区有进场条件 / na 未采集),
+        Exp, Jexp, 硬币, 走法, 击杀数, 单位经验(显示), 单位经验(数值, 用于排序) */
+const EDEN=[
+ [130,'花开伊始的大地','击杀地图魔物 60 只','EP14.2 埃克拉珠','ep','1,042,488','2,760,588',2,'进穆拉村走右下角，再往上走',60,'1.7 万',17375],
+ [130,'冥想大浴池','击杀地图魔物 60 只','EP17.2 贤者的遗产','ep','1,163,508','814,463',2,'进大宅中上位置，进去靠左边一直走',60,'1.9 万',19392],
+ [130,'图书馆记忆回廊','击杀地图魔物 60 只','EP17.2 贤者的遗产','ep','1,700,618','1,190,430',2,'大宅中下图书馆入口',60,'2.8 万',28344],
+ [130,'污水处理厂','击杀地图魔物 60 只','EP17.2 贤者的遗产','ep','1,685,862','1,180,080',2,'进大宅左下角，从发电厂左边进污水处理厂',60,'2.8 万',28098],
+ [130,'第一魔力发电厂','','','na','','',null,'进大宅左下角',null,'',null],
+ [130,'龙巢穴','击杀地图魔物 60 只','该地区有进场条件','zone','1,110,729','1,413,414',2,'剑四城右上码头 → 猫咪去猫岛 → 罗扎那 → 右下角、右边，门口可记录后进',60,'1.9 万',18512],
+ [140,'彩虹桥高塔','','','na','','',null,'进穆拉村走右下角，往上到门口左转',null,'',null],
+ [140,'龙巢穴','击杀地图魔物 120 只','该地区有进场条件','zone','3,892,320','4,530,780',2,'同上，二楼',120,'3.2 万',32436],
+ [140,'普隆德拉地下监狱','','','na','','',null,'萌萌传送皇家卫士 → 右转到下面找艾伦德',null,'',null],
+ [140,'被侵略的普隆德拉','','','na','','',null,'萌萌传送皇家卫士 → 右转找卫兵 → 尼莱恩 → 次元移动装置 → 左下角',null,'',null],
+ [140,'洛克里奇矿山','','','na','','',null,'萌萌传送商人城 → 右边码头卡兰布奇 → 右上角、右边、再右上角',null,'',null],
+ [150,'回廊2层','','','na','','',null,'萌萌传送（服饰） → 门口传送古城 → 12 点副本区福金的追随者',null,'',null],
+ [150,'地下碉堡','','','na','','',null,'考古地图上方 → 左上角过图 → 中间找贝利蒂',null,'',null],
+ [150,'实验楼-OPTATIO','','','na','','',null,'',null,'',null],
+ [150,'梦魇钟塔2层','击杀大笨钟 40 只、恶灵朽魔 40 只','该地区有进场条件','zone','1,971,508','2,016,352',3,'萌萌传送超级初心者 → 中间进钟楼 → 走到中间找本杰明',80,'2.5 万',24644],
+ [150,'失落的山谷饲养场','击杀地图魔物 160 只','EP17.2 贤者的遗产','ep','25,429,197','17,800,499',3,'大宅 3 点位置，门口 NPC 路易南',160,'15.9 万',158932],
+ [160,'梦魇钟塔3层','击杀大笨钟 50 只','该地区有进场条件','zone','7,513,000','8,457,500',2,'同上，钟楼三层',50,'15.0 万',150260],
+ [160,'欧兹峡谷和伊达平原','击杀灰色魔羌 40 只、灰狼幼崽 40 只','该地区有进场条件','zone','13,866,768','9,706,824',3,'萌萌传送修罗 → 出门下方卡普拉传拉赫 → 往左走',80,'17.3 万',173335],
+ [160,'实验体废弃场 鲁杜斯 2层','击杀地图魔物 80 只','EP17.1 幻象浮现','ep','13,603,464','9,522,360',3,'萌萌传送铁匠转职 → 右上角酒吧找尼莱恩 → 往下过图',80,'17.0 万',170043],
+ [160,'优配播斯 东边废墟','击杀巡逻机器人 50 只','EP15.1 前往梦幻秘境!!','ep','21,257,100','14,880,024',2,'考古地图右边进；或萌萌传送转生 → 下、下、右到中间入口 → 左下角',50,'42.5 万',425142],
+ [160,'贝鲁兹城','击杀勘查机器人 40 只、探索机器人 40 只','EP15.1 前往梦幻秘境!!','ep','12,216,160','16,305,872',3,'从考古地图往上方走',80,'15.3 万',152702],
+ [170,'塔尔塔罗斯储藏室上层','击杀地图魔物 160 只','EP17.2 贤者的遗产','ep','44,954,533','31,468,133',3,'大宅右上角进，可记录点',160,'28.1 万',280966],
+ [170,'欧兹迷宫1层','击杀地图魔物 80 只','EP18 祈祷的方向','ep','28,732,040','20,112,390',3,'记录灰狼森林右上角后进入',80,'35.9 万',359151],
+ [170,'实验体废弃场 鲁杜斯 3层','击杀地图魔物 160 只','EP17.1 幻象浮现','ep','30,639,280','21,447,552',3,'从鲁杜斯 2 层的 3 点方向入口进',160,'19.1 万',191496],
+ [170,'朱诺 诺可罗德3层 <span style="color:#b9bec6">[175]</span>','','','na','','',null,'萌萌传送转生 → 往下再往右 → 9 点进诺可洞 → 右上过二楼 → 右下到三楼',null,'',null]
+];
+(function(){
+  const box=document.getElementById('edenTable');
+  if(!box) return;
+  const cnt=document.getElementById('edenCnt');
+  const bar=document.getElementById('edenBar');
+  const TIERS=[130,140,150,160,170,180,190];
+  const TH=150000; // 15 万口径
+  let tier='all', q='', sortBy=false;
+
+  function preCell(r){
+    if(r[4]==='na') return '<span style="color:#b9bec6">待补</span>';
+    if(r[4]==='ep') return '<span style="color:#a3402e">需 '+r[3]+'</span>';
+    if(r[4]==='zone') return '<span style="color:#8a6d1f">'+r[3]+'</span>';
+    return '<span style="color:#7d848d">无</span>';
+  }
+  function rewardCell(r){
+    if(r[4]==='na') return '<span style="color:#b9bec6">—</span>';
+    return 'Exp <b>'+r[5]+'</b><br>Jexp '+r[6]+'<br>硬币 '+r[7];
+  }
+  function perCell(r){
+    if(r[11]===null||r[11]===undefined) return '<span style="color:#b9bec6">—</span>';
+    const hot=r[11]>=TH;
+    return '<b style="color:'+(hot?'#1c7a52':'#5f6771')+'">'+r[10]+'</b>'
+      +'<br><span style="font-size:11.5px;color:#9aa1aa">'+r[9]+' 只</span>';
+  }
+  function rowHtml(r){
+    return '<tr><td class="lv">'+r[0]+'</td><td class="route">'+r[1]+'</td>'
+      +'<td class="mob">'+(r[2]||'<span style="color:#b9bec6">—</span>')+'</td>'
+      +'<td class="rmk">'+preCell(r)+'</td>'
+      +'<td class="rmk" style="font-size:12px;line-height:1.65">'+rewardCell(r)+'</td>'
+      +'<td class="rmk" style="font-size:12.5px;line-height:1.6">'+perCell(r)+'</td>'
+      +'<td class="rmk" style="line-height:1.7;color:#3d454f">'+(r[8]||'<span style="color:#b9bec6">—</span>')+'</td></tr>';
+  }
+
+  bar.innerHTML='<div class="crdtools" style="margin:0 0 12px">'
+    +'<div class="bldf"><label style="white-space:nowrap">档位</label><select id="edenTier">'
+    +'<option value="all">全部 130~190</option>'
+    +TIERS.map(function(t){return '<option value="'+t+'">'+t+' 级</option>';}).join('')
+    +'</select></div>'
+    +'<div class="bldf"><label style="white-space:nowrap">搜索</label><input id="edenQ" type="search" style="width:300px" placeholder="搜任务名、内容、前置或奖励…"></div>'
+    +'<button type="button" class="bldclr" id="edenSort">按单位经验排序</button>'
+    +'</div>';
+
+  function draw(){
+    let rows=EDEN.filter(function(r){
+      if(tier!=='all'&&String(r[0])!==tier) return false;
+      if(!q) return true;
+      return (r[1]+r[2]+r[3]+r[8]).toLowerCase().indexOf(q)>=0;
+    });
+
+    let h='<thead><tr>'
+      +'<th style="width:64px;background:#f7fafd">档位</th>'
+      +'<th style="width:175px;background:#f7fafd">任务</th>'
+      +'<th style="width:185px;background:#f7fafd">内容</th>'
+      +'<th style="width:155px;background:#f7fafd">前置</th>'
+      +'<th style="width:135px;background:#f7fafd">奖励</th>'
+      +'<th style="width:85px;background:#f2f8f4">单位经验</th>'
+      +'<th style="background:#f7fafd">走法</th></tr></thead><tbody>';
+
+    if(sortBy){
+      rows=rows.slice().sort(function(a,b){
+        const av=(a[11]==null?-1:a[11]), bv=(b[11]==null?-1:b[11]);
+        return bv-av;
+      });
+      rows.forEach(function(r){ h+=rowHtml(r); });
+    }else{
+      TIERS.forEach(function(t){
+        rows.filter(function(r){return r[0]===t;}).forEach(function(r){ h+=rowHtml(r); });
+      });
+      TIERS.forEach(function(t){
+        if(tier!=='all'&&String(t)!==tier) return;
+        if(rows.some(function(r){return r[0]===t;})) return;
+        h+='<tr><td class="lv">'+t+'</td><td class="route" style="color:#b9bec6">待补</td>'
+          +'<td class="rmk" colspan="5" style="color:#b9bec6">本档任务名与数据尚未采集</td></tr>';
+      });
+    }
+    box.innerHTML=h+'</tbody>';
+
+    const filled=EDEN.filter(function(r){return r[4]!=='na';}).length;
+    const hot=EDEN.filter(function(r){return r[11]!=null&&r[11]>=TH;}).length;
+    cnt.innerHTML='已录入 <b>'+filled+'</b> 条完整数据，共 <b>'+EDEN.length+'</b> 个任务；'
+      +'单位经验 ≥15 万的有 <b>'+hot+'</b> 条；180 / 190 档待补';
+    const btn=document.getElementById('edenSort');
+    btn.className='bldclr'+(sortBy?' on':'');
+    btn.textContent=sortBy?'恢复档位顺序':'按单位经验排序';
+  }
+
+  bar.querySelector('#edenTier').addEventListener('change',function(e){ tier=e.target.value; draw(); });
+  bar.querySelector('#edenQ').addEventListener('input',function(e){ q=(e.target.value||'').trim().toLowerCase(); draw(); });
+  bar.querySelector('#edenSort').addEventListener('click',function(){ sortBy=!sortBy; draw(); });
+  draw();
+})();
+/* ===== 配装预览（并入卡片库页）=====
+   上方：BaseLv / 四主属性 + 十槽选卡（每槽独立精炼档）+ 实时汇总
+   下方：卡片库表格，每行可直接插入对应部位
+*/
+(function(){
+  var root=document.getElementById('bldSlots'); if(!root) return;
+
+  var LBL={
+    atk:['ATK','%'],matk:['MATK','%'],cmatk:['MATK·固定值',''],catk:['ATK·固定值',''],
+    mhp:['MHP','%'],msp:['MSP','%'],cri:['CRI','固定值'],crate:['爆击伤害','%'],
+    melee:['近战物理','%'],ranged:['远程物理','%'],body:['全体型伤害','%'],
+    vsS:['对小型','%'],vsM:['对中型','%'],vsL:['对大型','%'],
+    vsFormless:['对无形','%'],vsHuman:['对人型','%'],vsUndead:['对不死','%'],vsDevil:['对恶魔','%'],
+    allmagic:['全属性魔法','%'],comet:['碧血陨石/彗星','%'],
+    neutral:['无属性魔法','%'],fire:['火属性魔法','%'],water:['水属性魔法','%'],
+    wind:['风属性魔法','%'],earth:['地属性魔法','%'],holy:['圣属性魔法','%'],
+    dark:['暗属性魔法','%'],ghost:['念属性魔法','%'],poison:['毒属性魔法','%'],
+    magS:['对小型（魔法）','%'],magM:['对中型（魔法）','%'],magL:['对大型（魔法）','%'],magHuman:['对人型（魔法）','%'],
+    classPhys:['所有阶级物理','%'],dmgAll:['物理/魔法总伤害','%'],
+    cast:['变动咏唱','-'],delay:['技能延迟','-'],spcost:['SP消耗','+'],
+    physred:['物理减伤','%'],magred:['魔法减伤','%'],neutralRes:['无属性抗性','%'],
+    int:['INT',''],str:['STR',''],dex:['DEX',''],luk:['LUK',''],
+    patk:['P.ATK',''],smatk:['S.MATK',''],mhpF:['MHP·固定值',''],crateF:['C.RATE',''],
+    res:['RES',''],mres:['MRES','']
+  };
+
+  var GRP=[
+    {t:'魔法输出',ks:['smatk','matk','cmatk','allmagic','comet','neutral','fire','water','wind','earth','holy','dark','ghost','poison','magS','magM','magL','magHuman','dmgAll']},
+    {t:'物理输出',ks:['patk','atk','catk','melee','ranged','body','vsS','vsM','vsL','vsFormless','vsHuman','vsUndead','vsDevil','classPhys','crate','crateF','cri']},
+    {t:'施法与消耗',ks:['cast','delay','spcost']},
+    {t:'生存与属性',ks:['mhp','mhpF','msp','physred','magred','res','mres','neutralRes','int','str','dex','luk']}
+  ];
+
+  var SLOTS=[
+    {k:'h1',t:'头饰上',p:'头饰'},
+    {k:'h2',t:'头饰中',p:'头饰'},
+    {k:'h3',t:'头饰下',p:'头饰'},
+    {k:'wp',t:'武器',p:'武器'},
+    {k:'sh',t:'盾牌',p:'盾牌'},
+    {k:'ar',t:'衣服',p:'衣服'},
+    {k:'ga',t:'披肩',p:'披肩'},
+    {k:'fw',t:'鞋子',p:'鞋子'},
+    {k:'a1',t:'饰品①',p:'饰品'},
+    {k:'a2',t:'饰品②',p:'饰品'}
+  ];
+  var REFV=[0,7,9,11,12];
+
+  var outEl=document.getElementById('bldOut'),
+      sumEl=document.getElementById('bldSum'),
+      lvEl=document.getElementById('bldLv'),
+      clrEl=document.getElementById('bldClear');
+  var STATK=['INT','STR','DEX','LUK'];
+  var sel={}, ref={};
+
+  /* 下拉摘要：按权重取数值最大的两项，让选项本身能看出主属性 */
+  var SHORT={atk:'ATK',matk:'MATK',cmatk:'MATK',catk:'ATK',mhp:'MHP',msp:'MSP',cri:'CRI',crate:'爆伤',
+    melee:'近物',ranged:'远物',body:'全体型',vsS:'小体型',vsM:'中体型',vsL:'大体型',vsFormless:'无形',vsHuman:'人型',
+    vsUndead:'不死',vsDevil:'恶魔',allmagic:'全魔法',comet:'陨石/彗星',neutral:'无属',fire:'火',water:'水',wind:'风',
+    earth:'地',holy:'圣',dark:'暗',ghost:'念',poison:'毒',magS:'小体型魔',magM:'中体型魔',magL:'大体型魔',
+    magHuman:'人型魔',classPhys:'阶级物',dmgAll:'总伤',cast:'变咏',delay:'延迟',spcost:'SP耗',physred:'物减',
+    magred:'魔减',neutralRes:'无属抗',int:'INT',str:'STR',dex:'DEX',luk:'LUK',
+    patk:'P.ATK',smatk:'S.MATK',mhpF:'MHP固定',crateF:'C.RATE',res:'RES',mres:'MRES'};
+  var FIXED={catk:1,cmatk:1,cri:1,int:1,str:1,dex:1,luk:1,patk:1,smatk:1,mhpF:1,crateF:1,res:1,mres:1};
+  var W={atk:2,matk:2,allmagic:2,comet:2,fire:2,water:2,wind:2,earth:2,holy:2,dark:2,ghost:2,poison:2,neutral:2,
+    melee:2,ranged:2,cmatk:1.8,catk:1.8,body:1.8,classPhys:1.5,dmgAll:1.5,magM:1.6,magL:1.6,magS:1.6,magHuman:1.6,
+    vsM:1.6,vsL:1.6,vsS:1.6,vsFormless:1.3,vsHuman:1.3,vsDevil:1.3,vsUndead:1.3,crate:1.2,cri:1.1,
+    patk:6,smatk:6,crateF:6,mhpF:0.06,res:0.1,mres:0.1,mhp:0.5,msp:0.5,cast:0.8,delay:0.8,spcost:0.3,physred:0.6,magred:0.6,neutralRes:0.6};
+
+  function num(k,v){
+    var r=Math.round(v*10)/10;
+    return (r>0?'+':'')+r+(FIXED[k]?'':'%');
+  }
+  function briefOne(a){
+    return Object.keys(a).map(function(k){ return (SHORT[k]||k)+num(k,a[k]); }).join('，');
+  }
+  function brief(c){
+    var o={};
+    if(c.e) Object.keys(c.e).forEach(function(k){ if(W[k]) o[k]=(o[k]||0)+c.e[k]; });
+    var top=Object.keys(o).sort(function(x,y){ return Math.abs(o[y])*W[y]-Math.abs(o[x])*W[x]; }).slice(0,2);
+    var parts=top.map(function(k){ return (SHORT[k]||k)+num(k,o[k]); });
+    var rs=Array.isArray(c.r)?c.r:(c.r?[c.r]:[]);
+    if(rs.length){
+      var r=rs[0];
+      if(r.step){
+        var k1=Object.keys(r.add)[0], v=r.add[k1];
+        if(top.length && top[top.length-1]===k1) parts.push('每'+r.step+'精炼 +'+v+'%');
+        else if(r.step===1) parts.push('每精炼 '+(SHORT[k1]||k1)+'+'+v+'%');
+        else parts.push((SHORT[k1]||k1)+'+'+v+'%/'+r.step);
+      } else if(typeof r.at==='number'){
+        var k2=Object.keys(r.add||{})[0];
+        if(k2) parts.push('+'+r.at+' '+(SHORT[k2]||k2)+num(k2,r.add[k2]));
+      } else if(r.at){
+        var th=Object.keys(r.at)[0], k3=Object.keys(r.at[th])[0];
+        parts.push('+'+th+' '+(SHORT[k3]||k3)+'+'+r.at[th][k3]+(FIXED[k3]?'':'%'));
+      } else if(r.cut){ parts.push('+'+r.cut+' 分档'); }
+    }
+    if(!parts.length && c.st2){
+      var a1=Object.keys(c.st2.a)[0];
+      parts.push((SHORT[c.st2.s]||c.st2.s)+'每'+c.st2.per+' '+(SHORT[a1]||a1)+'+'+c.st2.a[a1]+(FIXED[a1]?'':'%'));
+    }
+    if(!parts.length && c.st3){
+      var a2=Object.keys(c.st3.a)[0];
+      parts.push((SHORT[c.st3.s]||c.st3.s)+'≥'+c.st3.at+' '+(SHORT[a2]||a2)+'+'+c.st3.a[a2]+(FIXED[a2]?'':'%'));
+    }
+    if(!parts.length && c.pair) parts.push('组合 '+briefOne(c.pair[0].a));
+    if(!parts.length) parts.push('无数值加成');
+    return parts.join(' · ');
+  }
+
+  function opts(p){
+    var phys=[],mag=[];
+    CARDX.forEach(function(c){
+      if(c.p!==p) return;
+      (c.s==='法'?mag:phys).push('<option value="'+c.n+'">'+c.n+' ｜ '+brief(c)+'</option>');
+    });
+    var h='<option value="">— 不插卡 —</option>';
+    if(phys.length) h+='<optgroup label="物理系">'+phys.join('')+'</optgroup>';
+    if(mag.length) h+='<optgroup label="魔法系">'+mag.join('')+'</optgroup>';
+    return h;
+  }
+
+  function buildSlots(){
+    var h='',refOpts=REFV.map(function(v){ return '<option value="'+v+'"'+(v===0?' selected':'')+'>+'+v+'</option>'; }).join('');
+    SLOTS.forEach(function(s){
+      ref[s.k]=0;
+      h+='<div class="bslot"><span class="bsl">'+s.t+'</span>'+
+         '<select class="bsel" data-k="'+s.k+'">'+opts(s.p)+'</select>'+
+         '<select class="bref" data-r="'+s.k+'">'+refOpts+'</select>'+
+         '<button class="bclr" data-x="'+s.k+'" title="清空此位">×</button></div>';
+    });
+    root.innerHTML=h;
+    root.addEventListener('change',function(e){
+      var t=e.target;
+      if(t.matches('select[data-k]')){ sel[t.dataset.k]=t.value; draw(); }
+      else if(t.matches('select[data-r]')){ ref[t.dataset.r]=+t.value; draw(); }
+    });
+    root.addEventListener('click',function(e){
+      var b=e.target.closest('button[data-x]'); if(!b) return;
+      var k=b.dataset.x;
+      sel[k]='';
+      var s=root.querySelector('select[data-k="'+k+'"]'); if(s) s.value='';
+      draw();
+    });
+  }
+
+  function stats(){
+    var o={};
+    STATK.forEach(function(k){
+      var v=document.getElementById('bld'+k);
+      o[k]=v&&v.value!==''?Math.max(0,+v.value):0;
+    });
+    return o;
+  }
+  function addEff(t,o){
+    if(!o) return;
+    Object.keys(o).forEach(function(k){ t[k]=(t[k]||0)+o[k]; });
+  }
+  function scale(o,n){
+    var r={}; Object.keys(o).forEach(function(k){ r[k]=o[k]*n; }); return r;
+  }
+  function fmtNum(k,v){
+    if(FIXED[k]) return (v>0?'+':'')+Math.round(v*10)/10;
+    return (v>0?'+':'')+(Math.round(v*10)/10)+'%';
+  }
+  function fmtEff(o){
+    return Object.keys(o).map(function(k){ return (LBL[k]?LBL[k][0]:k)+' '+fmtNum(k,o[k]); }).join('，');
+  }
+
+  function draw(){
+    var S=stats(), lv=document.getElementById('bldLv'), LV=lv&&lv.value!==''?Math.max(1,+lv.value):1;
+    var picked=[];
+    SLOTS.forEach(function(s){
+      var name=sel[s.k]; if(!name) return;
+      var c=CARDX.filter(function(x){ return x.n===name; })[0];
+      if(c) picked.push({c:c,rf:ref[s.k],slot:s.t});
+    });
+
+    var sum={}, hits=[], hints=[], notes=[], added=[];
+
+    picked.forEach(function(it){
+      var c=it.c, rf=it.rf;
+      addEff(sum,c.e);
+      var rs=Array.isArray(c.r)?c.r:(c.r?[c.r]:[]);
+      rs.forEach(function(r){
+        if(r.step){ addEff(sum,scale(r.add,Math.floor(rf/r.step))); }
+        else if(typeof r.at==='number'){ if(rf>=r.at) addEff(sum,r.add); }
+        else if(r.at){ Object.keys(r.at).forEach(function(th){ if(rf>=+th) addEff(sum,r.at[th]); }); }
+        else if(r.cut){ addEff(sum,rf>=r.cut?r.high:r.low); }
+      });
+      if(rs.length){
+        var need=null;
+        rs.forEach(function(r){
+          if(r.step && rf<r.step) need=Math.min(need||99,r.step);
+          if(typeof r.at==='number'){ if(rf<r.at) need=Math.min(need||99,r.at); }
+          else if(r.at){ Object.keys(r.at).map(Number).forEach(function(th){ if(rf<th) need=Math.min(need||99,th); }); }
+        });
+        if(need && need<99) notes.push(c.n+' ｜ 精炼 +'+rf+' 未到 +'+need+' 档，这部分精炼加成未计入');
+      }
+      if(c.st2 && S[c.st2.s]>0){
+        var n=Math.floor(S[c.st2.s]/c.st2.per);
+        if(n>0) addEff(sum,scale(c.st2.a,n));
+      }
+      if(c.st3 && S[c.st3.s]>=c.st3.at) addEff(sum,c.st3.a);
+      if(c.lv){
+        if(LV>=c.lv.at){
+          addEff(sum, c.lv.step?scale(c.lv.add,Math.floor(rf/c.lv.step)):c.lv.add);
+          added.push(c.n+' ｜ BaseLv≥'+c.lv.at+' 加成已计入');
+        } else {
+          notes.push(c.n+' ｜ BaseLv'+c.lv.at+' 以上才加 '+briefOne(c.lv.add)+'（当前 '+LV+' 级，未计入）');
+        }
+      }
+      if(c.c) c.c.forEach(function(x){ notes.push(c.n+' ｜ '+x); });
+    });
+
+    var hasCard=function(name,ex){
+      return picked.some(function(o){
+        if(o===ex) return false;
+        return o.c.n.indexOf(name)>=0 || name.indexOf(o.c.n)>=0;
+      });
+    };
+    var hitKeys={};
+    picked.forEach(function(it){
+      (it.c.pair||[]).forEach(function(p){
+        var h1=hasCard(p.w,it), h2=p.w2?hasCard(p.w2,it):true;
+        if(h1&&h2){
+          addEff(sum,p.a);
+          var kk=[it.c.n,p.w,p.w2].filter(Boolean).sort().join('|');
+          if(!hitKeys[kk]){ hitKeys[kk]=1; hits.push(it.c.n+' + '+p.w+(p.w2?' + '+p.w2:'')+' → '+fmtEff(p.a)); }
+        }
+        else if(!p.w2) hints.push('再插「'+p.w+'」'+(p.x?'（该卡未收录在本表）':'')+' 可叠 '+fmtEff(p.a));
+        else { var need=h1?p.w2:p.w; hints.push('还缺「'+need+'」'+(p.x&&need===p.w?'（该卡未收录在本表）':'')+'，凑齐后叠 '+fmtEff(p.a)); }
+      });
+    });
+
+    var html='';
+    GRP.forEach(function(g){
+      var rows=g.ks.filter(function(k){ return sum[k]; });
+      if(!rows.length) return;
+      html+='<div class="bgrp"><em>'+g.t+'</em>';
+      rows.forEach(function(k){
+        var v=Math.round(sum[k]*10)/10;
+        html+='<div class="brow"><span class="bn">'+(LBL[k]?LBL[k][0]:k)+'</span>'+
+              '<span class="bv'+(v<0?' neg':'')+'">'+fmtNum(k,v)+'</span></div>';
+      });
+      html+='</div>';
+    });
+    if(!html) html='<p class="bempty">'+(picked.length?'已选的卡暂无数值加成，看下面的组合提示。':'还没选卡。下面卡片表里点「插入」就会填进来。')+'</p>';
+
+    if(hits.length){
+      html+='<div class="bgrp ok"><em>已触发组合</em>';
+      hits.forEach(function(x){ html+='<div class="bline">'+x+'</div>'; });
+      html+='</div>';
+    }
+    if(added.length){
+      html+='<div class="bgrp ok"><em>等级门槛已达成</em>';
+      added.forEach(function(x){ html+='<div class="bline">'+x+'</div>'; });
+      html+='</div>';
+    }
+    if(hints.length){
+      html+='<div class="bgrp hint"><em>可叠加的组合</em>';
+      hints.forEach(function(x){ html+='<div class="bline">'+x+'</div>'; });
+      html+='</div>';
+    }
+    if(notes.length){
+      html+='<div class="bgrp note"><em>条件与说明</em>';
+      notes.forEach(function(x){ html+='<div class="bline">'+x+'</div>'; });
+      html+='</div>';
+    }
+    outEl.innerHTML=html;
+
+    var miss=STATK.filter(function(k){ return !S[k]; });
+    sumEl.innerHTML='<span>已插 <b>'+picked.length+'</b>/10</span><span>BaseLv <b>'+LV+'</b></span>'+
+      '<span>'+(miss.length?'属性未填：'+miss.join('/')+'，相关加成不计入':'四主属性已计入')+'</span>';
+
+    if(window.CARDUI && window.CARDUI.redraw) window.CARDUI.redraw();
+  }
+
+  /* ---- 与下方卡片表的桥接 ---- */
+  function pickedMap(){
+    var m={};
+    SLOTS.forEach(function(s){ if(sel[s.k]) m[sel[s.k]]=s.t; });
+    return m;
+  }
+  function insert(name){
+    var c=CARDX.filter(function(x){ return x.n===name; })[0];
+    if(!c) return;
+    var same=SLOTS.filter(function(s){ return s.p===c.p; });
+    var empty=same.filter(function(s){ return !sel[s.k]; })[0];
+    var target=empty||same[0];
+    if(!target) return;
+    sel[target.k]=c.n;
+    var s=root.querySelector('select[data-k="'+target.k+'"]');
+    if(s) s.value=c.n;
+    draw();
+  }
+  function remove(name){
+    SLOTS.forEach(function(s){
+      if(sel[s.k]===name){
+        sel[s.k]='';
+        var e=root.querySelector('select[data-k="'+s.k+'"]');
+        if(e) e.value='';
+      }
+    });
+    draw();
+  }
+  window.CARDBRIDGE={picked:pickedMap, insert:insert, remove:remove};
+
+  buildSlots();
+  document.addEventListener('click',function(e){
+    if(!e.target||e.target.id!=='bldClear') return;
+    sel={};
+    root.querySelectorAll('select[data-k]').forEach(function(s){ s.value=''; });
+    root.querySelectorAll('select[data-r]').forEach(function(s){ s.value='0'; });
+    SLOTS.forEach(function(s){ ref[s.k]=0; });
+    draw();
+  });
+  document.addEventListener('input',function(e){
+    var id=e.target&&e.target.id;
+    if(id==='bldLv'||id==='bldINT'||id==='bldSTR'||id==='bldDEX'||id==='bldLUK') draw();
+  });
+  draw();
+})();
+
+/* ===== 素质点计算器 ===== */
+const LVP=[100,103,106,109,112,116,120,124,128,132,137,142,147,152,157,163,169,175,181,187,194,201,208,215,222,230,238,246,254,262,271,280,289,298,307,317,327,337,347,357,368,379,390,401,412,424,436,448,460,472,485,498,511,524,537,551,565,579,593,607,622,637,652,667,682,698,714,730,746,762,779,796,813,830,847,865,883,901,919,937,956,975,994,1013,1032,1052,1072,1092,1112,1132,1153,1174,1195,1216,1237,1259,1281,1303,1325,1347,1370,1393,1416,1439,1462,1485,1508,1531,1554,1577,1601,1625,1649,1673,1697,1721,1745,1769,1793,1817,1842,1867,1892,1917,1942,1967,1992,2017,2042,2067,2093,2119,2145,2171,2197,2223,2249,2275,2301,2327,2354,2381,2408,2435,2462,2489,2516,2543,2570,2597,2625,2653,2681,2709,2737,2765,2793,2822,2851,2880,2909,2938,2967,2996,3026,3056,3086,3116,3146,3176,3206,3237,3268,3299,3330,3361,3392,3423,3455,3487,3519,3551,3583,3615,3647,3680,3713,3746,3779,3812,3845,3878,3912,3946,3980,4014,4048,4082,4116,4151], QUA=[0,2,4,6,8,10,12,14,16,18,20,23,26,29,32,35,38,41,44,47,50,54,58,62,66,70,74,78,82,86,90,95,100,105,110,115,120,125,130,135,140,146,152,158,164,170,176,182,188,194,200,207,214,221,228,235,242,249,256,263,270,278,286,294,302,310,318,326,334,342,350,359,368,377,386,395,404,413,422,431,440,450,460,470,480,490,500,510,520,530,540,551,562,573,584,595,606,617,628,639,655,671,687,703,719,739,759,779,799,819,843,867,891,915,939,967,995,1023,1051,1079,1111,1143,1175,1207,1239,1275,1311,1347,1383,1419];
+(function(){
+  const KEYS=['STR','AGI','VIT','INT','DEX','LUK'];
+  const V={STR:1,AGI:1,VIT:1,INT:1,DEX:1,LUK:1};
+  let lv=200, reborn=true;
+  const cost=function(v){ v=Math.max(1,Math.min(130,Math.round(v))); return QUA[v-1]; };
+  const totalPts=function(){ return reborn?LVP[lv-1]:(LVP[lv-1]-52); };
+  const usedPts=function(){ return KEYS.reduce(function(s,k){return s+cost(V[k]);},0); };
+  const grid=document.getElementById('stGrid');
+  const sumEl=document.getElementById('stSum');
+
+  grid.innerHTML='<div class="shd"><span>素质</span><span>当前</span><span>累计消耗</span><span>剩余全加此项</span></div>'+
+    KEYS.map(function(k){
+      return '<div class="srow" data-k="'+k+'"><b>'+k+'</b>'+
+        '<div class="sctl"><button type="button" data-d="-1">−</button><input type="number" class="snum" min="1" max="130" value="1"><button type="button" data-d="1">+</button></div>'+
+        '<div class="scost"><span class="cv">0</span><em>点</em></div>'+
+        '<div class="spush">—</div></div>';
+    }).join('');
+
+  function reach(k,left){
+    const t=cost(V[k])+Math.max(0,left);
+    let v=130; while(v>1 && cost(v)>t) v--;
+    return Math.max(v,V[k]);
+  }
+  function draw(){
+    const total=totalPts(), used=usedPts(), left=total-used;
+    document.getElementById('stTot').textContent=total;
+    KEYS.forEach(function(k){
+      const row=grid.querySelector('.srow[data-k="'+k+'"]');
+      const inp=row.querySelector('.snum');
+      if(Number(inp.value)!==V[k]) inp.value=V[k];
+      row.querySelector('.cv').textContent=cost(V[k]);
+      const rv=reach(k,left);
+      row.querySelector('.spush').innerHTML=(left<=0)?'—':('<b style="color:#1c7a52">'+rv+'</b>');
+    });
+    sumEl.className='stsum'+(left<0?' over':'');
+    sumEl.innerHTML='<span>可用 <b>'+total+'</b> 点</span><span>已用 <b>'+used+'</b> 点</span><span>剩余 <b>'+left+'</b> 点</span>';
+  }
+
+  grid.addEventListener('input',function(e){
+    if(!e.target.classList.contains('snum')) return;
+    const k=e.target.closest('.srow').dataset.k;
+    const v=parseInt(e.target.value,10);
+    if(isNaN(v)) return;
+    V[k]=Math.max(1,Math.min(130,v));
+    if(V[k]!==v) e.target.value=V[k];
+    draw();
+  });
+  grid.addEventListener('click',function(e){
+    const b=e.target.closest('button[data-d]'); if(!b) return;
+    const k=b.closest('.srow').dataset.k;
+    V[k]=Math.max(1,Math.min(130,V[k]+Number(b.dataset.d)*(e.shiftKey?10:1)));
+    draw();
+  });
+
+  const lvS=document.getElementById('stLv'), lvN=document.getElementById('stLvN');
+  function setLv(v){
+    lv=Math.max(1,Math.min(200,Math.round(v)));
+    if(!reborn && lv>99) lv=99;
+    lvS.value=lv; lvN.value=lv; draw();
+  }
+  lvS.addEventListener('input',function(){ setLv(Number(lvS.value)); });
+  lvN.addEventListener('change',function(){ setLv(Number(lvN.value)); });
+  document.getElementById('stReborn').addEventListener('change',function(e){
+    reborn=e.target.checked; if(!reborn && lv>99) lv=99; setLv(lv);
+  });
+  document.getElementById('stReset').addEventListener('click',function(){
+    KEYS.forEach(function(k){ V[k]=1; }); draw();
+  });
+
+  draw();
+})();
+renderSite();
+</script></body></html>
