@@ -713,6 +713,36 @@ ol.ux-list li:before{content:counter(u)"、";position:absolute;left:0;top:3px;co
 @media (max-width:820px){
   .ux-note .un-i{font-size:12.5px}
 }
+
+/* ===== 任务编排页 ===== */
+.pickwrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0 0 14px}
+@media(max-width:820px){.pickwrap{grid-template-columns:1fr}}
+.pickcol{background:#fff;border:1px solid var(--line);border-radius:6px;padding:8px 14px 12px}
+.pickcol h3{margin:6px 0 6px;font-size:13px;font-weight:700;color:#23272d;display:flex;justify-content:space-between;align-items:center}
+.pkall{font-size:11.5px;color:#1c7a52;cursor:pointer;font-weight:400}
+.pkall:hover{text-decoration:underline}
+.pk{display:flex;align-items:flex-start;gap:8px;padding:6px 6px;border-bottom:1px dashed #eef0f3;font-size:12.5px;cursor:pointer;border-radius:4px}
+.pk:last-child{border-bottom:0}
+.pk:hover{background:#fafbfc}
+.pk.on{background:#f2f8f4}
+.pk input{margin-top:2px;accent-color:#1c7a52;cursor:pointer}
+.pk .pkt{flex:1;line-height:1.55}
+.pk .pk-t{display:inline-block;min-width:30px;color:#7d848d;font-size:11.5px;font-weight:600}
+.pk .pkl{color:#1c2026;font-weight:600}
+.pk .pks{font-size:11.5px;color:#8b929a}
+/* ===== 素质配点：游戏内加点指令框 ===== */
+.stcmd{margin:14px 0 0;background:#fff;border:1px solid var(--line);border-radius:6px;padding:12px 16px 14px}
+.stcmd-h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 10px}
+.stcmd-h b{font-size:13.5px;color:#23272d}
+.stcmd-h span{font-size:12px;color:#7d848d}
+.stcmd-ta{display:block;width:100%;box-sizing:border-box;resize:vertical;min-height:112px;padding:10px 12px;border:1px solid #dfe3e8;border-radius:4px;background:#f8fafb;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;line-height:1.8;color:#1c2026;letter-spacing:.3px}
+.stcmd-ta:focus{outline:none;border-color:#1c7a52;background:#fff}
+.stcmd-foot{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:10px 0 0}
+.stcmd-tip{font-size:12px;color:#1c7a52}
+.stcmd-tip.err{color:#b53a3a}
+.stcmd-note{margin:8px 0 0;font-size:12px;line-height:1.7;color:#8b929a}
+.stcmd-note code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#f2f4f6;border-radius:3px;padding:0 4px;color:#3d454f}
+
 </style>
 </head>
 <body>
@@ -737,6 +767,8 @@ ol.ux-list li:before{content:counter(u)"、";position:absolute;left:0;top:3px;co
     <button type="button" data-m="level">练级路线</button>
     <button type="button" data-m="cards">卡片库 · 配装</button>
     <button type="button" data-m="eden">乐园看板</button>
+    <button type="button" data-m="illus">幻影调查团</button>
+    <button type="button" data-m="plan">任务编排</button>
     <button type="button" data-m="dungeon">副本</button>
   </div>
 </div>
@@ -790,6 +822,8 @@ ol.ux-list li:before{content:counter(u)"、";position:absolute;left:0;top:3px;co
       <div class="gcard" data-go="#/ro/level"><b>练级路线</b><div class="gsub only">1–260 级长轴：每级解锁什么，一篇看完</div></div>
       <div class="gcard" data-go="#/ro/cards"><b>卡片库</b><div class="gsub only">按部位/系别查效果，附官方核实与差异标注</div></div>
       <div class="gcard" data-go="#/ro/eden"><b>乐园看板</b><div class="gsub only">130–190 级看板任务点位与走法，按等级筛</div></div>
+      <div class="gcard" data-go="#/ro/illus"><b>幻影调查团</b><div class="gsub only">100–180 级各幻影图调查任务：经验、NPC 点位与走法</div></div>
+      <div class="gcard" data-go="#/ro/plan"><b>任务编排</b><div class="gsub only">勾今天要做的乐园看板 / 幻影调查团任务，汇总去哪、打什么</div></div>
       <div class="gcard" data-go="#/ro/dungeon"><b>副本</b><div class="gsub only">人数、CD、掉落与机制要点（待建）</div></div>
     </div>
   </div>
@@ -836,6 +870,36 @@ ol.ux-list li:before{content:counter(u)"、";position:absolute;left:0;top:3px;co
     <div class="tblwrap"><table class="mt" id="edenTable"></table></div>
 
     <p class="src">数据来源：游戏内乐园看板实拍界面；走法参考 B 站「兴宝铺」<a href="https://www.bilibili.com/video/BV1xNYg6xEY3/" target="_blank" rel="noreferrer">《仙境传说乐园看板任务地点》</a>（BV1xNYg6xEY3）。</p>
+  </div>
+</div>
+
+<div id="v-illus" class="page">
+  <div class="wrap2">
+    <h1>幻影调查团任务 <span class="badge g">100~180</span></h1>
+    <p class="sub">100 到 180 级各幻影地图的调查团委托。每张图进出门口都有一个调查团员，委托内容都是击杀该地图魔物 100 只，经验随地图档位递增。</p>
+
+    <div class="note"><b>调查团规则：</b>100 级以上可到普隆德拉西门调查团办公室找团长乔尔报名，之后每张图的委托需先完成该图入场任务。橙色为报名+入场前置；单位经验 = Exp ÷ 100 只，绿色为 ≥15 万的优质档。每日 04:00 重置。</div>
+
+    <div id="illuBar"></div>
+    <div class="crdstat" id="illuCnt" style="margin-bottom:10px"></div>
+    <div class="tblwrap"><table class="mt" id="illuTable"></table></div>
+
+    <p class="src">数据来源：Ginyuki's RO Note《幻影调查团》任务表（各图 NPC 位置与 Base/Job 经验）。</p>
+  </div>
+</div>
+
+<div id="v-plan" class="page">
+  <div class="wrap2">
+    <h1>任务编排 <span class="badge g">乐园看板 + 幻影调查团</span></h1>
+    <p class="sub">把今天要做的乐园看板任务和幻影调查团任务勾上，下面会汇总出要去的地点、要打的怪和合计经验。</p>
+
+    <div class="note"><b>用法：</b>左栏乐园看板（数据已齐的条目才会出现在这里），右栏幻影调查团；勾完看下面「今日总览」。勾选会记在本机浏览器里，下次打开还在；换设备或清缓存后需重勾。</div>
+
+    <div id="planBar"></div>
+    <div id="planPick"></div>
+
+    <h2 class="sec2">今日总览</h2>
+    <div id="planOut"></div>
   </div>
 </div>
 
@@ -916,6 +980,19 @@ ol.ux-list li:before{content:counter(u)"、";position:absolute;left:0;top:3px;co
 
     <div class="stgrid" id="stGrid"></div>
     <div class="stsum" id="stSum"></div>
+
+    <div class="stcmd" id="stCmdBox">
+      <div class="stcmd-h">
+        <b>游戏内加点指令</b>
+        <span>素质点重置后各项从 1 起算；XX = 目标值 − 1，逐条在聊天框发送即可</span>
+      </div>
+      <textarea class="stcmd-ta" id="stCmdTa" rows="6" readonly spellcheck="false"></textarea>
+      <div class="stcmd-foot">
+        <button type="button" class="stbtn" id="stCmdCopy">复制全部指令</button>
+        <span class="stcmd-tip" id="stCmdTip"></span>
+      </div>
+      <div class="stcmd-note">格式：斜杠 + 属性 + 加号 + 一个空格 + 点数，例如 <code>/str+ 99</code>。属性为 1 的不出指令；VIT 按同样规则写作 <code>/vit+</code>，若游戏内不认就手动点。</div>
+    </div>
   </div>
 </div>
 
@@ -2371,7 +2448,7 @@ route();
 
 <script>
 /* ===== 站点路由 ===== */
-const PAGES={home:'#v-home',ro:'#v-ro',enchant:'#v-enchant',daidai:'#v-daidai',level:'#v-level',status:'#v-status',dungeon:'#v-dungeon',cards:'#v-cards',eden:'#v-eden',ef:'#v-ef',yy:'#v-yy'};
+const PAGES={home:'#v-home',ro:'#v-ro',enchant:'#v-enchant',daidai:'#v-daidai',level:'#v-level',status:'#v-status',dungeon:'#v-dungeon',cards:'#v-cards',eden:'#v-eden',illus:'#v-illus',plan:'#v-plan',ef:'#v-ef',yy:'#v-yy'};
 function parseHash(){
   const h=(location.hash||'#/');
   if(h==='#cmp'||h==='#index') return {g:'ro',m:'enchant'};
@@ -2383,7 +2460,8 @@ function parseHash(){
 }
 function renderSite(){
   const {g,m}=parseHash();
-  const key=(g==='ro')?((m&&m!=='hub')?m:'ro'):g;
+  let key=(g==='ro')?((m&&m!=='hub')?m:'ro'):g;
+  if(!PAGES[key]) key=(g==='ro')?'ro':'home';
   document.body.dataset.game=g; document.body.dataset.mod=(g==='ro'?m||'hub':g);
   Object.keys(PAGES).forEach(k=>{
     const el=document.querySelector(PAGES[k]); if(!el) return;
@@ -2940,7 +3018,7 @@ const EDEN=[
  [130,'冥想大浴池','击杀地图魔物 60 只','EP17.2 贤者的遗产','ep','1,163,508','814,463',2,'进大宅中上位置，进去靠左边一直走',60,'1.9 万',19392],
  [130,'图书馆记忆回廊','击杀地图魔物 60 只','EP17.2 贤者的遗产','ep','1,700,618','1,190,430',2,'大宅中下图书馆入口',60,'2.8 万',28344],
  [130,'污水处理厂','击杀地图魔物 60 只','EP17.2 贤者的遗产','ep','1,685,862','1,180,080',2,'进大宅左下角，从发电厂左边进污水处理厂',60,'2.8 万',28098],
- [130,'第一魔力发电厂','','','na','','',null,'进大宅左下角',null,'',null],
+ [130,'第一魔力发电厂','击杀地图魔物 60 只','EP17.2 贤者的遗产','ep','1,845,139','1,291,584',2,'进大宅左下角',60,'3.1 万',30752],
  [130,'龙巢穴','击杀地图魔物 60 只','该地区有进场条件','zone','1,110,729','1,413,414',2,'剑四城右上码头 → 猫咪去猫岛 → 罗扎那 → 右下角、右边，门口可记录后进',60,'1.9 万',18512],
  [140,'彩虹桥高塔','','','na','','',null,'进穆拉村走右下角，往上到门口左转',null,'',null],
  [140,'龙巢穴','击杀地图魔物 120 只','该地区有进场条件','zone','3,892,320','4,530,780',2,'同上，二楼',120,'3.2 万',32436],
@@ -2962,6 +3040,14 @@ const EDEN=[
  [170,'实验体废弃场 鲁杜斯 3层','击杀地图魔物 160 只','EP17.1 幻象浮现','ep','30,639,280','21,447,552',3,'从鲁杜斯 2 层的 3 点方向入口进',160,'19.1 万',191496],
  [170,'朱诺 诺可罗德3层 <span style="color:#b9bec6">[175]</span>','','','na','','',null,'萌萌传送转生 → 往下再往右 → 9 点进诺可洞 → 右上过二楼 → 右下到三楼',null,'',null]
 ];
+/* ===== 点评：乐园看板任务补充说明（键为任务名，值留空则不显示） ===== */
+const EDEN_NOTE={
+ '梦魇钟塔2层':'没时间建议放弃，地图难走，怪不好找。',
+ '欧兹峡谷和伊达平原':'没时间建议放弃，完回刺客带小号频繁地，怪不好找。',
+ '被侵略的普隆德拉':'没时间建议放弃，怪很难找。',
+ '实验楼-OPTATIO':'修复机器人可以在地下碉堡任务中击杀，建议先做地下碉堡任务。',
+ '贝鲁兹城':'探索机器人可以在地下碉堡任务中击杀，建议先做地下碉堡任务。'
+};
 (function(){
   const box=document.getElementById('edenTable');
   if(!box) return;
@@ -2987,12 +3073,15 @@ const EDEN=[
     return '<b style="color:'+(hot?'#1c7a52':'#5f6771')+'">'+r[10]+'</b>'
       +'<br><span style="font-size:11.5px;color:#9aa1aa">'+r[9]+' 只</span>';
   }
+  function noteOf(r){ const n=EDEN_NOTE[String(r[1]||'').replace(/<[^>]+>/g,'')]; return n||''; }
   function rowHtml(r){
+    const nt=noteOf(r);
     return '<tr><td class="lv">'+r[0]+'</td><td class="route">'+r[1]+'</td>'
       +'<td class="mob">'+(r[2]||'<span style="color:#b9bec6">—</span>')+'</td>'
       +'<td class="rmk">'+preCell(r)+'</td>'
       +'<td class="rmk" style="font-size:12px;line-height:1.65">'+rewardCell(r)+'</td>'
       +'<td class="rmk" style="font-size:12.5px;line-height:1.6">'+perCell(r)+'</td>'
+      +'<td class="rmk" style="line-height:1.65;'+(nt?'color:#8a5a00':'')+'">'+(nt||'<span style="color:#b9bec6">—</span>')+'</td>'
       +'<td class="rmk" style="line-height:1.7;color:#3d454f">'+(r[8]||'<span style="color:#b9bec6">—</span>')+'</td></tr>';
   }
 
@@ -3019,6 +3108,7 @@ const EDEN=[
       +'<th style="width:155px;background:#f7fafd">前置</th>'
       +'<th style="width:135px;background:#f7fafd">奖励</th>'
       +'<th style="width:85px;background:#f2f8f4">单位经验</th>'
+      +'<th style="width:200px;background:#f7fafd">点评</th>'
       +'<th style="background:#f7fafd">走法</th></tr></thead><tbody>';
 
     if(sortBy){
@@ -3035,7 +3125,7 @@ const EDEN=[
         if(tier!=='all'&&String(t)!==tier) return;
         if(rows.some(function(r){return r[0]===t;})) return;
         h+='<tr><td class="lv">'+t+'</td><td class="route" style="color:#b9bec6">待补</td>'
-          +'<td class="rmk" colspan="5" style="color:#b9bec6">本档任务名与数据尚未采集</td></tr>';
+          +'<td class="rmk" colspan="6" style="color:#b9bec6">本档任务名与数据尚未采集</td></tr>';
       });
     }
     box.innerHTML=h+'</tbody>';
@@ -3053,6 +3143,227 @@ const EDEN=[
   bar.querySelector('#edenQ').addEventListener('input',function(e){ q=(e.target.value||'').trim().toLowerCase(); draw(); });
   bar.querySelector('#edenSort').addEventListener('click',function(){ sortBy=!sortBy; draw(); });
   draw();
+})();
+/* ===== 幻影调查团任务（100~180）数据 =====
+   数据来自幻影调查团各图任务（Ginyuki's RO Note 整理表）。
+   字段：档位, 任务名, 内容, 前置, 前置类型(inv 调查团报名 + 该图入场), Exp, Jexp, 硬币, 走法, 击杀数, 单位经验(显示), 单位经验(数值) */
+const ILLU=[
+ [100,'月光幻影','击杀地图魔物 100 只','调查团报名 + 幻影斐洞入场','inv','2,500,000','2,500,000','—','pay_d03_i 149,34 找齐鲁克（幻影斐洞内 6 点方向）',100,'2.5 万',25000],
+ [120,'极冻幻影','击杀地图魔物 100 只','调查团报名 + 幻影冰洞入场','inv','6,000,000','6,000,000','—','ice_dun02 142,18 找爱丽希雅（冰洞 2F 6 点方向），走漩涡进幻影图打',100,'6.0 万',60000],
+ [130,'吸血鬼幻影','击杀地图魔物 100 只','调查团报名 + 幻影吉芬入场','inv','10,000,000','10,000,000','—','gef_d01_i 122,237 幻影图北边入口找拉迪米尔',100,'10.0 万',100000],
+ [150,'幻影乌龟岛','击杀地图魔物 100 只（1F 接、2F 打）','调查团报名 + 幻影乌龟岛入场','inv','22,500,000','16,000,000','—','tur_d03_i 125,186 幻龟 1F 门口找奥里安，接完去 2F 打怪',100,'22.5 万',225000],
+ [150,'幻影泰迪熊','击杀地图魔物 100 只','调查团报名 + 幻影泰迪熊入场','inv','17,500,000','12,500,000','—','ein_d02_i 161,180 幻影图门口找玛乔珂',100,'17.5 万',175000],
+ [160,'幻影卢安达','击杀地图魔物 100 只','调查团报名 + 幻影卢安达入场','inv','29,000,000','19,600,000','—','com_d02_i 253,232 幻影图门口找凯西斯',100,'29.0 万',290000],
+ [160,'蚁洞幻影','击杀地图魔物 100 只','调查团报名 + 幻影蚂蚁洞入场','inv','27,000,000','18,000,000','—','ant_d02_i 167,184 幻影蚂蚁门口找世新',100,'27.0 万',270000],
+ [170,'迷宫幻影','击杀地图魔物 100 只','调查团报名 + 扭曲的迷藏森林入场','inv','35,000,000','22,750,000','—','prt_fild01 131,364 迷藏入口找泰瑞安',100,'35.0 万',350000],
+ [180,'海洞幻影','击杀地图魔物 100 只（上层接、下层打）','调查团报名 + 深渊海底洞穴入场','inv','65,000,000','45,000,000','—','iz_d04_i 127,224 幻影海洞上层门口找莉丝塔，下层打怪',100,'65.0 万',650000]
+];
+/* ===== 点评：幻影调查团任务补充说明（键为任务名，值留空则不显示） ===== */
+const ILLU_NOTE={};
+(function(){
+  const box=document.getElementById('illuTable');
+  if(!box) return;
+  const cnt=document.getElementById('illuCnt');
+  const bar=document.getElementById('illuBar');
+  const TIERS=[100,120,130,150,160,170,180];
+  const TH=150000; // 15 万口径
+  let tier='all', q='', sortBy=false;
+
+  function preCell(r){
+    if(r[4]==='inv') return '<span style="color:#8a6d1f">'+r[3]+'</span>';
+    return '<span style="color:#7d848d">无</span>';
+  }
+  function rewardCell(r){
+    return 'Exp <b>'+r[5]+'</b><br>Jexp '+r[6]+'<br>硬币 '+r[7];
+  }
+  function perCell(r){
+    if(r[11]===null||r[11]===undefined) return '<span style="color:#b9bec6">—</span>';
+    const hot=r[11]>=TH;
+    return '<b style="color:'+(hot?'#1c7a52':'#5f6771')+'">'+r[10]+'</b>'
+      +'<br><span style="font-size:11.5px;color:#9aa1aa">'+r[9]+' 只</span>';
+  }
+  function noteOf(r){ const n=ILLU_NOTE[String(r[1]||'').replace(/<[^>]+>/g,'')]; return n||''; }
+  function rowHtml(r){
+    const nt=noteOf(r);
+    return '<tr><td class="lv">'+r[0]+'</td><td class="route">'+r[1]+'</td>'
+      +'<td class="mob">'+(r[2]||'<span style="color:#b9bec6">—</span>')+'</td>'
+      +'<td class="rmk">'+preCell(r)+'</td>'
+      +'<td class="rmk" style="font-size:12px;line-height:1.65">'+rewardCell(r)+'</td>'
+      +'<td class="rmk" style="font-size:12.5px;line-height:1.6">'+perCell(r)+'</td>'
+      +'<td class="rmk" style="line-height:1.65;'+(nt?'color:#8a5a00':'')+'">'+(nt||'<span style="color:#b9bec6">—</span>')+'</td>'
+      +'<td class="rmk" style="line-height:1.7;color:#3d454f">'+(r[8]||'<span style="color:#b9bec6">—</span>')+'</td></tr>';
+  }
+
+  bar.innerHTML='<div class="crdtools" style="margin:0 0 12px">'
+    +'<div class="bldf"><label style="white-space:nowrap">档位</label><select id="illuTier">'
+    +'<option value="all">全部 100~180</option>'
+    +TIERS.map(function(t){return '<option value="'+t+'">'+t+' 级</option>';}).join('')
+    +'</select></div>'
+    +'<div class="bldf"><label style="white-space:nowrap">搜索</label><input id="illuQ" type="search" style="width:300px" placeholder="搜任务名、内容、前置或奖励…"></div>'
+    +'<button type="button" class="bldclr" id="illuSort">按单位经验排序</button>'
+    +'</div>';
+
+  function draw(){
+    let rows=ILLU.filter(function(r){
+      if(tier!=='all'&&String(r[0])!==tier) return false;
+      if(!q) return true;
+      return (r[1]+r[2]+r[3]+r[8]).toLowerCase().indexOf(q)>=0;
+    });
+
+    let h='<thead><tr>'
+      +'<th style="width:64px;background:#f7fafd">档位</th>'
+      +'<th style="width:175px;background:#f7fafd">任务</th>'
+      +'<th style="width:185px;background:#f7fafd">内容</th>'
+      +'<th style="width:155px;background:#f7fafd">前置</th>'
+      +'<th style="width:135px;background:#f7fafd">奖励</th>'
+      +'<th style="width:85px;background:#f2f8f4">单位经验</th>'
+      +'<th style="width:200px;background:#f7fafd">点评</th>'
+      +'<th style="background:#f7fafd">走法</th></tr></thead><tbody>';
+
+    if(sortBy){
+      rows=rows.slice().sort(function(a,b){
+        const av=(a[11]==null?-1:a[11]), bv=(b[11]==null?-1:b[11]);
+        return bv-av;
+      });
+      rows.forEach(function(r){ h+=rowHtml(r); });
+    }else{
+      TIERS.forEach(function(t){
+        rows.filter(function(r){return r[0]===t;}).forEach(function(r){ h+=rowHtml(r); });
+      });
+    }
+    box.innerHTML=h+'</tbody>';
+
+    const hot=ILLU.filter(function(r){return r[11]!=null&&r[11]>=TH;}).length;
+    cnt.innerHTML='已录入 <b>'+ILLU.length+'</b> 条完整数据；'
+      +'单位经验 ≥15 万的有 <b>'+hot+'</b> 条；每日 04:00 重置';
+    const btn=document.getElementById('illuSort');
+    btn.className='bldclr'+(sortBy?' on':'');
+    btn.textContent=sortBy?'恢复档位顺序':'按单位经验排序';
+  }
+
+  bar.querySelector('#illuTier').addEventListener('change',function(e){ tier=e.target.value; draw(); });
+  bar.querySelector('#illuQ').addEventListener('input',function(e){ q=(e.target.value||'').trim().toLowerCase(); draw(); });
+  bar.querySelector('#illuSort').addEventListener('click',function(){ sortBy=!sortBy; draw(); });
+  draw();
+})();
+/* ===== 任务编排：乐园看板 + 幻影调查团 勾选 → 今日总览 ===== */
+(function(){
+  const box=document.getElementById('planPick');
+  if(!box) return;
+  const out=document.getElementById('planOut');
+  const bar=document.getElementById('planBar');
+  const stat=document.getElementById('planStat');
+  const KEY='ro_plan_picks_v1';
+
+  function clean(s){ return String(s==null?'':s).replace(/<[^>]+>/g,''); }
+  function num(s){ const n=parseInt(String(s==null?'':s).replace(/[^0-9]/g,''),10); return isNaN(n)?0:n; }
+
+  const ITEMS=[];
+  EDEN.forEach(function(r,i){
+    if(r[4]==='na') return;
+    ITEMS.push({k:'e'+i,src:'eden',tier:r[0],name:clean(r[1]),what:r[2]||'',pre:r[3]||'',exp:num(r[5]),jexp:num(r[6]),coin:r[7],go:r[8]||'',kills:num(r[9]),per:r[11],note:(typeof EDEN_NOTE!=='undefined'&&EDEN_NOTE[clean(r[1])])||''});
+  });
+  ILLU.forEach(function(r,i){
+    ITEMS.push({k:'i'+i,src:'illu',tier:r[0],name:clean(r[1]),what:r[2]||'',pre:r[3]||'',exp:num(r[5]),jexp:num(r[6]),coin:r[7],go:r[8]||'',kills:num(r[9]),per:r[11],note:(typeof ILLU_NOTE!=='undefined'&&ILLU_NOTE[clean(r[1])])||''});
+  });
+
+  let sel=[];
+  try{ sel=JSON.parse(localStorage.getItem(KEY)||'[]')||[]; }catch(e){ sel=[]; }
+  const valid={}; ITEMS.forEach(function(it){ valid[it.k]=1; });
+  sel=sel.filter(function(k){ return valid[k]; });
+  const selSet={}; sel.forEach(function(k){ selSet[k]=1; });
+
+  function fmt(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,','); }
+
+  function pickHtml(src,title){
+    const arr=ITEMS.filter(function(it){return it.src===src;}).sort(function(a,b){return a.tier-b.tier;});
+    let h='<div class="pickcol"><h3><span>'+title+'</span><span class="pkall" data-all="'+src+'">全选 / 取消</span></h3>';
+    let last=null;
+    arr.forEach(function(it){
+      h+='<label class="pk'+(selSet[it.k]?' on':'')+'"><input type="checkbox" data-k="'+it.k+'"'+(selSet[it.k]?' checked':'')+'>'
+        +'<span class="pkt"><span class="pk-t">'+it.tier+'</span><span class="pkl">'+it.name+'</span>'
+        +(it.per!=null?' <span class="pks">· '+fmt(Math.round(it.per/10000*10)/10)+' 万/只</span>':'')
+        +'<br><span class="pks">'+it.what+'</span>'
+        +(it.note?'<br><span class="pks" style="color:#8a5a00">点评：'+it.note+'</span>':'')
+        +'</span></label>';
+    });
+    return h+'</div>';
+  }
+
+  box.className='pickwrap';
+  box.innerHTML=pickHtml('eden','乐园看板（130~190）')+pickHtml('illu','幻影调查团（100~180）');
+
+  bar.innerHTML='<div class="crdtools" style="margin:0 0 12px">'
+    +'<div class="crdstat" id="planStat"></div>'
+    +'<button type="button" class="bldclr" id="planClear" style="margin-left:auto">清空已选</button>'
+    +'</div>';
+
+  const st=document.getElementById('planStat');
+
+  function drawOut(){
+    const rows=ITEMS.filter(function(it){return selSet[it.k];})
+      .sort(function(a,b){ return a.tier-b.tier || (a.src===b.src?0:(a.src==='eden'?-1:1)); });
+
+    let kills=0,exp=0,jexp=0;
+    rows.forEach(function(r){ kills+=r.kills; exp+=r.exp; jexp+=r.jexp; });
+
+    if(!rows.length){
+      out.innerHTML='<div class="ph">还没有勾任务。在上面两栏勾今天要做的，这里会列出去哪、打什么。</div>';
+      st.innerHTML='已选 <b>0</b> 项';
+      return;
+    }
+    st.innerHTML='已选 <b>'+rows.length+'</b> 项 · 合计击杀 <b>'+kills+'</b> 只 · Base 合计 <b>'+fmt(exp)+'</b> · Job 合计 <b>'+fmt(jexp)+'</b>';
+
+    let h='<div class="tblwrap"><table class="mt"><thead><tr>'
+      +'<th style="width:52px;background:#f7fafd">#</th>'
+      +'<th style="width:64px;background:#f7fafd">档位</th>'
+      +'<th style="width:96px;background:#f7fafd">来源</th>'
+      +'<th style="width:175px;background:#f7fafd">任务</th>'
+      +'<th style="background:#f2f8f4">去哪（地图 / NPC）</th>'
+      +'<th style="width:230px;background:#f7fafd">打什么</th>'
+      +'</tr></thead><tbody>';
+    rows.forEach(function(r,i){
+      h+='<tr><td class="lv">'+(i+1)+'</td><td class="lv">'+r.tier+'</td>'
+        +'<td class="rmk" style="white-space:nowrap">'+(r.src==='eden'?'乐园看板':'幻影调查团')+'</td>'
+        +'<td class="route">'+r.name+'</td>'
+        +'<td class="rmk" style="line-height:1.7;color:#3d454f">'+(r.go||'—')+'</td>'
+        +'<td class="mob">'+(r.what||'—')+'</td></tr>';
+    });
+    out.innerHTML=h+'</tbody></table></div>';
+  }
+
+  function save(){ try{ localStorage.setItem(KEY,JSON.stringify(Object.keys(selSet))); }catch(e){} }
+
+  box.querySelectorAll('input[type=checkbox]').forEach(function(cb){
+    cb.addEventListener('change',function(){
+      const k=cb.dataset.k;
+      if(cb.checked){ selSet[k]=1; } else { delete selSet[k]; }
+      cb.parentNode.className='pk'+(cb.checked?' on':'');
+      save(); drawOut();
+    });
+  });
+
+  box.querySelectorAll('.pkall').forEach(function(a){
+    a.addEventListener('click',function(){
+      const src=a.dataset.all;
+      const list=ITEMS.filter(function(it){return it.src===src;});
+      const allOn=list.every(function(it){return selSet[it.k];});
+      list.forEach(function(it){
+        const cb=box.querySelector('input[data-k="'+it.k+'"]');
+        if(allOn){ delete selSet[it.k]; } else { selSet[it.k]=1; }
+        if(cb){ cb.checked=!allOn; cb.parentNode.className='pk'+(allOn?'':' on'); }
+      });
+      save(); drawOut();
+    });
+  });
+
+  document.getElementById('planClear').addEventListener('click',function(){
+    Object.keys(selSet).forEach(function(k){ delete selSet[k]; });
+    box.querySelectorAll('input[type=checkbox]').forEach(function(cb){ cb.checked=false; cb.parentNode.className='pk'; });
+    save(); drawOut();
+  });
+
+  drawOut();
 })();
 /* ===== 配装预览（并入卡片库页）=====
    上方：BaseLv / 四主属性 + 十槽选卡（每槽独立精炼档）+ 实时汇总
@@ -3415,7 +3726,28 @@ const LVP=[100,103,106,109,112,116,120,124,128,132,137,142,147,152,157,163,169,1
     });
     sumEl.className='stsum'+(left<0?' over':'');
     sumEl.innerHTML='<span>可用 <b>'+total+'</b> 点</span><span>已用 <b>'+used+'</b> 点</span><span>剩余 <b>'+left+'</b> 点</span>';
+    drawCmd(left);
   }
+
+  /* 游戏内加点指令：重置后各项从 1 起，每条 /str+ XX 加 XX 点 */
+  const CMDS={STR:'/str+',AGI:'/agi+',VIT:'/vit+',INT:'/int+',DEX:'/dex+',LUK:'/luk+'};
+  const cmdTa=document.getElementById('stCmdTa'), cmdTip=document.getElementById('stCmdTip');
+  function drawCmd(left){
+    if(!cmdTa) return;
+    const lines=KEYS.filter(function(k){ return V[k]>1; }).map(function(k){ return CMDS[k]+' '+(V[k]-1); });
+    cmdTa.value=lines.length?lines.join('\n'):'（各项都是 1，无需指令）';
+    cmdTa.rows=Math.max(2,lines.length);
+    cmdTip.className='stcmd-tip'+(left<0?' err':'');
+    cmdTip.textContent=left<0?('配点超出可用 '+(-left)+' 点，末尾指令会被游戏拒绝，先减点再复制'):(lines.length?('共 '+lines.length+' 条，合计 '+(KEYS.reduce(function(s,k){return s+Math.max(0,V[k]-1);},0))+' 次加点'):'');
+  }
+  const cmdCopy=document.getElementById('stCmdCopy');
+  if(cmdCopy) cmdCopy.addEventListener('click',function(){
+    const txt=cmdTa.value;
+    const done=function(ok){ cmdCopy.textContent=ok?'已复制':'复制失败，请手动全选'; setTimeout(function(){ cmdCopy.textContent='复制全部指令'; },1600); };
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(function(){ done(true); },function(){ cmdTa.select(); try{ document.execCommand('copy'); done(true); }catch(e){ done(false); } });
+    } else { cmdTa.select(); try{ document.execCommand('copy'); done(true); }catch(e){ done(false); } }
+  });
 
   grid.addEventListener('input',function(e){
     if(!e.target.classList.contains('snum')) return;
