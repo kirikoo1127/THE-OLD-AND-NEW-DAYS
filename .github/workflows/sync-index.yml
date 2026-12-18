@@ -22,7 +22,7 @@ jobs:
 
       - name: Download built page
         run: |
-          curl -fsSL "$BUILD_URL" -o index.html
+          curl -fsSL --retry 5 --retry-all-errors --retry-delay 3 --connect-timeout 30 "$BUILD_URL" -o index.html
           ls -l index.html
 
       - name: Verify html
