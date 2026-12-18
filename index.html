@@ -767,6 +767,17 @@ ol.ux-list li:before{content:counter(u)"、";position:absolute;left:0;top:3px;co
 table.mt tr.pdonetr td{opacity:.45;filter:grayscale(1)}
 table.mt tr.pdonetr td.pdtcell{opacity:1;filter:none}
 
+/* ===== 主地图标签 ===== */
+.mtag{display:inline-block;margin-right:4px;padding:0 5px;font-size:10.5px;line-height:16px;font-weight:500;border-radius:3px;background:#eef4fb;border:1px solid #d6e3f2;color:#3b6392;white-space:nowrap;vertical-align:1px;text-decoration:none}
+
+table.mt tr.mapgrp td{background:#f4f6f9;padding:6px 10px;font-size:12px;color:#5f6771;border-top:1px solid #e6e9ee}
+
+/* ===== 今日总览：主地图筛选 ===== */
+.pfilter{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 10px;padding:8px 12px;background:#f7fafd;border:1px solid var(--line);border-radius:6px}
+.pfilter label{font-size:12px;color:#5f6771;font-weight:600}
+.pfilter select{font-family:inherit;font-size:12.5px;padding:5px 8px;border:1px solid #d7dbe2;border-radius:4px;background:#fff;color:#1c2026;min-width:160px}
+.pfilter .pf-tip{font-size:11.5px;color:#9aa1aa}
+
 </style>
 </head>
 <body>
@@ -3064,6 +3075,33 @@ const EDEN=[
  [170,'实验体废弃场 鲁杜斯 3层','击杀地图魔物 160 只','EP17.1 幻象浮现','ep','30,639,280','21,447,552',3,'从鲁杜斯 2 层的 3 点方向入口进',160,'19.1 万',191496],
  [170,'朱诺 诺可罗德3层 <span style="color:#b9bec6">[175]</span>','','','na','','',null,'萌萌传送转生 → 往下再往右 → 9 点进诺可洞 → 右上过二楼 → 右下到三楼',null,'',null]
 ];
+/* ===== 主地图标签：按任务实际跑图归类（键为任务名去 html） ===== */
+const EDEN_MAP={
+ '花开伊始的大地':'穆拉村',
+ '冥想大浴池':'霸肋门德大宅',
+ '图书馆记忆回廊':'霸肋门德大宅',
+ '污水处理厂':'霸肋门德大宅',
+ '第一魔力发电厂':'霸肋门德大宅',
+ '龙巢穴':'龙巢穴',
+ '彩虹桥高塔':'穆拉村',
+ '普隆德拉地下监狱':'普隆德拉',
+ '被侵略的普隆德拉':'普隆德拉',
+ '洛克里奇矿山':'洛克里奇矿山',
+ '回廊2层':'古城',
+ '地下碉堡':'考古团',
+ '实验楼-OPTATIO':'考古团',
+ '梦魇钟塔2层':'梦魇钟塔',
+ '失落的山谷饲养场':'霸肋门德大宅',
+ '梦魇钟塔3层':'梦魇钟塔',
+ '欧兹峡谷和伊达平原':'欧兹',
+ '实验体废弃场 鲁杜斯 2层':'鲁杜斯',
+ '优配播斯 东边废墟':'考古团',
+ '贝鲁兹城':'考古团',
+ '塔尔塔罗斯储藏室上层':'霸肋门德大宅',
+ '欧兹迷宫1层':'欧兹',
+ '实验体废弃场 鲁杜斯 3层':'鲁杜斯',
+ '朱诺 诺可罗德3层':'诺可罗德'
+};
 /* ===== 点评：乐园看板任务补充说明（键为任务名，值留空则不显示） ===== */
 const EDEN_NOTE={
  '梦魇钟塔2层':'没时间建议放弃，地图难走，怪不好找。',
@@ -3079,7 +3117,9 @@ const EDEN_NOTE={
   const bar=document.getElementById('edenBar');
   const TIERS=[130,140,150,160,170,180,190];
   const TH=150000; // 15 万口径
-  let tier='all', q='', sortBy=false;
+  const MAPLIST=[];
+  EDEN.forEach(function(r){ const m=EDEN_MAP[String(r[1]||'').replace(/<[^>]+>/g,'').replace(/\s*\[[^\]]*\]\s*/g,'').trim()]; if(m&&MAPLIST.indexOf(m)<0) MAPLIST.push(m); });
+  let tier='all', q='', map='all', sortBy=false, grpMap=false;
 
   function preCell(r){
     if(r[4]==='na') return '<span style="color:#b9bec6">待补</span>';
@@ -3098,9 +3138,11 @@ const EDEN_NOTE={
       +'<br><span style="font-size:11.5px;color:#9aa1aa">'+r[9]+' 只</span>';
   }
   function noteOf(r){ const n=EDEN_NOTE[String(r[1]||'').replace(/<[^>]+>/g,'')]; return n||''; }
+  function mapOf(r){ return EDEN_MAP[String(r[1]||'').replace(/<[^>]+>/g,'').replace(/\s*\[[^\]]*\]\s*/g,'').trim()]||''; }
+  function nameCell(r){ const m=mapOf(r); return (m?'<span class="mtag">'+m+'</span>':'')+r[1]; }
   function rowHtml(r){
     const nt=noteOf(r);
-    return '<tr><td class="lv">'+r[0]+'</td><td class="route">'+r[1]+'</td>'
+    return '<tr><td class="lv">'+r[0]+'</td><td class="route">'+nameCell(r)+'</td>'
       +'<td class="mob">'+(r[2]||'<span style="color:#b9bec6">—</span>')+'</td>'
       +'<td class="rmk">'+preCell(r)+'</td>'
       +'<td class="rmk" style="font-size:12px;line-height:1.65">'+rewardCell(r)+'</td>'
@@ -3114,15 +3156,21 @@ const EDEN_NOTE={
     +'<option value="all">全部 130~190</option>'
     +TIERS.map(function(t){return '<option value="'+t+'">'+t+' 级</option>';}).join('')
     +'</select></div>'
-    +'<div class="bldf"><label style="white-space:nowrap">搜索</label><input id="edenQ" type="search" style="width:300px" placeholder="搜任务名、内容、前置或奖励…"></div>'
+    +'<div class="bldf"><label style="white-space:nowrap">主地图</label><select id="edenMap">'
+    +'<option value="all">全部地图</option>'
+    +MAPLIST.map(function(m){return '<option value="'+m+'">'+m+'</option>';}).join('')
+    +'</select></div>'
+    +'<div class="bldf"><label style="white-space:nowrap">搜索</label><input id="edenQ" type="search" style="width:260px" placeholder="搜任务名、地图、内容、前置或奖励…"></div>'
     +'<button type="button" class="bldclr" id="edenSort">按单位经验排序</button>'
+    +'<button type="button" class="bldclr" id="edenGrp">按主地图分组</button>'
     +'</div>';
 
   function draw(){
     let rows=EDEN.filter(function(r){
       if(tier!=='all'&&String(r[0])!==tier) return false;
+      if(map!=='all'&&mapOf(r)!==map) return false;
       if(!q) return true;
-      return (r[1]+r[2]+r[3]+r[8]).toLowerCase().indexOf(q)>=0;
+      return (r[1]+mapOf(r)+r[2]+r[3]+r[8]).toLowerCase().indexOf(q)>=0;
     });
 
     let h='<thead><tr>'
@@ -3135,7 +3183,19 @@ const EDEN_NOTE={
       +'<th style="width:200px;background:#f7fafd">点评</th>'
       +'<th style="background:#f7fafd">走法</th></tr></thead><tbody>';
 
-    if(sortBy){
+    if(grpMap){
+      const mo=[], mt={};
+      rows.forEach(function(r){
+        const m=mapOf(r)||'其他';
+        if(!mt[m]){ mt[m]=1; mo.push({m:m,min:r[0],n:0}); }
+        mo.filter(function(x){return x.m===m;})[0].n++;
+      });
+      mo.sort(function(a,b){ return a.min-b.min; });
+      mo.forEach(function(x){
+        h+='<tr class="mapgrp"><td colspan="8"><span class="mtag">'+x.m+'</span>共 '+x.n+' 个任务</td></tr>';
+        rows.filter(function(r){ return (mapOf(r)||'其他')===x.m; }).forEach(function(r){ h+=rowHtml(r); });
+      });
+    }else if(sortBy){
       rows=rows.slice().sort(function(a,b){
         const av=(a[11]==null?-1:a[11]), bv=(b[11]==null?-1:b[11]);
         return bv-av;
@@ -3147,6 +3207,7 @@ const EDEN_NOTE={
       });
       TIERS.forEach(function(t){
         if(tier!=='all'&&String(t)!==tier) return;
+        if(map!=='all') return;
         if(rows.some(function(r){return r[0]===t;})) return;
         h+='<tr><td class="lv">'+t+'</td><td class="route" style="color:#b9bec6">待补</td>'
           +'<td class="rmk" colspan="6" style="color:#b9bec6">本档任务名与数据尚未采集</td></tr>';
@@ -3161,11 +3222,16 @@ const EDEN_NOTE={
     const btn=document.getElementById('edenSort');
     btn.className='bldclr'+(sortBy?' on':'');
     btn.textContent=sortBy?'恢复档位顺序':'按单位经验排序';
+    const gb=document.getElementById('edenGrp');
+    gb.className='bldclr'+(grpMap?' on':'');
+    gb.textContent=grpMap?'恢复档位顺序':'按主地图分组';
   }
 
   bar.querySelector('#edenTier').addEventListener('change',function(e){ tier=e.target.value; draw(); });
+  bar.querySelector('#edenMap').addEventListener('change',function(e){ map=e.target.value; draw(); });
   bar.querySelector('#edenQ').addEventListener('input',function(e){ q=(e.target.value||'').trim().toLowerCase(); draw(); });
-  bar.querySelector('#edenSort').addEventListener('click',function(){ sortBy=!sortBy; draw(); });
+  bar.querySelector('#edenSort').addEventListener('click',function(){ sortBy=!sortBy; if(sortBy) grpMap=false; draw(); });
+  bar.querySelector('#edenGrp').addEventListener('click',function(){ grpMap=!grpMap; if(grpMap) sortBy=false; draw(); });
   draw();
 })();
 /* ===== 幻影调查团任务（100~180）数据 =====
@@ -3182,6 +3248,18 @@ const ILLU=[
  [170,'迷宫幻影','击杀地图魔物 100 只','调查团报名 + 扭曲的迷藏森林入场','inv','35,000,000','22,750,000','—','prt_fild01 131,364 迷藏入口找泰瑞安',100,'35.0 万',350000],
  [180,'海洞幻影','击杀地图魔物 100 只（上层接、下层打）','调查团报名 + 深渊海底洞穴入场','inv','65,000,000','45,000,000','—','iz_d04_i 127,224 幻影海洞上层门口找莉丝塔，下层打怪',100,'65.0 万',650000]
 ];
+/* ===== 主地图标签：按任务实际跑图归类（键为任务名） ===== */
+const ILLU_MAP={
+ '月光幻影':'幻影斐洞',
+ '极冻幻影':'幻影冰洞',
+ '吸血鬼幻影':'幻影吉芬',
+ '幻影乌龟岛':'幻影乌龟岛',
+ '幻影泰迪熊':'幻影泰迪熊',
+ '幻影卢安达':'幻影卢安达',
+ '蚁洞幻影':'幻影蚂蚁洞',
+ '迷宫幻影':'幻影迷藏森林',
+ '海洞幻影':'幻影海底洞穴'
+};
 /* ===== 点评：幻影调查团任务补充说明（键为任务名，值留空则不显示） ===== */
 const ILLU_NOTE={};
 (function(){
@@ -3191,7 +3269,9 @@ const ILLU_NOTE={};
   const bar=document.getElementById('illuBar');
   const TIERS=[100,120,130,150,160,170,180];
   const TH=150000; // 15 万口径
-  let tier='all', q='', sortBy=false;
+  const MAPLIST=[];
+  ILLU.forEach(function(r){ const m=ILLU_MAP[String(r[1]||'').replace(/<[^>]+>/g,'')]; if(m&&MAPLIST.indexOf(m)<0) MAPLIST.push(m); });
+  let tier='all', q='', map='all', sortBy=false, grpMap=false;
 
   function preCell(r){
     if(r[4]==='inv') return '<span style="color:#8a6d1f">'+r[3]+'</span>';
@@ -3207,9 +3287,11 @@ const ILLU_NOTE={};
       +'<br><span style="font-size:11.5px;color:#9aa1aa">'+r[9]+' 只</span>';
   }
   function noteOf(r){ const n=ILLU_NOTE[String(r[1]||'').replace(/<[^>]+>/g,'')]; return n||''; }
+  function mapOf(r){ return ILLU_MAP[String(r[1]||'').replace(/<[^>]+>/g,'')]||''; }
+  function nameCell(r){ const m=mapOf(r); return (m?'<span class="mtag">'+m+'</span>':'')+r[1]; }
   function rowHtml(r){
     const nt=noteOf(r);
-    return '<tr><td class="lv">'+r[0]+'</td><td class="route">'+r[1]+'</td>'
+    return '<tr><td class="lv">'+r[0]+'</td><td class="route">'+nameCell(r)+'</td>'
       +'<td class="mob">'+(r[2]||'<span style="color:#b9bec6">—</span>')+'</td>'
       +'<td class="rmk">'+preCell(r)+'</td>'
       +'<td class="rmk" style="font-size:12px;line-height:1.65">'+rewardCell(r)+'</td>'
@@ -3223,15 +3305,21 @@ const ILLU_NOTE={};
     +'<option value="all">全部 100~180</option>'
     +TIERS.map(function(t){return '<option value="'+t+'">'+t+' 级</option>';}).join('')
     +'</select></div>'
-    +'<div class="bldf"><label style="white-space:nowrap">搜索</label><input id="illuQ" type="search" style="width:300px" placeholder="搜任务名、内容、前置或奖励…"></div>'
+    +'<div class="bldf"><label style="white-space:nowrap">主地图</label><select id="illuMap">'
+    +'<option value="all">全部地图</option>'
+    +MAPLIST.map(function(m){return '<option value="'+m+'">'+m+'</option>';}).join('')
+    +'</select></div>'
+    +'<div class="bldf"><label style="white-space:nowrap">搜索</label><input id="illuQ" type="search" style="width:260px" placeholder="搜任务名、地图、内容、前置或奖励…"></div>'
     +'<button type="button" class="bldclr" id="illuSort">按单位经验排序</button>'
+    +'<button type="button" class="bldclr" id="illuGrp">按主地图分组</button>'
     +'</div>';
 
   function draw(){
     let rows=ILLU.filter(function(r){
       if(tier!=='all'&&String(r[0])!==tier) return false;
+      if(map!=='all'&&mapOf(r)!==map) return false;
       if(!q) return true;
-      return (r[1]+r[2]+r[3]+r[8]).toLowerCase().indexOf(q)>=0;
+      return (r[1]+mapOf(r)+r[2]+r[3]+r[8]).toLowerCase().indexOf(q)>=0;
     });
 
     let h='<thead><tr>'
@@ -3244,7 +3332,19 @@ const ILLU_NOTE={};
       +'<th style="width:200px;background:#f7fafd">点评</th>'
       +'<th style="background:#f7fafd">走法</th></tr></thead><tbody>';
 
-    if(sortBy){
+    if(grpMap){
+      const mo=[], mt={};
+      rows.forEach(function(r){
+        const m=mapOf(r)||'其他';
+        if(!mt[m]){ mt[m]=1; mo.push({m:m,min:r[0],n:0}); }
+        mo.filter(function(x){return x.m===m;})[0].n++;
+      });
+      mo.sort(function(a,b){ return a.min-b.min; });
+      mo.forEach(function(x){
+        h+='<tr class="mapgrp"><td colspan="8"><span class="mtag">'+x.m+'</span>共 '+x.n+' 个任务</td></tr>';
+        rows.filter(function(r){ return (mapOf(r)||'其他')===x.m; }).forEach(function(r){ h+=rowHtml(r); });
+      });
+    }else if(sortBy){
       rows=rows.slice().sort(function(a,b){
         const av=(a[11]==null?-1:a[11]), bv=(b[11]==null?-1:b[11]);
         return bv-av;
@@ -3263,11 +3363,16 @@ const ILLU_NOTE={};
     const btn=document.getElementById('illuSort');
     btn.className='bldclr'+(sortBy?' on':'');
     btn.textContent=sortBy?'恢复档位顺序':'按单位经验排序';
+    const gb=document.getElementById('illuGrp');
+    gb.className='bldclr'+(grpMap?' on':'');
+    gb.textContent=grpMap?'恢复档位顺序':'按主地图分组';
   }
 
   bar.querySelector('#illuTier').addEventListener('change',function(e){ tier=e.target.value; draw(); });
+  bar.querySelector('#illuMap').addEventListener('change',function(e){ map=e.target.value; draw(); });
   bar.querySelector('#illuQ').addEventListener('input',function(e){ q=(e.target.value||'').trim().toLowerCase(); draw(); });
-  bar.querySelector('#illuSort').addEventListener('click',function(){ sortBy=!sortBy; draw(); });
+  bar.querySelector('#illuSort').addEventListener('click',function(){ sortBy=!sortBy; if(sortBy) grpMap=false; draw(); });
+  bar.querySelector('#illuGrp').addEventListener('click',function(){ grpMap=!grpMap; if(grpMap) sortBy=false; draw(); });
   draw();
 })();
 /* ===== 任务编排：乐园看板 + 幻影调查团 勾选 → 今日总览 ===== */
@@ -3285,10 +3390,10 @@ const ILLU_NOTE={};
   const ITEMS=[];
   EDEN.forEach(function(r,i){
     if(r[4]==='na') return;
-    ITEMS.push({k:'e'+i,src:'eden',tier:r[0],name:clean(r[1]),what:r[2]||'',pre:r[3]||'',exp:num(r[5]),jexp:num(r[6]),coin:r[7],go:r[8]||'',kills:num(r[9]),per:r[11],note:(typeof EDEN_NOTE!=='undefined'&&EDEN_NOTE[clean(r[1])])||''});
+    ITEMS.push({k:'e'+i,src:'eden',tier:r[0],name:clean(r[1]),what:r[2]||'',pre:r[3]||'',exp:num(r[5]),jexp:num(r[6]),coin:r[7],go:r[8]||'',kills:num(r[9]),per:r[11],note:(typeof EDEN_NOTE!=='undefined'&&EDEN_NOTE[clean(r[1])])||'',map:(typeof EDEN_MAP!=='undefined'&&EDEN_MAP[clean(r[1])])||''});
   });
   ILLU.forEach(function(r,i){
-    ITEMS.push({k:'i'+i,src:'illu',tier:r[0],name:clean(r[1]),what:r[2]||'',pre:r[3]||'',exp:num(r[5]),jexp:num(r[6]),coin:r[7],go:r[8]||'',kills:num(r[9]),per:r[11],note:(typeof ILLU_NOTE!=='undefined'&&ILLU_NOTE[clean(r[1])])||''});
+    ITEMS.push({k:'i'+i,src:'illu',tier:r[0],name:clean(r[1]),what:r[2]||'',pre:r[3]||'',exp:num(r[5]),jexp:num(r[6]),coin:r[7],go:r[8]||'',kills:num(r[9]),per:r[11],note:(typeof ILLU_NOTE!=='undefined'&&ILLU_NOTE[clean(r[1])])||'',map:(typeof ILLU_MAP!=='undefined'&&ILLU_MAP[clean(r[1])])||''});
   });
 
   let sel=[];
@@ -3314,7 +3419,7 @@ const ILLU_NOTE={};
       h+='<div class="pkrow'+(selSet[it.k]?' on':'')+(doneSet[it.k]?' done':'')+'" data-k="'+it.k+'">'
         +'<label class="pk'+(selSet[it.k]?' on':'')+(doneSet[it.k]?' done':'')+'">'
         +'<input type="checkbox" class="pkchk" data-k="'+it.k+'"'+(selSet[it.k]?' checked':'')+'>'
-        +'<span class="pkt"><span class="pk-t">'+it.tier+'</span><span class="pkl">'+it.name+'</span>'
+        +'<span class="pkt"><span class="pk-t">'+it.tier+'</span>'+(it.map?'<span class="mtag">'+it.map+'</span> ':'')+'<span class="pkl">'+it.name+'</span>'
         +(it.per!=null?' <span class="pks">· '+fmt(Math.round(it.per/10000*10)/10)+' 万/只</span>':'')
         +'<br><span class="pks">'+it.what+'</span>'
         +(it.note?'<br><span class="pks" style="color:#8a5a00">点评：'+it.note+'</span>':'')
@@ -3335,21 +3440,48 @@ const ILLU_NOTE={};
 
   const st=document.getElementById('planStat');
 
+  let outMap='all';
   function drawOut(){
-    const rows=ITEMS.filter(function(it){return selSet[it.k];})
+    const allRows=ITEMS.filter(function(it){return selSet[it.k];})
       .sort(function(a,b){ return a.tier-b.tier || (a.src===b.src?0:(a.src==='eden'?-1:1)); });
 
-    let kills=0,exp=0,jexp=0,doneN=0;
-    rows.forEach(function(r){ kills+=r.kills; exp+=r.exp; jexp+=r.jexp; if(doneSet[r.k]) doneN++; });
-
-    if(!rows.length){
+    if(!allRows.length){
       out.innerHTML='<div class="ph">还没有勾任务。在上面两栏勾今天要做的，这里会列出去哪、打什么。</div>';
       st.innerHTML='已选 <b>0</b> 项';
       return;
     }
-    st.innerHTML='已选 <b>'+rows.length+'</b> 项'+(doneN?'（已完成 <b>'+doneN+'</b> 项）':'')+' · 合计击杀 <b>'+kills+'</b> 只 · Base 合计 <b>'+fmt(exp)+'</b> · Job 合计 <b>'+fmt(jexp)+'</b>';
 
-    let h='<div class="tblwrap"><table class="mt"><thead><tr>'
+    /* 已选任务按主地图标签汇总，用于筛选下拉 */
+    const maps=[], mc={};
+    allRows.forEach(function(r){
+      const m=r.map||'其他';
+      if(!mc[m]){ mc[m]=0; maps.push(m); }
+      mc[m]++;
+    });
+    maps.sort(function(a,b){
+      const ta=Math.min.apply(null,allRows.filter(function(r){return (r.map||'其他')===a;}).map(function(r){return r.tier;}));
+      const tb=Math.min.apply(null,allRows.filter(function(r){return (r.map||'其他')===b;}).map(function(r){return r.tier;}));
+      return ta-tb;
+    });
+    if(outMap!=='all' && !mc[outMap]) outMap='all';
+    const rows = outMap==='all' ? allRows : allRows.filter(function(r){ return (r.map||'其他')===outMap; });
+
+    let kills=0,exp=0,jexp=0,doneN=0;
+    rows.forEach(function(r){ kills+=r.kills; exp+=r.exp; jexp+=r.jexp; if(doneSet[r.k]) doneN++; });
+    const allDone=allRows.filter(function(r){ return doneSet[r.k]; }).length;
+
+    st.innerHTML='已选 <b>'+allRows.length+'</b> 项'+(allDone?'（已完成 <b>'+allDone+'</b> 项）':'')
+      +(outMap!=='all'?' · 筛选「<b>'+outMap+'</b>」<b>'+rows.length+'</b> 项':'')
+      +' · 合计击杀 <b>'+kills+'</b> 只 · Base 合计 <b>'+fmt(exp)+'</b> · Job 合计 <b>'+fmt(jexp)+'</b>';
+
+    let h='<div class="pfilter"><label for="planMap">主地图筛选</label>'
+      +'<select id="planMap"><option value="all">全部地图（'+allRows.length+'）</option>'
+      +maps.map(function(m){ return '<option value="'+m+'"'+(m===outMap?' selected':'')+'>'+m+'（'+mc[m]+'）</option>'; }).join('')
+      +'</select>'
+      +(outMap!=='all'?'<button type="button" class="bldclr" id="planMapReset" style="margin-left:4px">显示全部</button>':'')
+      +'<span class="pf-tip">按上方已勾选任务的主地图标签过滤总览，统计随筛选变化</span></div>';
+
+    h+='<div class="tblwrap"><table class="mt"><thead><tr>'
       +'<th style="width:52px;background:#f7fafd">#</th>'
       +'<th style="width:64px;background:#f7fafd">档位</th>'
       +'<th style="width:96px;background:#f7fafd">来源</th>'
@@ -3362,7 +3494,7 @@ const ILLU_NOTE={};
       const dn=!!doneSet[r.k];
       h+='<tr data-k="'+r.k+'"'+(dn?' class="pdonetr"':'')+'><td class="lv">'+(i+1)+'</td><td class="lv">'+r.tier+'</td>'
         +'<td class="rmk" style="white-space:nowrap">'+(r.src==='eden'?'乐园看板':'幻影调查团')+'</td>'
-        +'<td class="route">'+r.name+'</td>'
+        +'<td class="route">'+(r.map?'<span class="mtag">'+r.map+'</span> ':'')+r.name+'</td>'
         +'<td class="rmk" style="line-height:1.7;color:#3d454f">'+(r.go||'—')+'</td>'
         +'<td class="mob">'+(r.what||'—')+'</td>'
         +'<td class="pdtcell"><label class="pddl"><input type="checkbox" class="pdd" data-d="'+r.k+'"'+(dn?' checked':'')+'><span>'+(dn?'已完成':'待完成')+'</span></label></td></tr>';
@@ -3420,9 +3552,14 @@ const ILLU_NOTE={};
     save(); drawOut();
   });
 
+  out.addEventListener('click',function(e){
+    if(e.target&&e.target.id==='planMapReset'){ outMap='all'; drawOut(); }
+  });
+
   /* 下方总览表里的「已完成」勾选：与上方勾选项双向同步 */
   out.addEventListener('change',function(e){
     var t=e.target;
+    if(t&&t.id==='planMap'){ outMap=t.value; drawOut(); return; }
     if(!t||!t.classList||!t.classList.contains('pdd')) return;
     const k=t.dataset.d;
     if(t.checked){ doneSet[k]=1; } else { delete doneSet[k]; }
