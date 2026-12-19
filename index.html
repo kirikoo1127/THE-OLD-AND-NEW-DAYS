@@ -3457,6 +3457,23 @@ const ILLU_NOTE={};
   const st=document.getElementById('planStat');
 
   let outMap='all';
+  const SORTKEY='ro_plan_sort_v1';
+  let outSort='def';
+  try{ outSort=localStorage.getItem(SORTKEY)||'def'; }catch(e){ outSort='def'; }
+  if(['def','per-desc','per-asc'].indexOf(outSort)<0) outSort='def';
+  function sortRows(list){
+    const a=list.slice();
+    if(outSort==='def') return a;
+    const dir=outSort==='per-desc'?-1:1;
+    return a.sort(function(x,y){
+      const px=(x.per==null||isNaN(x.per))?null:x.per;
+      const py=(y.per==null||isNaN(y.per))?null:y.per;
+      if(px===null&&py===null) return x.tier-y.tier;
+      if(px===null) return 1;
+      if(py===null) return -1;
+      return (px-py)*dir || x.tier-y.tier || (x.src===y.src?0:(x.src==='eden'?-1:1));
+    });
+  }
   function drawOut(){
     const allRows=ITEMS.filter(function(it){return selSet[it.k];})
       .sort(function(a,b){ return a.tier-b.tier || (a.src===b.src?0:(a.src==='eden'?-1:1)); });
@@ -3480,7 +3497,7 @@ const ILLU_NOTE={};
       return ta-tb;
     });
     if(outMap!=='all' && !mc[outMap]) outMap='all';
-    const rows = outMap==='all' ? allRows : allRows.filter(function(r){ return (r.map||'其他')===outMap; });
+    const rows = sortRows(outMap==='all' ? allRows : allRows.filter(function(r){ return (r.map||'其他')===outMap; }));
 
     let kills=0,exp=0,jexp=0,doneN=0;
     rows.forEach(function(r){ kills+=r.kills; exp+=r.exp; jexp+=r.jexp; if(doneSet[r.k]) doneN++; });
@@ -3495,7 +3512,10 @@ const ILLU_NOTE={};
       +maps.map(function(m){ return '<option value="'+m+'"'+(m===outMap?' selected':'')+'>'+m+'（'+mc[m]+'）</option>'; }).join('')
       +'</select>'
       +(outMap!=='all'?'<button type="button" class="bldclr" id="planMapReset" style="margin-left:4px">显示全部</button>':'')
-      +'<span class="pf-tip">按上方已勾选任务的主地图标签过滤总览，统计随筛选变化</span></div>';
+      +'<button type="button" class="bldclr'+(outSort!=='def'?' on':'')+'" id="planSortBtn" style="margin-left:12px" title="点击切换：单位经验从高到低 → 从低到高 → 按档位">'
+      +(outSort==='per-desc'?'单位经验：高 → 低 ↓':outSort==='per-asc'?'单位经验：低 → 高 ↑':'按单位经验排序')
+      +'</button>'
+      +'<span class="pf-tip">按主地图标签过滤总览，可按单位经验排序，统计随筛选变化</span></div>';
 
     h+='<div class="tblwrap"><table class="mt"><thead><tr>'
       +'<th style="width:52px;background:#f7fafd">#</th>'
@@ -3504,6 +3524,7 @@ const ILLU_NOTE={};
       +'<th style="width:175px;background:#f7fafd">任务</th>'
       +'<th style="background:#f2f8f4">去哪（地图 / NPC）</th>'
       +'<th style="width:230px;background:#f7fafd">打什么</th>'
+      +'<th style="width:84px;background:#f7fafd;text-align:center">单位经验</th>'
       +'<th style="width:84px;background:#f7fafd;text-align:center">已完成</th>'
       +'</tr></thead><tbody>';
     rows.forEach(function(r,i){
@@ -3513,6 +3534,7 @@ const ILLU_NOTE={};
         +'<td class="route">'+(r.map?'<span class="mtag">'+r.map+'</span> ':'')+r.name+'</td>'
         +'<td class="rmk" style="line-height:1.7;color:#3d454f">'+(r.go||'—')+'</td>'
         +'<td class="mob">'+(r.what||'—')+'</td>'
+        +'<td class="rmk" style="white-space:nowrap;text-align:center;color:#8a5a00;font-weight:600">'+(r.per!=null&&!isNaN(r.per)?(fmt(Math.round(r.per/10000*10)/10)+' 万'):'—')+'</td>'
         +'<td class="pdtcell"><label class="pddl"><input type="checkbox" class="pdd" data-d="'+r.k+'"'+(dn?' checked':'')+'><span>'+(dn?'已完成':'待完成')+'</span></label></td></tr>';
     });
     out.innerHTML=h+'</tbody></table></div>';
@@ -3570,6 +3592,12 @@ const ILLU_NOTE={};
 
   out.addEventListener('click',function(e){
     if(e.target&&e.target.id==='planMapReset'){ outMap='all'; drawOut(); }
+    var b=e.target&&e.target.closest?e.target.closest('#planSortBtn'):null;
+    if(b){
+      outSort=outSort==='def'?'per-desc':outSort==='per-desc'?'per-asc':'def';
+      try{ localStorage.setItem(SORTKEY,outSort); }catch(err){}
+      drawOut();
+    }
   });
 
   /* 下方总览表里的「已完成」勾选：与上方勾选项双向同步 */
