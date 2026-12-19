@@ -3121,8 +3121,8 @@ const EDEN_MAP={
  '朱诺 诺可罗德3层':'诺可罗德',
  '塔尔塔罗斯储藏室下层':'霸肋门德大宅',
  '克雷斯特汉姆古城深渊1层':'古城',
- '灰狼森林（上）':'灰狼森林（上）',
- '灰狼森林（下）':'灰狼森林（下）',
+ '灰狼森林（上）':'灰狼森林',
+ '灰狼森林（下）':'灰狼森林',
  '艾音贝赫矿山3层':'艾音贝赫矿山',
  '古代奥丁神殿':'古代奥丁神殿',
  '毁葛深渊湖水 地下洞穴4层':'毁葛深渊湖水',
@@ -3437,8 +3437,26 @@ const ILLU_NOTE={};
 
   function fmt(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,','); }
 
+  const PICKKEY='ro_plan_pick_sort_v1';
+  let pickSort='def';
+  try{ pickSort=localStorage.getItem(PICKKEY)||'def'; }catch(e){ pickSort='def'; }
+  if(['def','per-desc','per-asc'].indexOf(pickSort)<0) pickSort='def';
+  function sortPick(list){
+    const a=list.slice();
+    if(pickSort==='def') return a.sort(function(x,y){ return x.tier-y.tier; });
+    const dir=pickSort==='per-desc'?-1:1;
+    return a.sort(function(x,y){
+      const px=(x.per==null||isNaN(x.per))?null:x.per;
+      const py=(y.per==null||isNaN(y.per))?null:y.per;
+      if(px===null&&py===null) return x.tier-y.tier;
+      if(px===null) return 1;
+      if(py===null) return -1;
+      return (px-py)*dir || x.tier-y.tier;
+    });
+  }
+
   function pickHtml(src,title){
-    const arr=ITEMS.filter(function(it){return it.src===src;}).sort(function(a,b){return a.tier-b.tier;});
+    const arr=sortPick(ITEMS.filter(function(it){return it.src===src;}));
     let h='<div class="pickcol"><h3><span>'+title+'</span><span class="pkall" data-all="'+src+'">全选 / 取消</span></h3>';
     let last=null;
     arr.forEach(function(it){
@@ -3461,7 +3479,10 @@ const ILLU_NOTE={};
 
   bar.innerHTML='<div class="crdtools" style="margin:0 0 12px">'
     +'<div class="crdstat" id="planStat"></div>'
-    +'<button type="button" class="bldclr" id="planClear" style="margin-left:auto" title="同时清空勾选与已完成标记">清空已选 / 已完成</button>'
+    +'<button type="button" class="bldclr'+(pickSort!=='def'?' on':'')+'" id="pickSortBtn" style="margin-left:auto" title="待选任务排序：点击切换 按档位 → 单位经验高→低 → 单位经验低→高">'
+    +(pickSort==='per-desc'?'待选：单位经验 高→低 ↓':pickSort==='per-asc'?'待选：单位经验 低→高 ↑':'待选：按档位排序')
+    +'</button>'
+    +'<button type="button" class="bldclr" id="planClear" title="同时清空勾选与已完成标记">清空已选 / 已完成</button>'
     +'</div>';
 
   const st=document.getElementById('planStat');
@@ -3470,10 +3491,24 @@ const ILLU_NOTE={};
   const SORTKEY='ro_plan_sort_v1';
   let outSort='def';
   try{ outSort=localStorage.getItem(SORTKEY)||'def'; }catch(e){ outSort='def'; }
-  if(['def','per-desc','per-asc'].indexOf(outSort)<0) outSort='def';
+  if(['def','per-desc','per-asc','map-exp'].indexOf(outSort)<0) outSort='def';
   function sortRows(list){
     const a=list.slice();
     if(outSort==='def') return a;
+    if(outSort==='map-exp'){
+      const mt={};
+      a.forEach(function(r){
+        const m=r.map||'其他';
+        if(!mt[m]) mt[m]={exp:0,min:99};
+        mt[m].exp+=r.exp;
+        if(r.tier<mt[m].min) mt[m].min=r.tier;
+      });
+      return a.sort(function(x,y){
+        const mx=x.map||'其他', my=y.map||'其他';
+        if(mx!==my) return (mt[my].exp-mt[mx].exp) || (mt[mx].min-mt[my].min) || mx.localeCompare(my,'zh');
+        return (y.exp-x.exp) || ((y.per||0)-(x.per||0)) || (x.tier-y.tier);
+      });
+    }
     const dir=outSort==='per-desc'?-1:1;
     return a.sort(function(x,y){
       const px=(x.per==null||isNaN(x.per))?null:x.per;
@@ -3522,10 +3557,11 @@ const ILLU_NOTE={};
       +maps.map(function(m){ return '<option value="'+m+'"'+(m===outMap?' selected':'')+'>'+m+'（'+mc[m]+'）</option>'; }).join('')
       +'</select>'
       +(outMap!=='all'?'<button type="button" class="bldclr" id="planMapReset" style="margin-left:4px">显示全部</button>':'')
-      +'<button type="button" class="bldclr'+(outSort!=='def'?' on':'')+'" id="planSortBtn" style="margin-left:12px" title="点击切换：单位经验从高到低 → 从低到高 → 按档位">'
+      +'<button type="button" class="bldclr'+((outSort==='per-desc'||outSort==='per-asc')?' on':'')+'" id="planSortBtn" style="margin-left:12px" title="点击切换：单位经验从高到低 → 从低到高 → 按档位">'
       +(outSort==='per-desc'?'单位经验：高 → 低 ↓':outSort==='per-asc'?'单位经验：低 → 高 ↑':'按单位经验排序')
       +'</button>'
-      +'<span class="pf-tip">按主地图标签过滤总览，可按单位经验排序，统计随筛选变化</span></div>';
+      +'<button type="button" class="bldclr'+(outSort==='map-exp'?' on':'')+'" id="planMapExpBtn" style="margin-left:4px" title="地图按经验合计从高到低，同地图内任务按经验从高到低">按地图 + 经验合计</button>'
+      +'<span class="pf-tip">按主地图标签过滤总览，可按单位经验或地图经验合计排序，统计随筛选变化</span></div>';
 
     h+='<div class="tblwrap"><table class="mt"><thead><tr>'
       +'<th style="width:52px;background:#f7fafd">#</th>'
@@ -3537,8 +3573,19 @@ const ILLU_NOTE={};
       +'<th style="width:84px;background:#f7fafd;text-align:center">单位经验</th>'
       +'<th style="width:84px;background:#f7fafd;text-align:center">已完成</th>'
       +'</tr></thead><tbody>';
+    let lastGrp=null;
     rows.forEach(function(r,i){
       const dn=!!doneSet[r.k];
+      if(outSort==='map-exp'){
+        const gm=r.map||'其他';
+        if(gm!==lastGrp){
+          lastGrp=gm;
+          const grp=rows.filter(function(x){return (x.map||'其他')===gm;});
+          const gexp=grp.reduce(function(s,x){return s+(x.exp||0);},0);
+          const gk=grp.reduce(function(s,x){return s+(x.kills||0);},0);
+          h+='<tr class="mapgrp"><td colspan="8"><span class="mtag">'+gm+'</span>共 '+grp.length+' 项 · 击杀 '+gk+' 只 · Base 合计 <b>'+fmt(gexp)+'</b></td></tr>';
+        }
+      }
       h+='<tr data-k="'+r.k+'"'+(dn?' class="pdonetr"':'')+'><td class="lv">'+(i+1)+'</td><td class="lv">'+r.tier+'</td>'
         +'<td class="rmk" style="white-space:nowrap">'+(r.src==='eden'?'乐园看板':'幻影调查团')+'</td>'
         +'<td class="route">'+(r.map?'<span class="mtag">'+r.map+'</span> ':'')+r.name+'</td>'
@@ -3561,34 +3608,46 @@ const ILLU_NOTE={};
     const lb=row.querySelector('.pk'); if(lb) lb.className='pk'+(on?' on':'')+(dn?' done':'');
   }
 
-  box.querySelectorAll('.pkchk').forEach(function(cb){
-    cb.addEventListener('change',function(){
-      const k=cb.dataset.k;
-      if(cb.checked){ selSet[k]=1; } else { delete selSet[k]; }
-      paintRow(k); save(); drawOut();
-    });
-  });
-  box.querySelectorAll('.pkdchk').forEach(function(cb){
-    cb.addEventListener('change',function(){
-      const k=cb.dataset.d;
-      if(cb.checked){ doneSet[k]=1; } else { delete doneSet[k]; }
-      paintRow(k); save(); drawOut();
-    });
-  });
-
-  box.querySelectorAll('.pkall').forEach(function(a){
-    a.addEventListener('click',function(){
-      const src=a.dataset.all;
-      const list=ITEMS.filter(function(it){return it.src===src;});
-      const allOn=list.every(function(it){return selSet[it.k];});
-      list.forEach(function(it){
-        const cb=box.querySelector('.pkchk[data-k="'+it.k+'"]');
-        if(allOn){ delete selSet[it.k]; } else { selSet[it.k]=1; }
-        if(cb) cb.checked=!allOn;
-        paintRow(it.k);
+  function bindPick(){
+    box.querySelectorAll('.pkchk').forEach(function(cb){
+      cb.addEventListener('change',function(){
+        const k=cb.dataset.k;
+        if(cb.checked){ selSet[k]=1; } else { delete selSet[k]; }
+        paintRow(k); save(); drawOut();
       });
-      save(); drawOut();
     });
+    box.querySelectorAll('.pkdchk').forEach(function(cb){
+      cb.addEventListener('change',function(){
+        const k=cb.dataset.d;
+        if(cb.checked){ doneSet[k]=1; } else { delete doneSet[k]; }
+        paintRow(k); save(); drawOut();
+      });
+    });
+
+    box.querySelectorAll('.pkall').forEach(function(a){
+      a.addEventListener('click',function(){
+        const src=a.dataset.all;
+        const list=ITEMS.filter(function(it){return it.src===src;});
+        const allOn=list.every(function(it){return selSet[it.k];});
+        list.forEach(function(it){
+          const cb=box.querySelector('.pkchk[data-k="'+it.k+'"]');
+          if(allOn){ delete selSet[it.k]; } else { selSet[it.k]=1; }
+          if(cb) cb.checked=!allOn;
+          paintRow(it.k);
+        });
+        save(); drawOut();
+      });
+    });
+  }
+  bindPick();
+
+  document.getElementById('pickSortBtn').addEventListener('click',function(){
+    pickSort=pickSort==='def'?'per-desc':pickSort==='per-desc'?'per-asc':'def';
+    try{ localStorage.setItem(PICKKEY,pickSort); }catch(e){}
+    this.className='bldclr'+(pickSort!=='def'?' on':'');
+    this.textContent=pickSort==='per-desc'?'待选：单位经验 高→低 ↓':pickSort==='per-asc'?'待选：单位经验 低→高 ↑':'待选：按档位排序';
+    box.innerHTML=pickHtml('eden','乐园看板（130~190）')+pickHtml('illu','幻影调查团（100~180）');
+    bindPick();
   });
 
   document.getElementById('planClear').addEventListener('click',function(){
@@ -3604,7 +3663,13 @@ const ILLU_NOTE={};
     if(e.target&&e.target.id==='planMapReset'){ outMap='all'; drawOut(); }
     var b=e.target&&e.target.closest?e.target.closest('#planSortBtn'):null;
     if(b){
-      outSort=outSort==='def'?'per-desc':outSort==='per-desc'?'per-asc':'def';
+      outSort=outSort==='per-desc'?'per-asc':outSort==='per-asc'?'def':'per-desc';
+      try{ localStorage.setItem(SORTKEY,outSort); }catch(err){}
+      drawOut();
+    }
+    var mb=e.target&&e.target.closest?e.target.closest('#planMapExpBtn'):null;
+    if(mb){
+      outSort=outSort==='map-exp'?'def':'map-exp';
       try{ localStorage.setItem(SORTKEY,outSort); }catch(err){}
       drawOut();
     }
