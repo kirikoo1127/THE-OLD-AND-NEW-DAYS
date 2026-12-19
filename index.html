@@ -804,6 +804,7 @@ table.mt tr.mapgrp td{background:#f4f6f9;padding:6px 10px;font-size:12px;color:#
     <button type="button" data-m="eden">乐园看板</button>
     <button type="button" data-m="illus">幻影调查团</button>
     <button type="button" data-m="plan">任务编排</button>
+    <button type="button" data-m="daily">180+大日常</button>
     <button type="button" data-m="dungeon">副本</button>
   </div>
 </div>
@@ -859,6 +860,7 @@ table.mt tr.mapgrp td{background:#f4f6f9;padding:6px 10px;font-size:12px;color:#
       <div class="gcard" data-go="#/ro/eden"><b>乐园看板</b><div class="gsub only">130–190 级看板任务点位与走法，按等级筛</div></div>
       <div class="gcard" data-go="#/ro/illus"><b>幻影调查团</b><div class="gsub only">100–180 级各幻影图调查任务：经验、NPC 点位与走法</div></div>
       <div class="gcard" data-go="#/ro/plan"><b>任务编排</b><div class="gsub only">勾今天要做的乐园看板 / 幻影调查团任务，汇总去哪、打什么</div></div>
+      <div class="gcard" data-go="#/ro/daily"><b>180+大日常</b><div class="gsub only">180 级以上地区大日常任务：NPC 点位与每日内容</div></div>
       <div class="gcard" data-go="#/ro/dungeon"><b>副本</b><div class="gsub only">人数、CD、掉落与机制要点（待建）</div></div>
     </div>
   </div>
@@ -935,6 +937,14 @@ table.mt tr.mapgrp td{background:#f4f6f9;padding:6px 10px;font-size:12px;color:#
 
     <h2 class="sec2">今日总览</h2>
     <div id="planOut"></div>
+  </div>
+</div>
+
+<div id="v-daily" class="page">
+  <div class="wrap2">
+    <h1>180+ 大日常 <span class="badge g">地区日常</span></h1>
+    <p class="sub">180 级以上地区的大日常任务汇总：任务 NPC、位置、每日任务名称与内容。经验值暂未确认的留空，后续补充。</p>
+    <div id="dailyWrap"></div>
   </div>
 </div>
 
@@ -2483,7 +2493,7 @@ route();
 
 <script>
 /* ===== 站点路由 ===== */
-const PAGES={home:'#v-home',ro:'#v-ro',enchant:'#v-enchant',daidai:'#v-daidai',level:'#v-level',status:'#v-status',dungeon:'#v-dungeon',cards:'#v-cards',eden:'#v-eden',illus:'#v-illus',plan:'#v-plan',ef:'#v-ef',yy:'#v-yy'};
+const PAGES={home:'#v-home',ro:'#v-ro',enchant:'#v-enchant',daidai:'#v-daidai',level:'#v-level',status:'#v-status',dungeon:'#v-dungeon',cards:'#v-cards',eden:'#v-eden',illus:'#v-illus',plan:'#v-plan',daily:'#v-daily',ef:'#v-ef',yy:'#v-yy'};
 function parseHash(){
   const h=(location.hash||'#/');
   if(h==='#cmp'||h==='#index') return {g:'ro',m:'enchant'};
@@ -3612,6 +3622,52 @@ const ILLU_NOTE={};
   });
 
   drawOut();
+})();
+/* ===== 180+ 大日常：按地区收录（经验值待补处显示「待补充」） ===== */
+const DAILY=[
+ {
+  id:'einbech',
+  area:'艾音贝赫矿山大日常',
+  tier:'180+',
+  npc:'实习研究员 赛丽',
+  loc:'采矿村落 艾因贝赫（einbech）143, 244',
+  tasks:[
+   {name:'研究新毒瓦斯', desc:'在冒险家处处理「夺命毒雾」和「绝命毒雾」的时候收集数据。', exp:null, jexp:null},
+   {name:'研究特殊矿石魔1', desc:'调查绿色矿石魔和红色矿石魔，控制数量的同时收集研究资料。', exp:null, jexp:null},
+   {name:'研究特殊矿石魔2', desc:'调查白色矿石魔和红色矿石魔，控制数量的同时收集研究资料。', exp:null, jexp:null},
+   {name:'研究深渊矿工魔', desc:'收集深渊矿工魔的数据（深渊会吞掉，别当小猫咪）。', exp:null, jexp:null},
+   {name:'研究矿山虫', desc:'收集统称「矿山虫」的白色三叶铁甲虫和珠宝蜘蛛的数据。', exp:null, jexp:null}
+  ]
+ }
+];
+(function(){
+  const box=document.getElementById('dailyWrap');
+  if(!box) return;
+  function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  function expCell(v){ return v==null?'<span style="color:#b9bec6">待补充</span>':esc(v); }
+  let h='';
+  DAILY.forEach(function(d){
+    h+='<div class="card" style="margin-bottom:16px">'
+      +'<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">'
+      +'<h2 class="sec2" style="margin:0">'+esc(d.area)+'</h2><span class="badge a">'+esc(d.tier)+'</span></div>'
+      +'<div class="note" style="margin:10px 0 12px"><b>任务 NPC：</b>'+esc(d.npc)+'　·　<b>位置：</b>'+esc(d.loc)+'</div>'
+      +'<div class="tblwrap"><table class="mt"><thead><tr>'
+      +'<th style="width:52px;background:#f7fafd">#</th>'
+      +'<th style="width:180px;background:#f7fafd">日常任务</th>'
+      +'<th style="background:#f2f8f4">日常内容</th>'
+      +'<th style="width:110px;background:#f7fafd;text-align:center">Exp</th>'
+      +'<th style="width:110px;background:#f7fafd;text-align:center">Jexp</th>'
+      +'</tr></thead><tbody>';
+    d.tasks.forEach(function(t,i){
+      h+='<tr><td class="lv">'+(i+1)+'</td>'
+        +'<td class="route" style="font-weight:600">'+esc(t.name)+'</td>'
+        +'<td class="mob">'+esc(t.desc)+'</td>'
+        +'<td class="rmk" style="text-align:center">'+expCell(t.exp)+'</td>'
+        +'<td class="rmk" style="text-align:center">'+expCell(t.jexp)+'</td></tr>';
+    });
+    h+='</tbody></table></div></div>';
+  });
+  box.innerHTML=h;
 })();
 /* ===== 配装预览（并入卡片库页）=====
    上方：BaseLv / 四主属性 + 十槽选卡（每槽独立精炼档）+ 实时汇总
