@@ -3631,6 +3631,7 @@ const DAILY=[
   tier:'180+',
   npc:'实习研究员 赛丽',
   loc:'采矿村落 艾因贝赫（einbech）143, 244',
+  navi:'/navi einbech 143/244',
   tasks:[
    {name:'研究新毒瓦斯', desc:'在冒险家处处理「夺命毒雾」和「绝命毒雾」的时候收集数据。', exp:null, jexp:null},
    {name:'研究特殊矿石魔1', desc:'调查绿色矿石魔和红色矿石魔，控制数量的同时收集研究资料。', exp:null, jexp:null},
@@ -3650,7 +3651,9 @@ const DAILY=[
     h+='<div class="card" style="margin-bottom:16px">'
       +'<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">'
       +'<h2 class="sec2" style="margin:0">'+esc(d.area)+'</h2><span class="badge a">'+esc(d.tier)+'</span></div>'
-      +'<div class="note" style="margin:10px 0 12px"><b>任务 NPC：</b>'+esc(d.npc)+'　·　<b>位置：</b>'+esc(d.loc)+'</div>'
+      +'<div class="note" style="margin:10px 0 12px"><b>任务 NPC：</b>'+esc(d.npc)+'　·　<b>位置：</b>'+esc(d.loc)
+      +(d.navi?'　·　<b>直接导航指令：</b><span style="font-family:Consolas,Menlo,monospace;background:#f2f3f5;border:1px solid #e4e7ec;border-radius:3px;padding:1px 6px;color:#1c2026">'+esc(d.navi)+'</span>':'')
+      +'</div>'
       +'<div class="tblwrap"><table class="mt"><thead><tr>'
       +'<th style="width:52px;background:#f7fafd">#</th>'
       +'<th style="width:180px;background:#f7fafd">日常任务</th>'
