@@ -1015,7 +1015,7 @@ table.mt tr.mapgrp td{background:#f4f6f9;padding:6px 10px;font-size:12px;color:#
     <h1>任务编排 <span class="badge g">乐园看板 + 幻影调查团 + 大日常</span></h1>
     <p class="sub">把今天要做的乐园看板、幻影调查团和 180+ 大日常任务勾上，下面会汇总出要去的地点、要打的怪和合计经验。</p>
 
-    <div class="note"><b>用法：</b>左栏乐园看板（数据已齐的条目才会出现在这里），中栏幻影调查团，右栏 180+ 大日常（艾音贝赫矿山 / 达纳托斯塔）；勾完看下面「今日总览」。每条右边另有「已完成」勾选：做完的打勾后整条灰显，总览表里对应行也一并变灰；总览表最后一列同样有「已完成」勾选，上下两边实时同步；勾选与已完成标记都记在本机浏览器里，下次打开还在，换设备或清缓存后需重勾。</div>
+    <div class="note"><b>用法：</b>左栏乐园看板（数据已齐的条目才会出现在这里），中栏幻影调查团，右栏 180+ 大日常（艾音贝赫矿山 / 达纳托斯塔 / 海底上层）；勾完看下面「今日总览」。每条右边另有「已完成」勾选：做完的打勾后整条灰显，总览表里对应行也一并变灰；总览表最后一列同样有「已完成」勾选，上下两边实时同步；勾选与已完成标记都记在本机浏览器里，下次打开还在，换设备或清缓存后需重勾。</div>
 
     <div id="planBar"></div>
     <div id="planPick"></div>
@@ -3553,6 +3553,22 @@ const DAILY=[
    {name:'11层的魔物', desc:'在达纳托斯塔11层处理体谅堕天使、幸福堕天使各15个就可以了。如果带来10个憎恨的碎片可获得额外奖励。', exp:null, jexp:null},
    {name:'12层的魔物', desc:'在达纳托斯12层处理达纳托斯的愤怒、达纳托斯的恐惧各10个就可以了。如果带来10个苦恼的碎片可获得额外奖励。', exp:null, jexp:null}
   ]
+ },
+ {
+  id:'sea_upper',
+  area:'海底上层大日常',
+  tier:'180+',
+  lv:180,
+  map:'海底上层',
+  kills:60,
+  planWhat:'深海异变鱼×10、深海剑鱼×10、深海大脚龙虾×10；深海赛杜拉×15、深海海神×15',
+  npc:'凯纳',
+  loc:'iz_d05_i 138, 186',
+  navi:'/navi iz_d05_i 138/186',
+  tasks:[
+   {name:'深海异变鱼、深海剑鱼、深海大脚龙虾', desc:'深海异变鱼、深海剑鱼、深海大脚龙虾各击杀10个。', exp:null, jexp:null},
+   {name:'深海赛杜拉、深海海神', desc:'深海赛杜拉和深海海神各击杀15个。', exp:null, jexp:null}
+  ]
  }
 ];
 (function(){
@@ -3670,7 +3686,7 @@ const DAILY=[
   }
 
   box.className='pickwrap';
-  box.innerHTML=pickHtml('eden','乐园看板（130~190）')+pickHtml('illu','幻影调查团（100~180）')+pickHtml('daily','180+ 大日常（2）');
+  box.innerHTML=pickHtml('eden','乐园看板（130~190）')+pickHtml('illu','幻影调查团（100~180）')+pickHtml('daily','180+ 大日常（'+DAILY.length+'）');
 
   bar.innerHTML='<div class="crdtools" style="margin:0 0 12px">'
     +'<div class="crdstat" id="planStat"></div>'
@@ -3844,7 +3860,7 @@ const DAILY=[
     try{ localStorage.setItem(PICKKEY,pickSort); }catch(e){}
     this.className='bldclr'+(pickSort!=='def'?' on':'');
     this.textContent=pickSort==='per-desc'?'待选：单位经验 高→低 ↓':pickSort==='per-asc'?'待选：单位经验 低→高 ↑':'待选：按档位排序';
-    box.innerHTML=pickHtml('eden','乐园看板（130~190）')+pickHtml('illu','幻影调查团（100~180）')+pickHtml('daily','180+ 大日常（2）');
+    box.innerHTML=pickHtml('eden','乐园看板（130~190）')+pickHtml('illu','幻影调查团（100~180）')+pickHtml('daily','180+ 大日常（'+DAILY.length+'）');
     bindPick();
   });
 
