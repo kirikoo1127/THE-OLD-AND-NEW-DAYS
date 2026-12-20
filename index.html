@@ -800,6 +800,14 @@ table.mt tr.mapgrp td{background:#f4f6f9;padding:6px 10px;font-size:12px;color:#
 .g-det summary b{color:#1c7a52}
 .g-det:last-child{margin-bottom:0}
 .g-slots{margin-top:4px}
+.g-duo{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:9px}
+.g-item{min-width:0;border:1px solid #eef0f3;border-radius:5px;padding:8px 9px;background:#fcfdfe}
+.g-item-h{display:flex;align-items:center;gap:6px;margin-bottom:6px;font-size:12.5px;color:#1c2026}
+.g-item-h b{word-break:break-word}
+.g-tag{display:inline-block;font-size:10px;line-height:16px;padding:0 5px;border-radius:3px;font-weight:700;flex:0 0 auto}
+.g-tag.p{color:#9a5b1a;background:#fdf4e3;border:1px solid #efd9b4}
+.g-tag.m{color:#2d5f9a;background:#edf5fd;border:1px solid #cddff2}
+.g-item .g-desc{margin-bottom:0}
 .gm-wrap{max-height:380px;overflow:auto;border-top:1px solid #eef0f3}
 .gm-grp{border-bottom:1px solid #eef0f3}
 .gm-grp:last-child{border-bottom:0}
@@ -812,6 +820,7 @@ table.mt tr.mapgrp td{background:#f4f6f9;padding:6px 10px;font-size:12px;color:#
 .gm-e{flex:1;min-width:0;color:#5f6771;word-break:break-word}
 @media (max-width:520px){
  .g-grid{grid-template-columns:1fr}
+ .g-duo{grid-template-columns:1fr}
  .gcard2{padding:12px 13px}
  .gm-n{flex-basis:96px}
 }
@@ -3943,34 +3952,74 @@ const GEAR_DATA = {"auto":{"version":"EP17.2","title":"全自动(印记)装备",
     return h;
   }
 
+  const SNOW_PAIRS=[
+    {pos:'盔甲', p:'雪花铠甲', m:'雪花外袍'},
+    {pos:'鞋子', p:'雪花战靴', m:'雪花长靴'},
+    {pos:'披肩', p:'雪花斗篷', m:'雪花围巾'},
+    {pos:'饰品(右)', p:'雪花坠子', m:'雪花项链'},
+    {pos:'饰品(左)', p:'雪花戒指', m:'雪花耳环'}
+  ];
+
   function snowHtml(){
     const d=GEAR_DATA.snow;
+    const byName={};
+    d.items.forEach(function(it){ byName[it.name]=it; });
+    const stoneKey=function(st){ return (st.id||'')+'|'+st.n+'|'+st.e; };
+    const uniqStones=function(it, sl){
+      const seen={};
+      return (it && it.slots && it.slots[sl] ? it.slots[sl] : []).filter(function(st){
+        const k=stoneKey(st);
+        if(seen[k]) return false;
+        seen[k]=1;
+        return true;
+      });
+    };
     let h='';
-    h+='<div class="g-note"><b>EP19 雪花之地 · 雪花防具</b>：10 件 Lv210、1 卡槽（6 防具 + 4 饰品），每件有 <b>第4 / 第3 / 第2 共3个附魔孔</b>，使用「冰花魔石」（共100种）。<br>'+
+    h+='<div class="g-note"><b>EP19 雪花之地 · 雪花防具（物理/魔法整合）</b>：10 件 Lv210、1 卡槽（5 个部位 × 物理/魔法各 1 件），每件有 <b>第4 / 第3 / 第2 共3个附魔孔</b>，使用「冰花魔石」（共100种）。<br>'+
+       '<b>同部位的物理版与魔法版共用同一套魔石池</b>，所以下面合并为 <b>5 个部位</b>展示，每套魔石池只列一次。来源资料里只有 2 颗魔石标为物理版独占：<b>飞刃爆裂</b>（铠甲第2栏）、<b>L DEX</b>（战靴第2栏），已在列表中标注「仅物理」；来源中重复的条目已去重。<br>'+
        '每个孔位能吃哪些魔石由道具说明「可附魔装备」硬限定，并非所有魔石都能上所有部位；每颗魔石效果固定，随装备 <b>+7 / +9 / +11</b> 解锁追加档。<br>'+
        '获取：NPC 贝俊德（icas_in 185/63）可进行「冰花魔石萃取 / 冰花魔力提炼」。外服资料参考：35 片雪花花叶随机换 1 颗冰花魔石、3 颗冰花魔石随机换 1 颗；附魔为 100% 成功且不可重置（国服公告未写明细则，以游戏内 NPC 界面为准）。</div>';
     h+='<div class="g-grid">';
-    d.items.forEach(function(it){
-      const tot=it.slots['4'].length+it.slots['3'].length+it.slots['2'].length;
+    SNOW_PAIRS.forEach(function(pair){
+      const pIt=byName[pair.p], mIt=byName[pair.m];
+      const arrs={}, onlyPhys={}, totalBySlot={};
+      ['4','3','2'].forEach(function(sl){
+        const pArr=uniqStones(pIt, sl);
+        const mArr=uniqStones(mIt, sl);
+        const mKeys={}, pKeys={};
+        mArr.forEach(function(st){ mKeys[stoneKey(st)]=1; });
+        pArr.forEach(function(st){ pKeys[stoneKey(st)]=1; });
+        const arr=pArr.slice();
+        mArr.forEach(function(st){ if(!pKeys[stoneKey(st)]) arr.push(st); });
+        arrs[sl]=arr;
+        onlyPhys[sl]=arr.filter(function(st){ return !mKeys[stoneKey(st)]; }).length;
+        totalBySlot[sl]=arr.length;
+      });
       let det='';
       ['4','3','2'].forEach(function(sl){
-        const arr=it.slots[sl];
-        det+='<details class="g-det g-slot"><summary>第'+sl+'栏 · <b>'+arr.length+'种</b>冰花魔石</summary><div class="gm-wrap">';
+        const arr=arrs[sl];
+        const extra=onlyPhys[sl] ? '，其中 '+onlyPhys[sl]+' 种仅物理' : '';
+        det+='<details class="g-det g-slot"><summary>第'+sl+'栏 · <b>'+arr.length+'种</b>冰花魔石'+extra+'</summary><div class="gm-wrap">';
         arr.forEach(function(st){
-          det+='<div class="gm-row"><div class="gm-n">'+esc(st.n)+'</div><div class="gm-e">'+esc(st.e)+'</div></div>';
+          const only=!uniqStones(mIt, sl).some(function(x){ return stoneKey(x)===stoneKey(st); });
+          det+='<div class="gm-row"><div class="gm-n">'+esc(st.n)+(only?'<em>仅物理</em>':'')+'</div><div class="gm-e">'+esc(st.e)+'</div></div>';
         });
         det+='</div></details>';
       });
+      const tot=totalBySlot['4']+totalBySlot['3']+totalBySlot['2'];
       h+='<article class="gcard2">'+
-        '<div class="g-hd"><b>'+esc(it.name)+'</b><span class="badge g">'+esc(it.pos)+'</span></div>'+
-        '<div class="g-meta"><span>Lv.'+esc(it.level)+'</span><span>卡槽 '+esc(it.slot)+'</span><span>重量 '+esc(it.weight)+'</span><span>防御 '+esc(it.def)+'</span></div>'+
-        '<div class="g-desc">'+esc(it.desc)+'</div>'+
-        '<div class="g-pools"><span>孔位魔石</span><b>4栏 '+it.slots['4'].length+' · 3栏 '+it.slots['3'].length+' · 2栏 '+it.slots['2'].length+'（共'+tot+'种）</b></div>'+
+        '<div class="g-hd"><b>'+esc(pair.pos)+'</b><span class="badge g">物理 / 魔法</span></div>'+
+        '<div class="g-meta"><span>Lv.'+esc(pIt.level)+'</span><span>卡槽 '+esc(pIt.slot)+'</span><span>重量 '+esc(pIt.weight)+'</span><span>防御 '+esc(pIt.def)+'</span><span>两版共用魔石池</span></div>'+
+        '<div class="g-duo">'+
+          '<div class="g-item"><div class="g-item-h"><span class="g-tag p">物理</span><b>'+esc(pIt.name)+'</b></div><div class="g-desc">'+esc(pIt.desc)+'</div></div>'+
+          '<div class="g-item"><div class="g-item-h"><span class="g-tag m">魔法</span><b>'+esc(mIt.name)+'</b></div><div class="g-desc">'+esc(mIt.desc)+'</div></div>'+
+        '</div>'+
+        '<div class="g-pools"><span>孔位魔石（物理/魔法共用）</span><b>4栏 '+totalBySlot['4']+' · 3栏 '+totalBySlot['3']+' · 2栏 '+totalBySlot['2']+'（去重后共'+tot+'种）</b></div>'+
         '<div class="g-slots">'+det+'</div>'+
       '</article>';
     });
     h+='</div>';
-    h+='<p class="src">来源：国服资料站道具说明（雪花防具 10 件、冰花魔石 100 种），逐条按「[可附魔装备]」中的部位与栏位归类。</p>';
+    h+='<p class="src">来源：国服资料站道具说明（雪花防具 10 件、冰花魔石 100 种），逐条按「[可附魔装备]」中的部位与栏位归类；同部位物理/魔法共用池已合并去重，2 颗仅物理条目保留标记。</p>';
     return h;
   }
 
