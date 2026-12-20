@@ -885,6 +885,22 @@ table.mt tr.mapgrp td{background:#f4f6f9;padding:6px 10px;font-size:12px;color:#
  .q-step{gap:8px}
  .q-num{flex-basis:24px;height:24px;line-height:24px;font-size:11.5px}
 }
+/* ===== 自用资料留档 ===== */
+.arch-back{display:inline-block;font-size:12.5px;color:#5f6771;cursor:pointer;margin:-4px 0 10px}
+.arch-back:hover{color:#1c7a52}
+.arch-tbl td:nth-child(2){font-weight:700;color:#1c2026}
+.arch-tbl td:first-child{color:#7d848d;white-space:nowrap}
+.arch-tbl td:last-child{color:#5f6771;font-size:12.5px}
+.arch-list{margin:6px 0 0;padding:0 0 0 18px;font-size:13px;color:#343c47;line-height:1.85}
+.arch-list b{color:#1c2026}
+.arch-sub{margin:20px 0 10px;font-size:14px;color:#425263}
+.arch-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px;margin:10px 0}
+.arch-box{background:#fff;border:1px solid var(--line);border-radius:6px;padding:13px 16px 14px}
+.arch-box h3{margin:0 0 5px;font-size:14px;color:#1c2026}
+.arch-box .arch-list{padding-left:17px;font-size:12.5px;line-height:1.8}
+@media (max-width:520px){
+ .arch-tbl td:first-child{white-space:normal}
+}
 </style>
 </head>
 <body>
@@ -895,6 +911,7 @@ table.mt tr.mapgrp td{background:#f4f6f9;padding:6px 10px;font-size:12px;color:#
     <div class="sgames" id="gameNav">
       <button type="button" data-g="home">首页</button>
       <button type="button" data-g="ro">仙境传说</button>
+      <button type="button" data-g="archive">自用资料留档</button>
       <button type="button" data-g="ef">终末地</button>
       <button type="button" data-g="yy">燕云十六声</button>
     </div>
@@ -976,6 +993,138 @@ table.mt tr.mapgrp td{background:#f4f6f9;padding:6px 10px;font-size:12px;color:#
       <div class="gcard" data-go="#/ro/daily"><b>180+大日常</b><div class="gsub only">180 级以上地区大日常任务：NPC 点位与每日内容</div></div>
       <div class="gcard" data-go="#/ro/dungeon"><b>副本</b><div class="gsub only">人数、CD、掉落与机制要点（待建）</div></div>
     </div>
+  </div>
+</div>
+
+<div id="v-archive" class="page">
+  <div class="wrap2">
+    <h1>自用资料留档 <span class="badge g">个人配置</span></h1>
+    <p class="sub">自己的配装、采购与参数笔记，和公共攻略分开存。装备名按官方资料校正，简称保留方便检索。</p>
+    <div class="grid-k">
+      <div class="gcard" data-go="#/archive/magegear"><b>梦幻法师装备配置</b><div class="gsub only">普通 / 中档 / 高档 + 善恶系列 + 后备散件；含官方准确名对照与待核项 · 2026-12-20</div></div>
+    </div>
+  </div>
+</div>
+
+<div id="v-magegear" class="page">
+  <div class="wrap2">
+    <div class="arch-back" data-go="#/archive">← 自用资料留档</div>
+    <h1>梦幻法师装备配置笔记 <span class="badge g">2026-12-20 校名</span></h1>
+    <p class="sub">来源：2026-12-19 口述清单。简称保留原文，官方全名按国服/台服公告、国服资料站、RO小册子校正。</p>
+
+    <div class="note warn">
+      <b>最容易买错的：</b>
+      <ul class="arch-list">
+        <li><b>忏悔魔咒</b>不是单件：头是 <b>忏悔魔咒冠冕[1]</b>，梦幻法师武器是 <b>忏悔觉醒魔杖[2]</b>（双手杖，不是权杖/法杖）。</li>
+        <li><b>堕落的神吟大神官卡</b>官方卡名是 <b>堕落的大神官卡片</b>，搭配 <b>堕落的神吟魔靴[1]</b>；卡片不能精炼，+13 指靴子。</li>
+        <li>不是“恶魔展翼”，国服公告原名是 <b>魔鬼展翅双手杖</b>。</li>
+        <li><b>天衣无缝风暴影子</b>、<b>影子真魔力矿石</b>都是 4 件套，不是单件。</li>
+        <li><b>冰晶魔杖</b>是双手，<b>冰晶法杖</b>才是单手；<b>黯淡冰晶魔杖</b>双手，<b>黯淡冰晶法杖</b>单手。高档带 <b>吞神魔盾-暗噬-LT</b>，带盾时武器应选单手「黯淡冰晶法杖」。</li>
+      </ul>
+    </div>
+
+    <h2 class="sec2">中档（1–3 万元）核心件</h2>
+    <div class="tblwrap"><table class="mt arch-tbl">
+      <thead><tr><th>笔记原写法</th><th>官方准确名称</th><th>备注</th></tr></thead>
+      <tbody>
+        <tr><td>13 忏悔魔咒</td><td>忏悔魔咒冠冕[1]</td><td>头；与忏悔觉醒魔杖成套</td></tr>
+        <tr><td>柯耳套</td><td>柯杜威之耳 + 神木嫩叶</td><td>头中 + 头下</td></tr>
+        <tr><td>13A 朱比特</td><td>朱比特轻甲-LT[1]</td><td>铠甲</td></tr>
+        <tr><td>11A 奥林匹斯之翼 LT</td><td>奥林匹斯之翼-LT[1]</td><td>披肩</td></tr>
+        <tr><td>11A 死灵靴</td><td>死灵符文战靴[1]</td><td>台服官方名；国服简中写法待游戏内确认</td></tr>
+        <tr><td>奥林匹斯坠子</td><td>奥林匹斯坠子</td><td>国服官方活动原名，无 -LT 后缀</td></tr>
+        <tr><td>狄克推多指环</td><td>狄克推多指环[1]</td><td>别与「狄克推多项链[1]」混淆</td></tr>
+        <tr><td>12 冰晶武器</td><td>冰晶法杖（单手） / 冰晶魔杖（双手）</td><td>按是否带盾选</td></tr>
+        <tr><td>13A 忏悔觉醒武器</td><td>忏悔觉醒魔杖[2]</td><td>梦幻法师双手杖</td></tr>
+        <tr><td>大主教石 / 大法师石</td><td>大主教石 / 大法师石</td><td>时装附魔石，按部位区分</td></tr>
+        <tr><td>天衣无缝风暴影子</td><td>影子天衣无缝风暴铠甲 / 战靴 / 耳环 / 坠子</td><td>4 件套</td></tr>
+        <tr><td>影子真魔力矿石</td><td>影子真魔力矿石铠甲 / 战靴 / 耳环 / 坠子</td><td>4 件套</td></tr>
+        <tr><td>影子杂念堕落手套</td><td>影子杂念堕落手套</td><td>影子手套</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3 class="arch-sub">中档替补</h3>
+    <div class="tblwrap"><table class="mt arch-tbl">
+      <thead><tr><th>笔记原写法</th><th>官方准确名称</th><th>备注</th></tr></thead>
+      <tbody>
+        <tr><td>念动风神 LT</td><td>念动风神斗篷-LT[1]</td><td>披肩</td></tr>
+        <tr><td>堕落的神吟魔靴</td><td>堕落的神吟魔靴[1]</td><td>鞋子</td></tr>
+        <tr><td>纯爱之心 LT</td><td>纯爱之心-LT[1]</td><td>饰品</td></tr>
+        <tr><td>善恶系列武器</td><td>魔鬼展翅双手杖 / 命运双手杖</td><td>国服公告原名</td></tr>
+        <tr><td>善恶系列头饰</td><td>善恶冠冕(梦幻法师)</td><td>头</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2 class="sec2">高档（3–8 万元）</h2>
+    <div class="tblwrap"><table class="mt arch-tbl">
+      <thead><tr><th>笔记原写法</th><th>官方准确名称</th><th>备注</th></tr></thead>
+      <tbody>
+        <tr><td>13 忏悔魔咒</td><td>忏悔魔咒冠冕[1]</td><td>头</td></tr>
+        <tr><td>魔力之星 3 件套 / LT</td><td>魔力之星-LT + 魔力星阵-LT + 魔力星环-LT</td><td>头中 + 头下 + 饰品</td></tr>
+        <tr><td>13A 朱比特</td><td>朱比特轻甲-LT[1]</td><td>铠甲</td></tr>
+        <tr><td>粗暴者龙影铠甲 LT</td><td>粗暴者龙影铠甲-LT</td><td>铠甲</td></tr>
+        <tr><td>+14 黯淡冰晶</td><td>黯淡冰晶法杖（单手） / 黯淡冰晶魔杖（双手）</td><td>清单带盾，应为法杖</td></tr>
+        <tr><td>11A 吞神魔盾-暗噬 LT</td><td>吞神魔盾-暗噬-LT[1]</td><td>盾牌</td></tr>
+        <tr><td>12A 双影镜界</td><td>双影镜界斗篷-LT[1]</td><td>披肩</td></tr>
+        <tr><td>+13 堕落的神吟大神官卡</td><td>堕落的大神官卡片</td><td>卡片不能精炼，+13 指靴子</td></tr>
+        <tr><td>纯爱之心 LT</td><td>纯爱之心-LT[1]</td><td>饰品</td></tr>
+        <tr><td>13A 月之护符 LT</td><td>月之护符-LT[1]</td><td>饰品</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2 class="sec2">普通档与善恶系列</h2>
+    <div class="arch-cols">
+      <div class="arch-box">
+        <h3>普通档（500–3000 元）</h3>
+        <ul class="arch-list">
+          <li><b>雪花一套（魔法向）</b>：雪花外袍 / 雪花长靴 / 雪花围巾 / 雪花项链 / 雪花耳环</li>
+          <li><b>柯耳套</b>：柯杜威之耳 + 神木嫩叶</li>
+          <li><b>武器</b>：冰晶法杖（单手）/ 冰晶魔杖（双手）</li>
+          <li><b>时装石</b>：大主教石 / 大法师石</li>
+          <li><b>影子</b>：商城影子 / 乐园影子</li>
+          <li><b>待核</b>：战死头、提升雪花气息、珍贵雪礼、冰晶吊饰</li>
+          <li><b>目标</b>：灵魂连击 1000 万伤害</li>
+        </ul>
+      </div>
+      <div class="arch-box">
+        <h3>善恶系列</h3>
+        <ul class="arch-list">
+          <li><b>武器</b>：魔鬼展翅双手杖 / 命运双手杖</li>
+          <li><b>防具</b>：善恶冠冕(梦幻法师) / 善恶战靴(梦幻法师)</li>
+        </ul>
+        <h3 style="margin-top:12px">后备散件</h3>
+        <ul class="arch-list">
+          <li>魔鬼恶火斗篷（原版名已确认；LT 后缀按游戏内为准）</li>
+          <li>待核：英雄恩惠斗篷、英雄战靴LT、深渊之耳、幽魅火球、恶火炼狱戒</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2 class="sec2">按部位速查</h2>
+    <div class="tblwrap"><table class="mt arch-tbl">
+      <thead><tr><th>部位</th><th>准确名 / 方案</th><th>关键点</th></tr></thead>
+      <tbody>
+        <tr><td>头上</td><td>忏悔魔咒冠冕[1]</td><td>与忏悔觉醒魔杖成套：S.MATK +10，武器精炼每 +2 冰凌骤雨/深红魔矢 +10%</td></tr>
+        <tr><td>头中</td><td>柯杜威之耳 / 魔力之星-LT</td><td>柯耳套组件；高档三件套之一</td></tr>
+        <tr><td>头下</td><td>神木嫩叶 / 魔力星阵-LT</td><td>柯耳套组件；高档三件套之一</td></tr>
+        <tr><td>衣服</td><td>朱比特轻甲-LT[1] / 粗暴者龙影铠甲-LT</td><td>朱比特配灭绝木乃伊犬卡片：MATK +100、魔法伤害 +15%</td></tr>
+        <tr><td>武器</td><td>忏悔觉醒魔杖[2] / 冰晶法杖 / 冰晶魔杖 / 黯淡冰晶法杖 / 黯淡冰晶魔杖</td><td>单手「法杖」，双手「魔杖」；带盾只能单手</td></tr>
+        <tr><td>盾牌</td><td>吞神魔盾-暗噬-LT[1]</td><td>高档带盾，武器配黯淡冰晶法杖</td></tr>
+        <tr><td>披肩</td><td>奥林匹斯之翼-LT[1] / 双影镜界斗篷-LT[1] / 念动风神斗篷-LT[1] / 魔鬼恶火斗篷</td><td>念动风神斗篷-LT 配闇●超魔导师卡片：念属性魔伤 +30%、全体型对象魔伤 +15%</td></tr>
+        <tr><td>鞋子</td><td>死灵符文战靴[1] / 堕落的神吟魔靴[1]</td><td>堕落的神吟魔靴配堕落的大神官卡片：终极念力 CD -120 秒</td></tr>
+        <tr><td>饰品</td><td>奥林匹斯坠子 / 狄克推多指环[1] / 纯爱之心-LT[1] / 月之护符-LT[1] / 魔力星环-LT</td><td>朱比特轻甲-LT + 狄克推多指环：全体型魔法伤害 +10%，灵魂连击、大地崛起 +10%</td></tr>
+        <tr><td>时装石</td><td>大法师石 / 大主教石</td><td>按部位区分</td></tr>
+        <tr><td>影子</td><td>影子天衣无缝风暴 4 件套 / 影子真魔力矿石 4 件套 / 影子杂念堕落手套</td><td>天衣无缝风暴耳环 + 坠子：MATK +2%；精炼总和 18 以上，无视所有种族魔防 100%</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2 class="sec2">待核清单</h2>
+    <div class="note">
+      以下只核到玩家常用叫法，国服资料站/公告暂未检索到可确认原文，下单前以游戏内搜索或官方公告再核：
+      <b>战死头、提升雪花气息、珍贵雪礼、冰晶吊饰、神秘魔力石帽、天地树的信仰、潘利尔卡、爱丽削宠物蛋、水晶之泪LT、钢铁魔杖LT、活力信念魔杖、灭世魔靴、英雄恩惠斗篷、英雄战靴LT、深渊之耳、幽魅火球、恶火炼狱戒、冻僵术神盾</b>。
+    </div>
+
+    <p class="src">更新时间：2026-12-20。来源：国服公告、rodata.zhaouc.com、RO小册子 dvg、台服官网公告；不确定项已标注待核。</p>
   </div>
 </div>
 
@@ -2633,20 +2782,21 @@ route();
 
 <script>
 /* ===== 站点路由 ===== */
-const PAGES={home:'#v-home',ro:'#v-ro',enchant:'#v-enchant',daidai:'#v-daidai',level:'#v-level',status:'#v-status',dungeon:'#v-dungeon',gear:'#v-gear',quests:'#v-quests',cards:'#v-cards',eden:'#v-eden',illus:'#v-illus',plan:'#v-plan',daily:'#v-daily',ef:'#v-ef',yy:'#v-yy'};
+const PAGES={home:'#v-home',ro:'#v-ro',archive:'#v-archive',magegear:'#v-magegear',enchant:'#v-enchant',daidai:'#v-daidai',level:'#v-level',status:'#v-status',dungeon:'#v-dungeon',gear:'#v-gear',quests:'#v-quests',cards:'#v-cards',eden:'#v-eden',illus:'#v-illus',plan:'#v-plan',daily:'#v-daily',ef:'#v-ef',yy:'#v-yy'};
 function parseHash(){
   const h=(location.hash||'#/');
   if(h==='#cmp'||h==='#index') return {g:'ro',m:'enchant'};
   const p=h.replace(/^#\/?/,'').split('/').filter(Boolean);
   if(!p.length) return {g:'home',m:'home'};
   if(p[0]==='ro') return {g:'ro',m:p[1]||'hub'};
+  if(p[0]==='archive') return {g:'archive',m:p[1]||'hub'};
   if(p[0]==='ef'||p[0]==='yy') return {g:p[0],m:'hub'};
   return {g:'home',m:'home'};
 }
 function renderSite(){
   const {g,m}=parseHash();
-  let key=(g==='ro')?((m&&m!=='hub')?m:'ro'):g;
-  if(!PAGES[key]) key=(g==='ro')?'ro':'home';
+  let key=(g==='ro')?((m&&m!=='hub')?m:'ro'):((g==='archive')?((m&&m!=='hub')?m:'archive'):g);
+  if(!PAGES[key]) key=(g==='ro')?'ro':((g==='archive')?'archive':'home');
   document.body.dataset.game=g; document.body.dataset.mod=(g==='ro'?m||'hub':g);
   Object.keys(PAGES).forEach(k=>{
     const el=document.querySelector(PAGES[k]); if(!el) return;
