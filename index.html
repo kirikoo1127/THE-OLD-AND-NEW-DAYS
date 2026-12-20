@@ -1001,7 +1001,7 @@ table.mt tr.mapgrp td{background:#f4f6f9;padding:6px 10px;font-size:12px;color:#
     <h1>自用资料留档 <span class="badge g">个人配置</span></h1>
     <p class="sub">自己的配装、采购与参数笔记，和公共攻略分开存。装备名按官方资料校正，简称保留方便检索。</p>
     <div class="grid-k">
-      <div class="gcard" data-go="#/archive/magegear"><b>梦幻法师装备配置</b><div class="gsub only">普通 / 中档 / 高档 + 善恶系列 + 后备散件；含官方准确名对照与待核项 · 2026-12-20</div></div>
+      <div class="gcard" data-go="#/archive/magegear"><b>梦幻法师装备配置</b><div class="gsub only">普通 / 中档 / 高档 + 善恶系列 + 后备散件；含官方准确名对照、冰晶武器雪花附魔/材料/精炼 · 2026-12-21</div></div>
     </div>
   </div>
 </div>
@@ -1009,8 +1009,8 @@ table.mt tr.mapgrp td{background:#f4f6f9;padding:6px 10px;font-size:12px;color:#
 <div id="v-magegear" class="page">
   <div class="wrap2">
     <div class="arch-back" data-go="#/archive">← 自用资料留档</div>
-    <h1>梦幻法师装备配置笔记 <span class="badge g">2026-12-20 校名</span></h1>
-    <p class="sub">来源：2026-12-19 口述清单。简称保留原文，官方全名按国服/台服公告、国服资料站、RO小册子校正。</p>
+    <h1>梦幻法师装备配置笔记 <span class="badge g">2026-12-21 补附魔/精炼</span></h1>
+    <p class="sub">来源：2026-12-19 口述清单。简称保留原文，官方全名按国服/台服公告、国服资料站、RO小册子校正；2026-12-21 补冰晶武器雪花附魔机制、材料与精炼。</p>
 
     <div class="note warn">
       <b>最容易买错的：</b>
@@ -1118,13 +1118,67 @@ table.mt tr.mapgrp td{background:#f4f6f9;padding:6px 10px;font-size:12px;color:#
       </tbody>
     </table></div>
 
+    <h2 class="sec2">冰晶武器专项：雪花附魔 · 材料 · 精炼</h2>
+    <div class="note warn">
+      <b>先记住三条：</b>
+      <ul class="arch-list">
+        <li><b>冰晶武器 0 卡片槽</b>，但有 <b>4 个雪花附魔槽</b>；不能插芬泰斯、雷基等卡片。</li>
+        <li>附魔 <b>100% 成功、不花 Zeny</b>，但 <b>选定后不能重置</b>；选错只能换武器重做。</li>
+        <li>三条种族/体型/属性要 <b>+9 才吃满 35%</b>；精炼掉到 +8 会变回 20%。</li>
+      </ul>
+    </div>
+
+    <h3 class="arch-sub">1. 雪花附魔机制</h3>
+    <div class="tblwrap"><table class="mt arch-tbl">
+      <thead><tr><th>槽位</th><th>魔法系可选</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td>第 4 槽</td><td>雪花魔力(MATK)</td><td>+9：MATK+60、MATK+10%、全属性魔伤+25%（15% + 双手杖 10%）；+11 才再给 S.MATK+5</td></tr>
+        <tr><td>第 3 槽</td><td>魔法-种族 / 魔法-体型 / 魔法-属性</td><td>+9 双手杖各 +35%（10% + 精炼+9再 10% + 双手杖 15%）</td></tr>
+        <tr><td>第 2 槽</td><td>魔法-种族 / 魔法-体型 / 魔法-属性</td><td>同上；也可选三转技能附魔</td></tr>
+        <tr><td>第 1 槽</td><td>魔法-种族 / 魔法-体型 / 魔法-属性</td><td>同上；也可选四转技能附魔</td></tr>
+      </tbody>
+    </table></div>
+    <ul class="arch-list">
+      <li>操作 NPC：冰封之城 <b>贝俊德</b>（icas_in 185,63），选 Glacier 武器附魔。</li>
+      <li>顺序：<b>第 4 槽 → 第 3 槽 → 第 2 槽 → 第 1 槽</b>依次开放，不能跳槽；选好选项后确认，成功 100%。</li>
+      <li>推荐整套：<b>雪花魔力(MATK) + 魔法-种族 + 魔法-体型 + 魔法-属性</b>；后三条放 1/2/3 槽，顺序可互换。</li>
+      <li>按乘区粗算：1.35（种族）×1.35（体型）×1.35（属性）×1.25（全属性魔伤）≈ <b>3.08×</b>，外加 MATK+60 与 MATK+10%。</li>
+      <li>对比 +7 坚韧魔杖（双卡+附魔发条）：小/大型目标用冰晶飞刃、深红魔矢约 1.30×1.23×1.28≈2.05×；冰晶总体约高 50%，还多 MATK 加成；坚韧胜在技能后延迟约 -16% 和 2 个卡片槽。</li>
+    </ul>
+
+    <h3 class="arch-sub">2. 附魔材料怎么搞</h3>
+    <div class="tblwrap"><table class="mt arch-tbl">
+      <thead><tr><th>槽位</th><th>附魔</th><th>材料</th></tr></thead>
+      <tbody>
+        <tr><td>第 4 槽</td><td>雪花魔力(MATK)</td><td>雪花魔石 ×50</td></tr>
+        <tr><td>第 1/2/3 槽（每条）</td><td>魔法-种族 / 魔法-体型 / 魔法-属性</td><td>闪烁雪花魔石 ×20 + 耀眼雪花魔石 ×10</td></tr>
+        <tr><td><b>整套合计</b></td><td>四条</td><td><b>雪花魔石 ×50 + 闪烁雪花魔石 ×60 + 耀眼雪花魔石 ×30</b>；Zeny 0</td></tr>
+      </tbody>
+    </table></div>
+    <ul class="arch-list">
+      <li><b>打怪/任务</b>：伊斯加尔特打怪掉「雪花魔力原石」；EP19 主/支线、每日、副本“伊斯加尔特的遗物”也会给原石与各级雪花魔石。</li>
+      <li><b>5:1 向上换</b>（冰封之城 悠悠 icas_in 175,63）：5 原石→1 雪花魔石；5 雪花魔石→1 闪烁；5 闪烁→1 耀眼。纯靠兑换折算，整套约 <b>5500 原石</b>（50 + 60×5 + 30×25 个雪花魔石，再×5）。</li>
+      <li><b>黯淡冰晶分解</b>：中后期拿 3 把黯淡冰晶武器到冰封之城熔炉分解，随机出雪花魔石/闪烁/耀眼（1–3 颗）等；结果不看精炼、阶级、附魔。</li>
+      <li><b>交易行</b>：嫌慢可直接买原石、魔石、闪烁、耀眼（国服梦罗克交易所有行情）。</li>
+      <li><b>贝俊德（185,63）</b>的“冰花魔石萃取 / 冰花魔力提炼”主要处理技能类冰花魔力随机转换；本套种族/体型/属性/MATK 四槽不需要技能石。</li>
+    </ul>
+
+    <h3 class="arch-sub">3. 精炼怎么搞</h3>
+    <ul class="arch-list">
+      <li>冰晶武器是 <b>武器等级 5</b>，用 <b>以太神之金属</b> 精炼 +1～+10；失败精炼值 <b>-3</b>，但 <b>武器不会破坏</b>。</li>
+      <li>目标 <b>+9</b>：三条 35% 从 +9 起才吃满；MATK 附魔在 +9 也正好 3 档（+60 MATK、+15% 全属性，+9 再 MATK+10%、双手杖再 +10%）。</li>
+      <li>省事路线：冰封之城声望 <b>Lv2（2000 点）</b>在悠悠商店用 <b>500 雪花的花叶</b>换「冰晶武器 +9 精炼箱」直接拉 +9；只适用于冰晶武器，不含黯淡冰晶。</li>
+      <li>顺序建议：买武器本体 → 精炼到 +9 → 再附魔；反过来先附魔也不会掉，数值按最终精炼动态生效。</li>
+      <li>武器本体：冰封之城 <b>马蓝</b>（180,61）/ <b>悠悠</b>（175,63）用雪花的花叶和 Zeny 兑换。</li>
+    </ul>
+
     <h2 class="sec2">待核清单</h2>
     <div class="note">
       以下只核到玩家常用叫法，国服资料站/公告暂未检索到可确认原文，下单前以游戏内搜索或官方公告再核：
       <b>战死头、提升雪花气息、珍贵雪礼、冰晶吊饰、神秘魔力石帽、天地树的信仰、潘利尔卡、爱丽削宠物蛋、水晶之泪LT、钢铁魔杖LT、活力信念魔杖、灭世魔靴、英雄恩惠斗篷、英雄战靴LT、深渊之耳、幽魅火球、恶火炼狱戒、冻僵术神盾</b>。
     </div>
 
-    <p class="src">更新时间：2026-12-20。来源：国服公告、rodata.zhaouc.com、RO小册子 dvg、台服官网公告；不确定项已标注待核。</p>
+    <p class="src">更新时间：2026-12-21。来源：国服公告、rodata.zhaouc.com、RO小册子 dvg、台服官网公告、Divine Pride 数据库；不确定项已标注待核。</p>
   </div>
 </div>
 
