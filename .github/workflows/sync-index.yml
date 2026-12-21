@@ -12,7 +12,7 @@ permissions:
 
 env:
   # 构建产物地址：每次改完页面重新上传 index.html，只换这一行
-  BUILD_URL: https://aka.doubaocdn.com/s/Cc0yRdKxd5
+  BUILD_URL: https://aka.doubaocdn.com/s/D3mrLHVPgP
 
 jobs:
   sync:
@@ -29,7 +29,9 @@ jobs:
         run: |
           test -s index.html
           grep -q '幻影图入场与前置' index.html
-          grep -q 'const PHANTOMS_DATA' index.html
+          grep -q '幻影斐洞' index.html
+          ! grep -q 'DLIST' index.html
+          ! grep -q 'refine-upgrade.md' index.html
           echo 'html verification ok'
 
       - name: Commit and push
