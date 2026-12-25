@@ -3365,7 +3365,12 @@ const EXP=[
       'tur_dun01':'萌萌传送转职→弓箭手系列-游侠→乌龟岛地图',
       'tur_dun02':'萌萌传送转职→弓箭手系列-游侠→乌龟岛地图上',
       'tur_dun03':'萌萌传送转职→弓箭手系列-游侠→乌龟岛地图上下',
-      'mal_dun01':'萌萌练级传送→幻影乌龟岛→艾尔贝塔地图→坐船前往绵绵岛→左上角传送点'
+      'mal_dun01':'萌萌练级传送→幻影乌龟岛→艾尔贝塔地图→坐船前往绵绵岛→左上角传送点',
+      'gef_fild06':'萌萌传送转职→法师系列-巫师→吉芬地图左上左',
+      'lhz_fild01':'萌萌传送转职→商人系列-机匠→飞空艇→企业之都里希塔乐镇地图上'
+    };
+    var JUNO_NOTE={
+      'lhz_fild01':'企业镇地图交通贫瘠，建议直接购买清凉苏打水直达'
     };
     var MAPLIST=[];
     JUNO.forEach(function(r){
@@ -3379,7 +3384,7 @@ const EXP=[
              '<span class="jt">周末 300%</span> Base <b class="jv">'+r[5][2]+'</b> / Job <span class="jv">'+r[6][2]+'</span>';
     }
     function rowHtml(r,i){
-      var per=perExp(r), wk=JUNO_WALK[r[2]]||'';
+      var per=perExp(r), wk=JUNO_WALK[r[2]]||'', nt=JUNO_NOTE[r[2]]||'';
       return '<tr data-per="'+per.toFixed(4)+'" data-ord="'+i+'">'+
         '<td class="lv">≥'+r[4]+'</td>'+
         '<td class="route"><span class="mtag">'+r[1]+'</span>'+r[0]+'</td>'+
@@ -3387,7 +3392,7 @@ const EXP=[
         '<td class="rmk j-reward">'+rewardCell(r)+'</td>'+
         '<td class="rmk j-per"><b>'+fmtPer(per)+'</b><small>250%经验加成 · 80只</small></td>'+
         '<td class="rmk j-nav"><code>/navi '+r[2]+' '+r[3]+'</code></td>'+
-        '<td class="rmk j-note"><span style="color:#b9bec6">—</span></td>'+
+        '<td class="rmk j-note"'+(nt?' style="color:#8a5a00"':'')+'>'+(nt||'<span style="color:#b9bec6">—</span>')+'</td>'+
         '<td class="rmk j-walk">'+(wk||'<span style="color:#b9bec6">—</span>')+'</td>'+
         '</tr>';
     }
@@ -3419,7 +3424,7 @@ const EXP=[
           if(lv==='86-99'&&!(n>=86&&n<=99)) return;
         }
         if(map!=='all'&&r[1]!==map) return;
-        var hay=(r[0]+' '+r[1]+' '+r[2]+' '+r[3]+' '+CONTENT+' '+(JUNO_WALK[r[2]]||'')).toLowerCase();
+        var hay=(r[0]+' '+r[1]+' '+r[2]+' '+r[3]+' '+CONTENT+' '+(JUNO_WALK[r[2]]||'')+' '+(JUNO_NOTE[r[2]]||'')).toLowerCase();
         if(q&&hay.indexOf(q)<0) return;
         list.push({r:r,i:i,per:perExp(r)});
       });
