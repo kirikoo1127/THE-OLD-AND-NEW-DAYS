@@ -947,6 +947,52 @@ table.mt tr.mapgrp td{background:#f4f6f9;padding:6px 10px;font-size:12px;color:#
 @media (max-width:520px){
  .gear-note-tbl{font-size:12px}
 }
+
+/* ===== 练级模块（1–99 / 100–200 / 200–260） ===== */
+.lv-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 18px}
+.lv-tabs button{font-family:inherit;text-align:left;padding:12px 16px;border:1px solid #dfe4ea;background:#fff;border-radius:8px;cursor:pointer;color:#5f6771;transition:.15s;display:flex;flex-direction:column;gap:3px}
+.lv-tabs button b{font-size:17px;color:#1c2026;letter-spacing:.2px}
+.lv-tabs button span{font-size:11.5px;color:#8b939e}
+.lv-tabs button:hover{border-color:#b9d8c7;background:#fbfdfc}
+.lv-tabs button.on{background:#1c7a52;border-color:#1c7a52;box-shadow:0 3px 10px rgba(28,122,82,.16)}
+.lv-tabs button.on b,.lv-tabs button.on span{color:#fff}
+.lv-tabs button.on span{opacity:.82}
+.lv-panel{display:none}
+.lv-panel.on{display:block;animation:lvin .18s ease}
+@keyframes lvin{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
+.lv-sec-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 8px}
+.lv-sec-h h2{font-size:17px;margin:0}
+.lv-subtabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 16px;padding:4px;background:#eef3f7;border-radius:8px}
+.lv-subtabs button{flex:1;min-width:110px;font-family:inherit;font-size:13px;font-weight:600;padding:9px 10px;border:0;background:transparent;border-radius:6px;color:#4f5b68;cursor:pointer}
+.lv-subtabs button.on{background:#fff;color:#1c7a52;box-shadow:0 1px 3px rgba(31,61,92,.12)}
+.lv-subpanel{display:none}
+.lv-subpanel.on{display:block}
+.lv-subpanel h2.sec2:first-child{margin-top:0}
+.juno-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+.juno-bar input{flex:1;min-width:220px;font-family:inherit;font-size:13px;padding:8px 10px;border:1px solid #d7dbe2;border-radius:5px;outline:none}
+.juno-bar input:focus{border-color:#1c7a52;box-shadow:0 0 0 2px rgba(28,122,82,.1)}
+.juno-bar .juno-cnt{font-size:12px;color:#7d848d;margin-left:auto}
+.juno-table{min-width:980px;font-size:12.5px}
+.juno-table th{white-space:nowrap}
+.juno-table td{padding:9px 10px}
+.juno-table th:nth-child(3){background:#f2f8f4}
+.juno-table .j-lv{white-space:nowrap;font-weight:700;color:#1c7a52}
+.juno-table .j-name{font-weight:700;color:#1c2026;white-space:nowrap}
+.juno-table .j-map{min-width:220px}
+.juno-table .j-map b{display:block;font-size:12.5px;color:#1c2026;font-weight:600;margin-bottom:3px}
+.juno-table .j-map code{font-family:Consolas,Menlo,monospace;font-size:11.5px;color:#4f5b68;background:#f3f5f7;border:1px solid #e6e9ee;border-radius:3px;padding:1px 5px;white-space:nowrap}
+.juno-table .j-navi{display:block;margin-top:4px}
+.juno-table .j-navi code{font-family:Consolas,Menlo,monospace;font-size:11.5px;color:#4f5b68;background:#fff;border:1px solid #e6e9ee;border-radius:3px;padding:1px 5px;white-space:nowrap}
+.juno-table .j-exp{white-space:nowrap;line-height:1.8}
+.juno-table .j-exp i{font-style:normal;color:#98a0a9;font-size:10.5px;margin-right:2px}
+.juno-table .j-exp b{color:#1c2026;font-weight:600;font-variant-numeric:tabular-nums}
+.juno-table .j-exp .jsep{color:#c4c9d0;margin:0 5px}
+.juno-table tr[hidden]{display:none}
+@media (max-width:640px){
+ .lv-tabs{grid-template-columns:1fr}
+ .lv-tabs button{flex-direction:row;align-items:baseline;justify-content:space-between}
+ .lv-subtabs button{min-width:calc(50% - 4px);flex-grow:1}
+}
 </style>
 </head>
 <body>
@@ -971,12 +1017,8 @@ table.mt tr.mapgrp td{background:#f4f6f9;padding:6px 10px;font-size:12px;color:#
     <button type="button" data-m="enchant">附魔搭配</button>
     <button type="button" data-m="status">素质配点</button>
     <button type="button" data-m="daidai">呆呆日常</button>
-    <button type="button" data-m="level">练级路线</button>
+    <button type="button" data-m="level">练级</button>
     <button type="button" data-m="cards">卡片库 · 配装</button>
-    <button type="button" data-m="eden">乐园看板</button>
-    <button type="button" data-m="illus">幻影调查团</button>
-    <button type="button" data-m="plan">任务编排</button>
-    <button type="button" data-m="daily">180+大日常</button>
     <button type="button" data-m="dungeon">副本</button>
   </div>
 </div>
@@ -994,7 +1036,7 @@ table.mt tr.mapgrp td{background:#f4f6f9;padding:6px 10px;font-size:12px;color:#
           <div class="row"><span>附魔搭配</span><span class="fx">按槽位选石，多方案比数值</span></div>
           <div class="row"><span>素质配点</span><span class="fx">基于 BASE LV200 级基本素质加点模拟</span></div>
           <div class="row"><span>呆呆日常</span><span class="fx">快速查找呆呆经验 BUFF 领取任务涉及的怪物点位</span></div>
-          <div class="row"><span>练级路线</span><span class="fx">1–260 级长轴 + 分段详解</span></div>
+          <div class="row"><span>练级</span><span class="fx">1–99 / 100–200 / 200–260 路线与任务工具</span></div>
           <div class="row"><span>任务</span><span class="fx">EP18–EP20 主线 · EP19 支线 13 条＋日常 19 条</span></div>
           <div class="row"><span>装备</span><span class="fx">EP17.2 全自动 / EP19 雪花 / EP20 冰晶 · 属性与孔位附魔</span></div>
           <div class="row"><span>副本</span><span class="fx">待建</span></div>
@@ -1031,12 +1073,8 @@ table.mt tr.mapgrp td{background:#f4f6f9;padding:6px 10px;font-size:12px;color:#
       <div class="gcard" data-go="#/ro/enchant"><b>附魔搭配</b><div class="gsub only">按槽位选石，多方案并排比数值</div></div>
       <div class="gcard" data-go="#/ro/status"><b>素质配点</b><div class="gsub only">基于 BASE LV200 级基本素质加点模拟</div></div>
       <div class="gcard" data-go="#/ro/daidai"><b>呆呆日常</b><div class="gsub only">快速查找呆呆经验 BUFF 领取任务涉及的怪物点位</div></div>
-      <div class="gcard" data-go="#/ro/level"><b>练级路线</b><div class="gsub only">1–260 级长轴：每级解锁什么，一篇看完</div></div>
+      <div class="gcard" data-go="#/ro/level"><b>练级</b><div class="gsub only">1–99 / 100–200 / 200–260 路线；100+ 幻影调查团、乐园看板、大日常、任务编排；1–99 朱诺讨伐表</div></div>
       <div class="gcard" data-go="#/ro/cards"><b>卡片库</b><div class="gsub only">按部位/系别查效果，附官方核实与差异标注</div></div>
-      <div class="gcard" data-go="#/ro/eden"><b>乐园看板</b><div class="gsub only">130–190 级看板任务点位与走法，按等级筛</div></div>
-      <div class="gcard" data-go="#/ro/illus"><b>幻影调查团</b><div class="gsub only">100–180 级各幻影图调查任务：经验、NPC 点位与走法</div></div>
-      <div class="gcard" data-go="#/ro/plan"><b>任务编排</b><div class="gsub only">勾今天要做的乐园看板 / 幻影调查团任务，汇总去哪、打什么</div></div>
-      <div class="gcard" data-go="#/ro/daily"><b>180+大日常</b><div class="gsub only">180 级以上地区大日常任务：NPC 点位与每日内容</div></div>
       <div class="gcard" data-go="#/ro/dungeon"><b>副本</b><div class="gsub only">9 个副本条目：等级门槛、入场方式、奖励与注意事项 · 2026-12-21</div></div>
     </div>
   </div>
@@ -1309,24 +1347,49 @@ table.mt tr.mapgrp td{background:#f4f6f9;padding:6px 10px;font-size:12px;color:#
   </div>
 </div>
 
-<div id="v-eden" class="page">
+<div id="v-level" class="page">
   <div class="wrap2">
-    <h1>乐园看板任务 <span class="badge g">130~190</span></h1>
-    <p class="sub">130 到 190 级乐园看板委托。档位、内容、EP 前置、Exp/Jexp 与硬币奖励均照抄游戏内看板界面，空缺条目留白待补。</p>
+    <h1>练级 <span class="badge g">1–260</span></h1>
+    <p class="sub">按等级段查看练级路线和对应任务工具：1–99 含朱诺讨伐调查员，100–200 含幻影调查团、乐园看板、180+ 大日常与任务编排，200–260 为四转后路线。</p>
 
-    <div class="note"><b>看板规则：</b>每档只能接一个委托，完成后才刷新。红色是需要对应 EP 前置，橙色是该地区有进场条件（需先做开门/传送类任务），走法只作参考，实际按 NPC 传送优先。</div>
+    <div class="lv-tabs" id="lvTabs" role="tablist" aria-label="练级等级段">
+      <button type="button" class="on" data-lvtab="1" role="tab" aria-selected="true"><b>1–99</b><span>新手 · 一转 · 二转 · 转生</span></button>
+      <button type="button" data-lvtab="2" role="tab" aria-selected="false"><b>100–200</b><span>三转 · 幻影 / 看板 / 大日常 / 任务编排</span></button>
+      <button type="button" data-lvtab="3" role="tab" aria-selected="false"><b>200–260</b><span>四转 · 阿米希提娅 · 等级上限</span></button>
+    </div>
 
-    <div id="edenBar"></div>
-    <div class="crdstat" id="edenCnt" style="margin-bottom:10px"></div>
-    <div class="tblwrap"><table class="mt" id="edenTable"></table></div>
+    <section class="lv-panel on" id="lvPanel1" data-lvpanel="1">
+      <div class="lv-sec-h"><h2>1–99 级练级路线</h2><span class="badge g">Lv 1–99</span></div>
+      <p class="sub">从 10 级一转、36 级腐尸洞、Job 50 二转到 99 级转生，按节点看每段解锁内容。右侧备注分纯萌新自强与有大号带两段。</p>
+      <div class="note"><b>说明：</b>自强段条目为单开验证过的走法；有大号带段主要靠传送、清怪、代做前置省时间，转职、单人副本、主线对话仍需自己完成。</div>
+      <ol class="uxl" id="uxl-1"></ol>
 
-    <p class="src">数据来源：游戏内乐园看板实拍界面；走法参考 B 站「兴宝铺」<a href="https://www.bilibili.com/video/BV1xNYg6xEY3/" target="_blank" rel="noreferrer">《仙境传说乐园看板任务地点》</a>（BV1xNYg6xEY3）。</p>
-  </div>
-</div>
+      <h2 class="sec2">朱诺魔物学会讨伐 · 调查员总表 <span class="badge g">Lv 70–95</span></h2>
+      <p class="sub">共 22 位调查员，按最低等级从低到高排列。可按调查员、地图或地图 ID 过滤；坐标为地图内位置，导航指令可直接复制到游戏内使用。</p>
+      <div class="juno-bar">
+        <input id="junoQ" type="search" placeholder="搜索调查员 / 地图 / 地图 ID" autocomplete="off">
+        <span class="juno-cnt" id="junoCnt">显示 22 / 22 位</span>
+      </div>
+      <div class="tblwrap"><table class="mt juno-table" id="junoTable"></table></div>
+      <p class="src">来源：<a href="https://4mhe0t2nmuw8q.doubao.link/app/app_17md7tncmgh" target="_blank" rel="noreferrer">《朱诺魔物学会讨伐 · 调查员总表》v1.0.17</a>。经验分 100% / 非周末 250% / 周末 300% 三档，值为 Base / Job。</p>
+    </section>
 
-<div id="v-illus" class="page">
-  <div class="wrap2">
-    <h1>幻影调查团任务 <span class="badge g">100~180</span></h1>
+    <section class="lv-panel" id="lvPanel2" data-lvpanel="2">
+      <div class="lv-sec-h"><h2>100–200 级练级路线</h2><span class="badge g">Lv 100–200</span></div>
+      <p class="sub">100 级三转后至 190 级阶段的解锁节点；200 级四转与后续节点在「200–260」栏。</p>
+      <div class="note"><b>说明：</b>路线按三转 100 级起展开，含主线和日常节奏；右侧备注同样分纯萌新自强与有大号带。</div>
+      <ol class="uxl" id="uxl-2"></ol>
+
+      <h2 class="sec2">100–200 任务工具 <span class="badge g">幻影调查团 · 乐园看板 · 大日常 · 任务编排</span></h2>
+      <div class="lv-subtabs" id="lvSubtabs" role="tablist" aria-label="100–200 任务工具">
+        <button type="button" class="on" data-lvsub="illus" role="tab" aria-selected="true">幻影调查团</button>
+        <button type="button" data-lvsub="eden" role="tab" aria-selected="false">乐园看板</button>
+        <button type="button" data-lvsub="daily" role="tab" aria-selected="false">180+ 大日常</button>
+        <button type="button" data-lvsub="plan" role="tab" aria-selected="false">任务编排</button>
+      </div>
+
+      <div class="lv-subpanel on" data-lvsub="illus">
+    <h2 class="sec2">幻影调查团任务 <span class="badge g">100~180</span></h2>
     <p class="sub">100 到 180 级各幻影地图的调查团委托。每张图进出门口都有一个调查团员，委托内容都是击杀该地图魔物 100 只，经验随地图档位递增。</p>
 
     <div class="note"><b>调查团规则：</b>100 级以上可到普隆德拉西门调查团办公室找团长乔尔报名，之后每张图的委托需先完成该图入场任务。橙色为报名+入场前置；单位经验 = Exp ÷ 100 只，绿色为 ≥15 万的优质档。每日 04:00 重置。</div>
@@ -1340,12 +1403,29 @@ table.mt tr.mapgrp td{background:#f4f6f9;padding:6px 10px;font-size:12px;color:#
     <div id="phantomArea"></div>
 
     <p class="src">来源：国服官方资料站《幻影调查团》（rodata.zhaouc.com）及各幻影系列官方资料页。</p>
-  </div>
-</div>
+      </div>
 
-<div id="v-plan" class="page">
-  <div class="wrap2">
-    <h1>任务编排 <span class="badge g">乐园看板 + 幻影调查团 + 大日常</span></h1>
+      <div class="lv-subpanel" data-lvsub="eden">
+    <h2 class="sec2">乐园看板任务 <span class="badge g">130~190</span></h2>
+    <p class="sub">130 到 190 级乐园看板委托。档位、内容、EP 前置、Exp/Jexp 与硬币奖励均照抄游戏内看板界面，空缺条目留白待补。</p>
+
+    <div class="note"><b>看板规则：</b>每档只能接一个委托，完成后才刷新。红色是需要对应 EP 前置，橙色是该地区有进场条件（需先做开门/传送类任务），走法只作参考，实际按 NPC 传送优先。</div>
+
+    <div id="edenBar"></div>
+    <div class="crdstat" id="edenCnt" style="margin-bottom:10px"></div>
+    <div class="tblwrap"><table class="mt" id="edenTable"></table></div>
+
+    <p class="src">数据来源：游戏内乐园看板实拍界面；走法参考 B 站「兴宝铺」<a href="https://www.bilibili.com/video/BV1xNYg6xEY3/" target="_blank" rel="noreferrer">《仙境传说乐园看板任务地点》</a>（BV1xNYg6xEY3）。</p>
+      </div>
+
+      <div class="lv-subpanel" data-lvsub="daily">
+    <h2 class="sec2">180+ 大日常 <span class="badge g">地区日常</span></h2>
+    <p class="sub">180 级以上地区的大日常任务汇总：任务 NPC、位置、每日任务名称与内容。经验值暂未确认的留空，后续补充。</p>
+    <div id="dailyWrap"></div>
+      </div>
+
+      <div class="lv-subpanel" data-lvsub="plan">
+    <h2 class="sec2">任务编排 <span class="badge g">乐园看板 + 幻影调查团 + 大日常</span></h2>
     <p class="sub">把今天要做的乐园看板、幻影调查团和 180+ 大日常任务勾上，下面会汇总出要去的地点、要打的怪和合计经验。</p>
 
     <div class="note"><b>用法：</b>左栏乐园看板（数据已齐的条目才会出现在这里），中栏幻影调查团，右栏 180+ 大日常（艾音贝赫矿山 / 达纳托斯塔 / 海底下层）；勾完看下面「今日总览」。每条右边另有「已完成」勾选：做完的打勾后整条灰显，总览表里对应行也一并变灰；总览表最后一列同样有「已完成」勾选，上下两边实时同步；勾选与已完成标记都记在本机浏览器里，下次打开还在，换设备或清缓存后需重勾。</div>
@@ -1355,28 +1435,18 @@ table.mt tr.mapgrp td{background:#f4f6f9;padding:6px 10px;font-size:12px;color:#
 
     <h2 class="sec2">今日总览</h2>
     <div id="planOut"></div>
-  </div>
-</div>
+      </div>
+    </section>
 
-<div id="v-daily" class="page">
-  <div class="wrap2">
-    <h1>180+ 大日常 <span class="badge g">地区日常</span></h1>
-    <p class="sub">180 级以上地区的大日常任务汇总：任务 NPC、位置、每日任务名称与内容。经验值暂未确认的留空，后续补充。</p>
-    <div id="dailyWrap"></div>
-  </div>
-</div>
+    <section class="lv-panel" id="lvPanel3" data-lvpanel="3">
+      <div class="lv-sec-h"><h2>200–260 级练级路线</h2><span class="badge g">Lv 200–260</span></div>
+      <p class="sub">200 级四转后到 260 级上限的解锁节点：四转、阿米希提娅、EP18 后半段、尼芙菲姆密穴与等级封顶。</p>
+      <div class="note"><b>说明：</b>四转后灰狼村、蟾蜍洞等野怪更好处理，免费洗点建议留到 230 级之后；越级打怪仍有等级差经验惩罚。</div>
+      <ol class="uxl" id="uxl-3"></ol>
+    </section>
 
-<div id="v-level" class="page">
-  <div class="wrap2">
-    <h1>练级路线 <span class="badge g">1–260</span></h1>
-
-    <p class="sub">1–260 级每级解锁什么。右侧备注分两段：上半是纯萌新自强（没有大号、自己单干），切割线以下是有大号带（可以借大号省掉的步骤）。按自己号的情况各取一段。</p>
-
-    <div class="note"><b>两句说明：</b>自强段的条目都是单开验证过的走法；有大号带那段是经验性建议，主要靠传送、清怪、代做前置省时间，大号帮不上的流程（转职、单人副本、主线对话）照样得自己走。</div>
-
-    <ol class="uxl" id="uxl"></ol>
-
-    <h2 class="sec2">经验倍率</h2>
+    <h2 class="sec2">通用经验参考</h2>
+    <p class="sub">怪物等级差经验倍率与额外经验入口，三个等级段通用。</p>
     <div class="pengrid">
       <div class="tblwrap"><table class="mt" id="penA"></table></div>
       <div class="tblwrap"><table class="mt" id="penB"></table></div>
@@ -2941,7 +3011,8 @@ route();
 
 <script>
 /* ===== 站点路由 ===== */
-const PAGES={home:'#v-home',ro:'#v-ro',archive:'#v-archive',magegear:'#v-magegear',marketbuilds:'#v-marketbuilds',enchant:'#v-enchant',daidai:'#v-daidai',level:'#v-level',status:'#v-status',dungeon:'#v-dungeon',gear:'#v-gear',quests:'#v-quests',cards:'#v-cards',eden:'#v-eden',illus:'#v-illus',plan:'#v-plan',daily:'#v-daily',ef:'#v-ef',yy:'#v-yy'};
+const PAGES={home:'#v-home',ro:'#v-ro',archive:'#v-archive',magegear:'#v-magegear',marketbuilds:'#v-marketbuilds',enchant:'#v-enchant',daidai:'#v-daidai',level:'#v-level',status:'#v-status',dungeon:'#v-dungeon',gear:'#v-gear',quests:'#v-quests',cards:'#v-cards',ef:'#v-ef',yy:'#v-yy'};
+const LEVEL_ALIAS={eden:1,illus:1,plan:1,daily:1};
 function parseHash(){
   const h=(location.hash||'#/');
   if(h==='#cmp'||h==='#index') return {g:'ro',m:'enchant'};
@@ -2954,17 +3025,21 @@ function parseHash(){
 }
 function renderSite(){
   const {g,m}=parseHash();
-  let key=(g==='ro')?((m&&m!=='hub')?m:'ro'):((g==='archive')?((m&&m!=='hub')?m:'archive'):g);
+  let mKey=m;
+  let levelSub=null;
+  if(g==='ro' && LEVEL_ALIAS[m]){ levelSub=m; mKey='level'; }
+  let key=(g==='ro')?((mKey&&mKey!=='hub')?mKey:'ro'):((g==='archive')?((mKey&&mKey!=='hub')?mKey:'archive'):g);
   if(!PAGES[key]) key=(g==='ro')?'ro':((g==='archive')?'archive':'home');
-  document.body.dataset.game=g; document.body.dataset.mod=(g==='ro'?m||'hub':g);
+  document.body.dataset.game=g; document.body.dataset.mod=(g==='ro'?mKey||'hub':g);
   Object.keys(PAGES).forEach(k=>{
     const el=document.querySelector(PAGES[k]); if(!el) return;
     el.classList.toggle('on', k===key);
   });
   document.getElementById('roNav').classList.toggle('on', g==='ro');
   document.querySelectorAll('#gameNav button').forEach(b=>b.classList.toggle('on', b.dataset.g===g));
-  document.querySelectorAll('#roNav button').forEach(b=>b.classList.toggle('on', b.dataset.m===(m||'hub')));
+  document.querySelectorAll('#roNav button').forEach(b=>b.classList.toggle('on', b.dataset.m===(mKey||'hub')));
   if(key==='enchant' && typeof route==='function') route();
+  if(key==='level' && typeof window.showLevelView==='function') window.showLevelView(levelSub);
   window.scrollTo(0,0);
 }
 window.addEventListener('hashchange', renderSite);
@@ -3229,20 +3304,91 @@ const EXP=[
     return h;
   }
 
-  const ol=document.getElementById('uxl');
-  if(ol){
-    let h='';
-    NODES.forEach(function(n){
-      h+='<li class="ux-row" data-lv="'+n[0]+'"><div class="ux-dot"></div>'+
-         '<div class="ux-left"><div class="ux-head"><span class="ux-lv"><small>Lv</small>'+n[0]+'</span>'+
-         '<span class="ux-name">'+n[1]+'</span></div>'+
-         '<div class="ux-cap">解锁</div><ol class="ux-list">';
-      n[2].forEach(function(x){ h+='<li>'+x+'</li>'; });
-      h+='</ol></div><div class="ux-note" contenteditable="true" data-lv="'+n[0]+'" data-ph="填写具体内容 / 注意事项">'+
-         noteHTML(n[3])+'</div></li>';
-    });
-    ol.innerHTML=h;
+  function nodeHTML(n){
+    var h='<li class="ux-row" data-lv="'+n[0]+'"><div class="ux-dot"></div>'+
+      '<div class="ux-left"><div class="ux-head"><span class="ux-lv"><small>Lv</small>'+n[0]+'</span>'+
+      '<span class="ux-name">'+n[1]+'</span></div>'+
+      '<div class="ux-cap">解锁</div><ol class="ux-list">';
+    n[2].forEach(function(x){ h+='<li>'+x+'</li>'; });
+    h+='</ol></div><div class="ux-note" contenteditable="true" data-lv="'+n[0]+'" data-ph="填写具体内容 / 注意事项">'+
+      noteHTML(n[3])+'</div></li>';
+    return h;
   }
+
+  /* 三个等级段：1–99（含 99 转生）/ 100–199 / 200–260（含 200 四转） */
+  var groups={1:[],2:[],3:[]};
+  NODES.forEach(function(n){
+    var lv=parseInt(String(n[0]).replace(/^Job\s*/,''),10);
+    var g=(lv<=99)?1:((lv<200)?2:3);
+    groups[g].push(nodeHTML(n));
+  });
+  [1,2,3].forEach(function(g){
+    var ol=document.getElementById('uxl-'+g);
+    if(ol) ol.innerHTML=groups[g].join('');
+  });
+
+  /* ===== 朱诺魔物学会讨伐 · 调查员总表 =====
+     [调查员, 地图名, 地图ID, 坐标, 最低等级, [Base 100/250/300], [Job 100/250/300]] */
+  const JUNO=[
+    ['银皮尤','艾音布罗克旷野','ein_fild06','257/351','70',['121,320','303,300','363,960'],['110,520','276,300','331,560']],
+    ['利皮力','里希塔乐镇旷野','lhz_fild01','240/107','71',['81,120','202,800','243,360'],['74,560','186,400','223,680']],
+    ['盖比','吉芬旷野','gef_fild06','209/31','71',['64,133','160,332.5','192,399'],['57,253','143,132.5','171,759']],
+    ['塔尔','乌龟岛','tur_dun01','159/46','75',['86,920','217,300','260,760'],['80,660','201,650','241,980']],
+    ['休夫','达纳托斯之塔前旷野','hu_fild01','133/157','75',['110,760','276,900','332,280'],['104,040','260,100','312,120']],
+    ['马德文','星光珊瑚地区','mal_dun01','141/126','75',['90,880','227,200','272,640'],['85,440','213,600','256,320']],
+    ['泰依琳','艾音布罗克旷野','ein_fild03','135/46','76',['146,520','366,300','439,560'],['131,880','329,700','395,640']],
+    ['摩多卡','里希塔乐镇旷野','lhz_fild03','167/344','77',['148,560','371,400','445,680'],['140,040','350,100','420,120']],
+    ['提顿','乌龟岛密穴','tur_dun02','151/256','80',['95,240','238,100','285,720'],['88,580','221,450','265,740']],
+    ['特森书','良龟村','tur_dun03','125/186','80',['102,260','255,650','306,780'],['96,700','241,750','290,100']],
+    ['恰卡里纳','伊达平原','ra_fild12','50/219','80',['155,040','387,600','465,120'],['146,520','366,300','439,560']],
+    ['卢西亚','伊达平原','ra_fild08','163/47','85',['166,440','416,100','499,320'],['157,920','394,800','473,760']],
+    ['图布','冰洞穴1层','ice_dun01','161/13','85',['140,296','350,740','420,888'],['132,912','332,280','398,736']],
+    ['谢夫科','伯仁斯旷野','ve_fild07','158/354','86',['148,560','371,400','445,680'],['140,040','350,100','420,120']],
+    ['劳伦','伊达平原','ra_fild03','368/183','86',['165,480','413,700','496,440'],['156,750','391,875','470,250']],
+    ['司库马里','奥顿拉草原','ra_fild04','274/69','86',['171,420','428,550','514,260'],['162,480','406,200','487,440']],
+    ['瓦伦吉拉','奥顿拉草原','ra_fild05','48/356','87',['187,410','468,525','562,230'],['178,020','445,050','534,060']],
+    ['西亚拉','奥顿拉草原','ra_fild01','224/319','88',['166,760','416,900','500,280'],['157,960','394,900','473,880']],
+    ['西依伦','伯仁斯旷野','ve_fild01','354/280','90',['166,440','416,100','499,320'],['157,920','394,800','473,760']],
+    ['拉尼亚','伯仁斯旷野','ve_fild04','52/242','90',['188,600','471,500','565,800'],['173,200','433,000','519,600']],
+    ['坎图','珀尔特鲁纳','ra_fild06','292/39','93',['194,712','486,780','584,136'],['185,136','462,840','555,408']],
+    ['杜尔','伯仁斯旷野','ve_fild03','348/230','95',['209,440','523,600','628,320'],['193,440','483,600','580,320']]
+  ];
+  (function(){
+    var tbl=document.getElementById('junoTable');
+    if(!tbl) return;
+    function expCell(b,j){
+      return '<span class="jn"><i>Base</i><b>'+b+'</b></span><span class="jsep">/</span>'+
+             '<span class="jn"><i>Job</i><b>'+j+'</b></span>';
+    }
+    var h='<thead><tr><th>最低等级</th><th>调查员</th><th>地图 / 坐标</th>'+
+      '<th>100%（Base / Job）</th><th>非周末 250%（Base / Job）</th><th>周末 300%（Base / Job）</th>'+
+      '</tr></thead><tbody>';
+    JUNO.forEach(function(r){
+      var q=(r[0]+' '+r[1]+' '+r[2]+' '+r[3]).toLowerCase();
+      h+='<tr data-q="'+q+'">'+
+        '<td class="j-lv">≥'+r[4]+'</td>'+
+        '<td class="j-name">'+r[0]+'</td>'+
+        '<td class="j-map"><b>'+r[1]+'</b><code>'+r[2]+' '+r[3]+'</code>'+
+          '<span class="j-navi"><code>/navi '+r[2]+' '+r[3]+'</code></span></td>'+
+        '<td class="j-exp">'+expCell(r[5][0],r[6][0])+'</td>'+
+        '<td class="j-exp">'+expCell(r[5][1],r[6][1])+'</td>'+
+        '<td class="j-exp">'+expCell(r[5][2],r[6][2])+'</td>'+
+        '</tr>';
+    });
+    tbl.innerHTML=h+'</tbody>';
+    var qi=document.getElementById('junoQ'), ci=document.getElementById('junoCnt');
+    var rows=[].slice.call(tbl.querySelectorAll('tbody tr'));
+    function filter(){
+      var q=(qi&&qi.value?qi.value:'').trim().toLowerCase(), shown=0;
+      rows.forEach(function(tr){
+        var ok=!q||(tr.getAttribute('data-q')||'').indexOf(q)>=0;
+        tr.hidden=!ok; if(ok) shown++;
+      });
+      if(ci) ci.textContent='显示 '+shown+' / '+rows.length+' 位';
+    }
+    if(qi) qi.addEventListener('input',filter);
+    filter();
+  })();
 
   const half=11;
   [['penA',PEN.slice(0,half)],['penB',PEN.slice(half)]].forEach(function(t){
@@ -3260,21 +3406,45 @@ const EXP=[
     ex.innerHTML=h3+'</tbody>';
   }
 
+  /* ===== 主栏目切换：1 / 2 / 3 ===== */
+  const tabs=[].slice.call(document.querySelectorAll('#lvTabs button'));
+  const panels=[].slice.call(document.querySelectorAll('.lv-panel'));
+  let curMain='1';
+  function setMainTab(id){
+    curMain=String(id);
+    tabs.forEach(function(b){
+      var on=b.getAttribute('data-lvtab')===curMain;
+      b.classList.toggle('on',on); b.setAttribute('aria-selected',on?'true':'false');
+    });
+    panels.forEach(function(p){ p.classList.toggle('on',p.getAttribute('data-lvpanel')===curMain); });
+    if(curMain==='1') requestAnimationFrame(function(){ drawLoop(); });
+  }
+  tabs.forEach(function(b){ b.addEventListener('click',function(){ setMainTab(b.getAttribute('data-lvtab')); }); });
 
-  /* 99 转生 → 回到 1 级的回环箭头 */
-    function arrow3(box,bb,xd,y99,narrow){
-      const r100=box.querySelector('.ux-row[data-lv="100"] .ux-dot');
-      if(!r100) return '';
-      const b10=r100.getBoundingClientRect();
-      const y100=b10.top-bb.top+b10.height/2;
-      const ym=(y99+y100)/2;
-      const tx=narrow?xd+10:xd+13;
-      return '<line x1="'+xd+'" y1="'+(ym-30)+'" x2="'+xd+'" y2="'+(ym-12)+'" stroke="#1c7a52" stroke-width="1.8"/>'+
-        '<polygon points="'+(xd-4.6)+','+(ym-13)+' '+(xd+4.6)+','+(ym-13)+' '+xd+','+(ym-3)+'" fill="#1c7a52"/>'+
-        '<text x="'+tx+'" y="'+(ym+4)+'" fill="#1c7a52" font-size="11.5" font-weight="700">完成三转职业任务后</text>';
+  /* ===== 100–200 子弹：幻影调查团 / 乐园看板 / 180+ 大日常 / 任务编排 ===== */
+  const subtabs=[].slice.call(document.querySelectorAll('#lvSubtabs button'));
+  const subpanels=[].slice.call(document.querySelectorAll('.lv-subpanel'));
+  function setSubTab(name){
+    subtabs.forEach(function(b){
+      var on=b.getAttribute('data-lvsub')===name;
+      b.classList.toggle('on',on); b.setAttribute('aria-selected',on?'true':'false');
+    });
+    subpanels.forEach(function(p){ p.classList.toggle('on',p.getAttribute('data-lvsub')===name); });
+  }
+  subtabs.forEach(function(b){ b.addEventListener('click',function(){ setSubTab(b.getAttribute('data-lvsub')); }); });
+
+  /* 兼容旧地址 #/ro/eden、#/ro/illus、#/ro/plan、#/ro/daily */
+  window.showLevelView=function(alias){
+    if(alias && ['illus','eden','daily','plan'].indexOf(alias)>=0){
+      setMainTab('2'); setSubTab(alias);
+    } else if(curMain==='1'){
+      requestAnimationFrame(function(){ drawLoop(); });
     }
+  };
+
+  /* 1–99：99 转生回 1 级的回环箭头 */
   function drawLoop(){
-    const box=document.getElementById('uxl');
+    const box=document.getElementById('uxl-1');
     if(!box||box.offsetWidth<40||box.offsetHeight<100) return false;
     const old=document.getElementById('ux-loop'); if(old) old.remove();
     const r1=box.querySelector('.ux-row[data-lv="10"] .ux-dot')||box.querySelector('.ux-dot');
@@ -3292,14 +3462,13 @@ const EXP=[
       '<path d="'+d+'" fill="none" stroke="#1c7a52" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#uxarw)"/>'+
       (narrow?'':'<text x="11" y="'+(y99-52)+'" fill="#1c7a52" font-size="11.5" font-weight="700" text-anchor="middle">'+
         '<tspan x="11" dy="0">转</tspan><tspan x="11" dy="13">生</tspan></text>')+
-      arrow3(box,bb,xd,y99,narrow)+'</svg>';
+      '</svg>';
     box.insertAdjacentHTML('afterbegin',svg);
     return true;
   }
   let _t=0,_n=0;
   _t=setInterval(function(){ if(drawLoop()||++_n>50) clearInterval(_t); },100);
-  window.addEventListener('hashchange',function(){ setTimeout(drawLoop,80); });
-  window.addEventListener('resize',function(){ drawLoop(); });
+  window.addEventListener('resize',function(){ if(curMain==='1') drawLoop(); });
 
   const KEY='ro_level_notes_v2';
   let store={};
@@ -3313,6 +3482,7 @@ const EXP=[
     });
   });
 })();
+
 /* ===== 卡片资料库 =====
    n=卡片名 p=部位 s=系(物/法) v=视频表原文 o=官方核实 d=差异说明 st=核验状态
    st: ok=与官方一致  fix=与官方有出入  todo=尚未核对
