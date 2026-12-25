@@ -12,7 +12,7 @@ permissions:
 
 env:
   # 构建产物地址：每次改完页面重新上传 index.html，只换这一行
-  BUILD_URL: https://aka.doubaocdn.com/s/O3w7TgObyY
+  BUILD_URL: https://aka.doubaocdn.com/s/sT7JUpwgK0
 
 jobs:
   sync:
