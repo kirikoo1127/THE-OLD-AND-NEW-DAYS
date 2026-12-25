@@ -3354,12 +3354,10 @@ const EXP=[
     if(!tbl||!bar) return;
     tbl.classList.add('juno-table');
     var CONTENT='击杀地图内任意魔物 80 只（活动魔物不计）';
-    var LVLIST=[], MAPLIST=[];
+    var MAPLIST=[];
     JUNO.forEach(function(r){
-      if(LVLIST.indexOf(r[4])<0) LVLIST.push(r[4]);
       if(MAPLIST.indexOf(r[1])<0) MAPLIST.push(r[1]);
     });
-    LVLIST.sort(function(a,b){ return Number(a)-Number(b); });
     function perExp(r){ return Number(String(r[5][1]).replace(/,/g,''))/80; }
     function fmtPer(v){ return Math.round(v).toLocaleString('en-US'); }
     function rewardCell(r){
@@ -3382,8 +3380,11 @@ const EXP=[
     }
     var lv='all', map='all', q='', sortBy=false, grpMap=false;
     bar.innerHTML='<div class="crdtools" style="margin:0 0 12px">'
-      +'<div class="bldf"><label style="white-space:nowrap">最低等级</label><select id="junoLv"><option value="all">全部 '+LVLIST[0]+'~'+LVLIST[LVLIST.length-1]+'</option>'
-      +LVLIST.map(function(v){return '<option value="'+v+'">≥'+v+'</option>';}).join('')+'</select></div>'
+      +'<div class="bldf"><label style="white-space:nowrap">最低等级</label><select id="junoLv">'
+      +'<option value="all">全部 70~95</option>'
+      +'<option value="70-85">70-85</option>'
+      +'<option value="86-99">86-99</option>'
+      +'</select></div>'
       +'<div class="bldf"><label style="white-space:nowrap">地图</label><select id="junoMap" style="max-width:170px"><option value="all">全部地图</option>'
       +MAPLIST.map(function(m){return '<option value="'+m+'">'+m+'</option>';}).join('')+'</select></div>'
       +'<div class="bldf"><label style="white-space:nowrap">搜索</label><input id="junoQ" type="search" style="width:230px" placeholder="搜调查员、地图或任务内容…"></div>'
@@ -3399,7 +3400,11 @@ const EXP=[
     function draw(){
       var list=[];
       JUNO.forEach(function(r,i){
-        if(lv!=='all'&&String(r[4])!==lv) return;
+        if(lv!=='all'){
+          var n=Number(r[4]);
+          if(lv==='70-85'&&!(n>=70&&n<=85)) return;
+          if(lv==='86-99'&&!(n>=86&&n<=99)) return;
+        }
         if(map!=='all'&&r[1]!==map) return;
         var hay=(r[0]+' '+r[1]+' '+r[2]+' '+r[3]+' '+CONTENT).toLowerCase();
         if(q&&hay.indexOf(q)<0) return;
