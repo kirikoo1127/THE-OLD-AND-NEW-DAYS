@@ -3408,7 +3408,7 @@ const EXP=[
     function rowHtml(r,i){
       var per=perExp(r), wk=JUNO_WALK[r[2]]||'', nt=JUNO_NOTE[r[2]]||'', tg=JUNO_TAG[r[2]]||'';
       return '<tr data-per="'+per.toFixed(4)+'" data-ord="'+i+'">'+
-        '<td class="lv">≥'+r[4]+'</td>'+
+        '<td class="lv">'+r[4]+'</td>'+
         '<td class="route"><span class="mtag">'+r[1]+'</span><span class="j-name">'+r[0]+'</span></td>'+
         '<td class="rmk j-tagcell"><span class="j-tag">'+tg+'</span></td>'+
         '<td class="mob j-content">'+CONTENT+'</td>'+
