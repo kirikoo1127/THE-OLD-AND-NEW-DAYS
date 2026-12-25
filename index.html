@@ -968,8 +968,9 @@ table.mt tr.mapgrp td{background:#f4f6f9;padding:6px 10px;font-size:12px;color:#
 .lv-subpanel{display:none}
 .lv-subpanel.on{display:block}
 .lv-subpanel h2.sec2:first-child{margin-top:0}
-.juno-table{min-width:960px;font-size:12.5px}
+.juno-table{min-width:1236px;font-size:12.5px}
 .juno-table th{white-space:nowrap}
+.juno-table td.route{white-space:nowrap}
 .juno-table td{padding:9px 10px}
 .juno-table .j-content{line-height:1.7;color:#5f6771}
 .juno-table .j-reward{font-size:11.5px;line-height:1.75;white-space:nowrap}
@@ -982,6 +983,7 @@ table.mt tr.mapgrp td{background:#f4f6f9;padding:6px 10px;font-size:12px;color:#
 .juno-table .j-nav{line-height:1.85;color:#3d454f}
 .juno-table .j-walk{line-height:1.85;color:#3d454f}
 .juno-table .j-walk code,.juno-table .j-nav code{font-family:Consolas,Menlo,monospace;font-size:11.5px;color:#4f5b68;background:#f3f5f7;border:1px solid #e6e9ee;border-radius:3px;padding:1px 5px;white-space:nowrap}
+.juno-table .j-tag{display:inline-block;padding:1px 6px;border-radius:10px;font-size:11px;line-height:17px;font-weight:600;white-space:nowrap;background:#eef7f2;border:1px solid #cfe7db;color:#1c7a52}
 .juno-table tr[hidden]{display:none}
 @media (max-width:640px){
  .lv-tabs{grid-template-columns:1fr}
@@ -1371,7 +1373,7 @@ table.mt tr.mapgrp td{background:#f4f6f9;padding:6px 10px;font-size:12px;color:#
 </div>
 <div class="lv-subpanel" data-lvsub="juno">
 <h2 class="sec2">朱诺魔物学会讨伐 · 调查员总表 <span class="badge g">Lv 70–95</span></h2>
-<p class="sub">共 22 位调查员，按最低等级从低到高排列；可按调查员、地图或任务内容搜索。</p>
+<p class="sub">共 22 位调查员，按最低等级从低到高排列；可按线路标签、最低等级、地图或任务内容筛选搜索。</p>
 <div class="note"><b>讨伐规则：</b>每张图委托要求击杀地图内任意魔物 80 只（活动魔物不计）。单位经验按 <b>250%经验加成</b>后的 Base 经验 ÷ 80 只计算，四舍五入取整；周末 300% 见奖励列。</div>
 <div id="junoBar"></div>
 <div class="crdstat" id="junoCnt" style="margin-bottom:10px"></div>
@@ -3381,6 +3383,17 @@ const EXP=[
     var JUNO_NOTE={
       'lhz_fild01':'企业镇地图交通贫瘠，建议直接购买清凉苏打水直达'
     };
+    var JUNO_TAG={
+      'ra_fild12':'修罗-拉赫','ra_fild08':'修罗-拉赫','ice_dun01':'修罗-拉赫','ra_fild03':'修罗-拉赫','ra_fild04':'修罗-拉赫','ra_fild05':'修罗-拉赫','ra_fild01':'修罗-拉赫','ve_fild01':'修罗-拉赫','ve_fild04':'修罗-拉赫','ra_fild06':'修罗-拉赫',
+      've_fild07':'修罗-伯仁斯','ve_fild03':'修罗-伯仁斯',
+      'tur_dun01':'游侠-乌龟岛','tur_dun02':'游侠-乌龟岛','tur_dun03':'游侠-乌龟岛',
+      'ein_fild06':'机匠-朱诺','hu_fild01':'机匠-朱诺',
+      'lhz_fild01':'机匠-飞空艇',
+      'ein_fild03':'铁匠-艾音布罗克','lhz_fild03':'铁匠-艾音布罗克',
+      'gef_fild06':'巫师-吉芬',
+      'mal_dun01':'练级传送-绵绵岛'
+    };
+    var TAGLIST=['修罗-拉赫','修罗-伯仁斯','游侠-乌龟岛','机匠-朱诺','机匠-飞空艇','铁匠-艾音布罗克','巫师-吉芬','练级传送-绵绵岛'];
     var MAPLIST=[];
     JUNO.forEach(function(r){
       if(MAPLIST.indexOf(r[1])<0) MAPLIST.push(r[1]);
@@ -3393,10 +3406,11 @@ const EXP=[
              '<span class="jt">周末 300%</span> Base <b class="jv">'+r[5][2]+'</b> / Job <span class="jv">'+r[6][2]+'</span>';
     }
     function rowHtml(r,i){
-      var per=perExp(r), wk=JUNO_WALK[r[2]]||'', nt=JUNO_NOTE[r[2]]||'';
+      var per=perExp(r), wk=JUNO_WALK[r[2]]||'', nt=JUNO_NOTE[r[2]]||'', tg=JUNO_TAG[r[2]]||'';
       return '<tr data-per="'+per.toFixed(4)+'" data-ord="'+i+'">'+
         '<td class="lv">≥'+r[4]+'</td>'+
         '<td class="route"><span class="mtag">'+r[1]+'</span>'+r[0]+'</td>'+
+        '<td class="rmk j-tagcell"><span class="j-tag">'+tg+'</span></td>'+
         '<td class="mob j-content">'+CONTENT+'</td>'+
         '<td class="rmk j-reward">'+rewardCell(r)+'</td>'+
         '<td class="rmk j-per"><b>'+fmtPer(per)+'</b><small>250%经验加成 · 80只</small></td>'+
@@ -3405,8 +3419,10 @@ const EXP=[
         '<td class="rmk j-walk">'+(wk||'<span style="color:#b9bec6">—</span>')+'</td>'+
         '</tr>';
     }
-    var lv='all', map='all', q='', sortBy=false, grpMap=false;
+    var lv='all', map='all', tag='all', q='', sortBy=false, grpMap=false;
     bar.innerHTML='<div class="crdtools" style="margin:0 0 12px">'
+      +'<div class="bldf"><label style="white-space:nowrap">线路</label><select id="junoTag"><option value="all">全部线路</option>'
+      +TAGLIST.map(function(t){return '<option value="'+t+'">'+t+'</option>';}).join('')+'</select></div>'
       +'<div class="bldf"><label style="white-space:nowrap">最低等级</label><select id="junoLv">'
       +'<option value="all">全部 70~95</option>'
       +'<option value="70-85">70-85</option>'
@@ -3433,26 +3449,29 @@ const EXP=[
           if(lv==='86-99'&&!(n>=86&&n<=99)) return;
         }
         if(map!=='all'&&r[1]!==map) return;
-        var hay=(r[0]+' '+r[1]+' '+r[2]+' '+r[3]+' '+CONTENT+' '+(JUNO_WALK[r[2]]||'')+' '+(JUNO_NOTE[r[2]]||'')).toLowerCase();
+        var tg=JUNO_TAG[r[2]]||'';
+        if(tag!=='all'&&tg!==tag) return;
+        var hay=(r[0]+' '+r[1]+' '+r[2]+' '+r[3]+' '+CONTENT+' '+tg+' '+(JUNO_WALK[r[2]]||'')+' '+(JUNO_NOTE[r[2]]||'')).toLowerCase();
         if(q&&hay.indexOf(q)<0) return;
         list.push({r:r,i:i,per:perExp(r)});
       });
       var h='<thead><tr>'
-        +'<th style="width:62px;background:#f7fafd">最低等级</th>'
-        +'<th style="width:172px;background:#f7fafd">调查员</th>'
-        +'<th style="width:150px;background:#f7fafd">内容</th>'
-        +'<th style="width:184px;background:#f7fafd">奖励</th>'
-        +'<th style="width:112px;background:#f2f8f4">单位经验</th>'
-        +'<th style="width:200px;background:#f7fafd">导航</th>'
-        +'<th style="width:100px;background:#f7fafd">点评</th>'
-        +'<th style="width:230px;background:#f7fafd">走法</th>'
+        +'<th style="width:56px;background:#f7fafd">最低等级</th>'
+        +'<th style="width:174px;background:#f7fafd">调查员</th>'
+        +'<th style="width:108px;background:#f7fafd">线路</th>'
+        +'<th style="width:148px;background:#f7fafd">内容</th>'
+        +'<th style="width:176px;background:#f7fafd">奖励</th>'
+        +'<th style="width:106px;background:#f2f8f4">单位经验</th>'
+        +'<th style="width:176px;background:#f7fafd">导航</th>'
+        +'<th style="width:88px;background:#f7fafd">点评</th>'
+        +'<th style="width:204px;background:#f7fafd">走法</th>'
         +'</tr></thead><tbody>';
       if(grpMap){
         MAPLIST.forEach(function(m){
           var sub=list.filter(function(x){return x.r[1]===m;});
           if(!sub.length) return;
           sub.sort(function(a,b){return a.i-b.i;});
-          h+='<tr class="mapgrp"><td colspan="8"><span class="mtag">'+m+'</span>共 '+sub.length+' 位调查员</td></tr>';
+          h+='<tr class="mapgrp"><td colspan="9"><span class="mtag">'+m+'</span>共 '+sub.length+' 位调查员</td></tr>';
           sub.forEach(function(x){h+=rowHtml(x.r,x.i);});
         });
       }else if(sortBy){
@@ -3467,6 +3486,7 @@ const EXP=[
       if(sortBtn){ sortBtn.className='bldclr'+(sortBy?' on':''); sortBtn.textContent=sortBy?'恢复等级顺序':'按单位经验排序'; }
       if(grpBtn){ grpBtn.className='bldclr'+(grpMap?' on':''); grpBtn.textContent=grpMap?'恢复等级顺序':'按地图分组'; }
     }
+    bar.querySelector('#junoTag').addEventListener('change',function(e){ tag=e.target.value; draw(); });
     bar.querySelector('#junoLv').addEventListener('change',function(e){ lv=e.target.value; draw(); });
     bar.querySelector('#junoMap').addEventListener('change',function(e){ map=e.target.value; draw(); });
     if(qi) qi.addEventListener('input',function(){ q=(qi.value||'').trim().toLowerCase(); draw(); });
