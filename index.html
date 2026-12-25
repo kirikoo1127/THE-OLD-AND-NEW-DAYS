@@ -3354,6 +3354,19 @@ const EXP=[
     if(!tbl||!bar) return;
     tbl.classList.add('juno-table');
     var CONTENT='击杀地图内任意魔物 80 只（活动魔物不计）';
+    var JUNO_WALK={
+      'ra_fild08':'萌萌传送转职→服事系列-修罗→伯仁斯地图卡普拉传送→拉赫地图右上',
+      'ra_fild12':'萌萌传送转职→服事系列-修罗→伯仁斯地图卡普拉传送→拉赫地图右',
+      'lhz_fild03':'萌萌传送转职→商人系列-铁匠→艾音布罗克地图下左',
+      'ein_fild03':'萌萌传送转职→商人系列-铁匠→艾音布罗克地图上左',
+      'ice_dun01':'萌萌传送转职→服事系列-修罗→伯仁斯地图卡普拉传送→拉赫地图右上上上',
+      'ein_fild06':'萌萌传送转职→商人系列-机匠→朱诺地图下下',
+      'hu_fild01':'萌萌传送转职→商人系列-机匠→朱诺地图下右上上',
+      'tur_dun01':'萌萌传送转职→弓箭手系列-游侠→乌龟岛地图',
+      'tur_dun02':'萌萌传送转职→弓箭手系列-游侠→乌龟岛地图上',
+      'tur_dun03':'萌萌传送转职→弓箭手系列-游侠→乌龟岛地图上下',
+      'mal_dun01':'萌萌练级传送→幻影乌龟岛→艾尔贝塔地图→坐船前往绵绵岛→左上角传送点'
+    };
     var MAPLIST=[];
     JUNO.forEach(function(r){
       if(MAPLIST.indexOf(r[1])<0) MAPLIST.push(r[1]);
@@ -3366,7 +3379,7 @@ const EXP=[
              '<span class="jt">周末 300%</span> Base <b class="jv">'+r[5][2]+'</b> / Job <span class="jv">'+r[6][2]+'</span>';
     }
     function rowHtml(r,i){
-      var per=perExp(r);
+      var per=perExp(r), wk=JUNO_WALK[r[2]]||'';
       return '<tr data-per="'+per.toFixed(4)+'" data-ord="'+i+'">'+
         '<td class="lv">≥'+r[4]+'</td>'+
         '<td class="route"><span class="mtag">'+r[1]+'</span>'+r[0]+'</td>'+
@@ -3375,7 +3388,7 @@ const EXP=[
         '<td class="rmk j-per"><b>'+fmtPer(per)+'</b><small>250%经验加成 · 80只</small></td>'+
         '<td class="rmk j-nav"><code>'+r[2]+' '+r[3]+'</code><br><code>/navi '+r[2]+' '+r[3]+'</code></td>'+
         '<td class="rmk j-note"><span style="color:#b9bec6">—</span></td>'+
-        '<td class="rmk j-walk"><span style="color:#b9bec6">—</span></td>'+
+        '<td class="rmk j-walk">'+(wk||'<span style="color:#b9bec6">—</span>')+'</td>'+
         '</tr>';
     }
     var lv='all', map='all', q='', sortBy=false, grpMap=false;
@@ -3406,7 +3419,7 @@ const EXP=[
           if(lv==='86-99'&&!(n>=86&&n<=99)) return;
         }
         if(map!=='all'&&r[1]!==map) return;
-        var hay=(r[0]+' '+r[1]+' '+r[2]+' '+r[3]+' '+CONTENT).toLowerCase();
+        var hay=(r[0]+' '+r[1]+' '+r[2]+' '+r[3]+' '+CONTENT+' '+(JUNO_WALK[r[2]]||'')).toLowerCase();
         if(q&&hay.indexOf(q)<0) return;
         list.push({r:r,i:i,per:perExp(r)});
       });
@@ -3417,8 +3430,8 @@ const EXP=[
         +'<th style="width:184px;background:#f7fafd">奖励</th>'
         +'<th style="width:112px;background:#f2f8f4">单位经验</th>'
         +'<th style="width:200px;background:#f7fafd">导航</th>'
-        +'<th style="width:150px;background:#f7fafd">点评</th>'
-        +'<th style="width:150px;background:#f7fafd">走法</th>'
+        +'<th style="width:100px;background:#f7fafd">点评</th>'
+        +'<th style="width:230px;background:#f7fafd">走法</th>'
         +'</tr></thead><tbody>';
       if(grpMap){
         MAPLIST.forEach(function(m){
