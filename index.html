@@ -1347,114 +1347,103 @@ table.mt tr.mapgrp td{background:#f4f6f9;padding:6px 10px;font-size:12px;color:#
   </div>
 </div>
 
-<div id="v-level" class="page">
-  <div class="wrap2">
-    <h1>练级 <span class="badge g">1–260</span></h1>
-    <p class="sub">按等级段查看练级路线和对应任务工具：1–99 含朱诺讨伐调查员，100–200 含幻影调查团、乐园看板、180+ 大日常与任务编排，200–260 为四转后路线。</p>
+<div class="page" id="v-level">
+<div class="wrap2">
+<h1>练级 <span class="badge g">1–260</span></h1>
+<p class="sub">按等级段查看练级路线和对应任务工具：1–99 含朱诺讨伐调查员，100–200 含幻影调查团、乐园看板、180+ 大日常与任务编排，200–260 为四转后路线。</p>
+<div aria-label="练级等级段" class="lv-tabs" id="lvTabs" role="tablist">
+<button aria-selected="true" class="on" data-lvtab="1" role="tab" type="button"><b>1–99</b><span>新手 · 一转 · 二转 · 转生</span></button>
+<button aria-selected="false" data-lvtab="2" role="tab" type="button"><b>100–200</b><span>三转 · 幻影 / 看板 / 大日常 / 任务编排</span></button>
+<button aria-selected="false" data-lvtab="3" role="tab" type="button"><b>200–260</b><span>四转 · 阿米希提娅 · 等级上限</span></button>
+</div>
+<section class="lv-panel on" data-lvpanel="1" id="lvPanel1">
+<div aria-label="1–99 栏目" class="lv-subtabs" id="lvSubtabs1" role="tablist">
+<button aria-selected="true" class="on" data-lvsub="route" role="tab" type="button">练级路线</button>
+<button aria-selected="false" data-lvsub="juno" role="tab" type="button">朱诺讨伐调查员</button>
+</div>
+<div class="lv-subpanel on" data-lvsub="route">
+<div class="lv-sec-h"><h2>1–99 级练级路线</h2><span class="badge g">Lv 1–99</span></div>
+<p class="sub">从 10 级一转、36 级腐尸洞、Job 50 二转到 99 级转生，按节点看每段解锁内容。右侧备注分纯萌新自强与有大号带两段。</p>
+<div class="note"><b>说明：</b>自强段条目为单开验证过的走法；有大号带段主要靠传送、清怪、代做前置省时间，转职、单人副本、主线对话仍需自己完成。</div>
+<ol class="uxl" id="uxl-1"></ol>
+</div>
+<div class="lv-subpanel" data-lvsub="juno">
+<h2 class="sec2">朱诺魔物学会讨伐 · 调查员总表 <span class="badge g">Lv 70–95</span></h2>
+<p class="sub">共 22 位调查员，按最低等级从低到高排列。可按调查员、地图或地图 ID 过滤；坐标为地图内位置，导航指令可直接复制到游戏内使用。</p>
+<div class="juno-bar">
+<input autocomplete="off" id="junoQ" placeholder="搜索调查员 / 地图 / 地图 ID" type="search"/>
+<span class="juno-cnt" id="junoCnt">显示 22 / 22 位</span>
+</div>
+<div class="tblwrap"><table class="mt juno-table" id="junoTable"></table></div>
+<p class="src">来源：<a href="https://4mhe0t2nmuw8q.doubao.link/app/app_17md7tncmgh" rel="noreferrer" target="_blank">《朱诺魔物学会讨伐 · 调查员总表》v1.0.17</a>。经验分 100% / 非周末 250% / 周末 300% 三档，值为 Base / Job。</p>
+</div>
+</section>
+<section class="lv-panel" data-lvpanel="2" id="lvPanel2">
+<div aria-label="100–200 栏目" class="lv-subtabs" id="lvSubtabs2" role="tablist">
+<button aria-selected="true" class="on" data-lvsub="route" role="tab" type="button">练级路线</button>
+<button aria-selected="false" data-lvsub="illus" role="tab" type="button">幻影调查团</button>
+<button aria-selected="false" data-lvsub="eden" role="tab" type="button">乐园看板</button>
+<button aria-selected="false" data-lvsub="daily" role="tab" type="button">180+ 大日常</button>
+<button aria-selected="false" data-lvsub="plan" role="tab" type="button">任务编排</button>
+</div>
+<div class="lv-subpanel on" data-lvsub="route">
+<div class="lv-sec-h"><h2>100–200 级练级路线</h2><span class="badge g">Lv 100–200</span></div>
+<p class="sub">100 级三转后至 190 级阶段的解锁节点；200 级四转与后续节点在「200–260」栏。</p>
+<div class="note"><b>说明：</b>路线按三转 100 级起展开，含主线和日常节奏；右侧备注同样分纯萌新自强与有大号带。</div>
+<ol class="uxl" id="uxl-2"></ol>
+</div>
+<div class="lv-subpanel" data-lvsub="illus">
+<h2 class="sec2">幻影调查团任务 <span class="badge g">100~180</span></h2>
+<p class="sub">100 到 180 级各幻影地图的调查团委托。每张图进出门口都有一个调查团员，委托内容都是击杀该地图魔物 100 只，经验随地图档位递增。</p>
+<div class="note"><b>调查团规则：</b>100 级以上可到普隆德拉西门调查团办公室找团长乔尔报名，之后每张图的委托需先完成该图入场任务。橙色为报名+入场前置；单位经验 = Exp ÷ 100 只，绿色为 ≥15 万的优质档。每日 04:00 重置。</div>
+<div id="illuBar"></div>
+<div class="crdstat" id="illuCnt" style="margin-bottom:10px"></div>
+<div class="tblwrap"><table class="mt" id="illuTable"></table></div>
+<h2 class="sec2">幻影图入场与前置 <span class="badge g" id="phantCount"></span></h2>
+<p class="sub">以下条目属于幻影调查团 / 幻影地图的入团、入场前置与每日任务资料，不是副本，已从「副本」页移出并归到本页。</p>
+<div id="phantomArea"></div>
+<p class="src">来源：国服官方资料站《幻影调查团》（rodata.zhaouc.com）及各幻影系列官方资料页。</p>
+</div>
+<div class="lv-subpanel" data-lvsub="eden">
+<h2 class="sec2">乐园看板任务 <span class="badge g">130~190</span></h2>
+<p class="sub">130 到 190 级乐园看板委托。档位、内容、EP 前置、Exp/Jexp 与硬币奖励均照抄游戏内看板界面，空缺条目留白待补。</p>
+<div class="note"><b>看板规则：</b>每档只能接一个委托，完成后才刷新。红色是需要对应 EP 前置，橙色是该地区有进场条件（需先做开门/传送类任务），走法只作参考，实际按 NPC 传送优先。</div>
+<div id="edenBar"></div>
+<div class="crdstat" id="edenCnt" style="margin-bottom:10px"></div>
+<div class="tblwrap"><table class="mt" id="edenTable"></table></div>
+<p class="src">数据来源：游戏内乐园看板实拍界面；走法参考 B 站「兴宝铺」<a href="https://www.bilibili.com/video/BV1xNYg6xEY3/" rel="noreferrer" target="_blank">《仙境传说乐园看板任务地点》</a>（BV1xNYg6xEY3）。</p>
+</div>
+<div class="lv-subpanel" data-lvsub="daily">
+<h2 class="sec2">180+ 大日常 <span class="badge g">地区日常</span></h2>
+<p class="sub">180 级以上地区的大日常任务汇总：任务 NPC、位置、每日任务名称与内容。经验值暂未确认的留空，后续补充。</p>
+<div id="dailyWrap"></div>
+</div>
+<div class="lv-subpanel" data-lvsub="plan">
+<h2 class="sec2">任务编排 <span class="badge g">乐园看板 + 幻影调查团 + 大日常</span></h2>
+<p class="sub">把今天要做的乐园看板、幻影调查团和 180+ 大日常任务勾上，下面会汇总出要去的地点、要打的怪和合计经验。</p>
+<div class="note"><b>用法：</b>左栏乐园看板（数据已齐的条目才会出现在这里），中栏幻影调查团，右栏 180+ 大日常（艾音贝赫矿山 / 达纳托斯塔 / 海底下层）；勾完看下面「今日总览」。每条右边另有「已完成」勾选：做完的打勾后整条灰显，总览表里对应行也一并变灰；总览表最后一列同样有「已完成」勾选，上下两边实时同步；勾选与已完成标记都记在本机浏览器里，下次打开还在，换设备或清缓存后需重勾。</div>
+<div id="planBar"></div>
+<div id="planPick"></div>
+<h2 class="sec2">今日总览</h2>
+<div id="planOut"></div>
+</div>
+</section>
+<section class="lv-panel" data-lvpanel="3" id="lvPanel3">
+<div class="lv-sec-h"><h2>200–260 级练级路线</h2><span class="badge g">Lv 200–260</span></div>
+<p class="sub">200 级四转后到 260 级上限的解锁节点：四转、阿米希提娅、EP18 后半段、尼芙菲姆密穴与等级封顶。</p>
+<div class="note"><b>说明：</b>四转后灰狼村、蟾蜍洞等野怪更好处理，免费洗点建议留到 230 级之后；越级打怪仍有等级差经验惩罚。</div>
+<ol class="uxl" id="uxl-3"></ol>
+</section>
 
-    <div class="lv-tabs" id="lvTabs" role="tablist" aria-label="练级等级段">
-      <button type="button" class="on" data-lvtab="1" role="tab" aria-selected="true"><b>1–99</b><span>新手 · 一转 · 二转 · 转生</span></button>
-      <button type="button" data-lvtab="2" role="tab" aria-selected="false"><b>100–200</b><span>三转 · 幻影 / 看板 / 大日常 / 任务编排</span></button>
-      <button type="button" data-lvtab="3" role="tab" aria-selected="false"><b>200–260</b><span>四转 · 阿米希提娅 · 等级上限</span></button>
-    </div>
-
-    <section class="lv-panel on" id="lvPanel1" data-lvpanel="1">
-      <div class="lv-sec-h"><h2>1–99 级练级路线</h2><span class="badge g">Lv 1–99</span></div>
-      <p class="sub">从 10 级一转、36 级腐尸洞、Job 50 二转到 99 级转生，按节点看每段解锁内容。右侧备注分纯萌新自强与有大号带两段。</p>
-      <div class="note"><b>说明：</b>自强段条目为单开验证过的走法；有大号带段主要靠传送、清怪、代做前置省时间，转职、单人副本、主线对话仍需自己完成。</div>
-      <ol class="uxl" id="uxl-1"></ol>
-
-      <h2 class="sec2">朱诺魔物学会讨伐 · 调查员总表 <span class="badge g">Lv 70–95</span></h2>
-      <p class="sub">共 22 位调查员，按最低等级从低到高排列。可按调查员、地图或地图 ID 过滤；坐标为地图内位置，导航指令可直接复制到游戏内使用。</p>
-      <div class="juno-bar">
-        <input id="junoQ" type="search" placeholder="搜索调查员 / 地图 / 地图 ID" autocomplete="off">
-        <span class="juno-cnt" id="junoCnt">显示 22 / 22 位</span>
-      </div>
-      <div class="tblwrap"><table class="mt juno-table" id="junoTable"></table></div>
-      <p class="src">来源：<a href="https://4mhe0t2nmuw8q.doubao.link/app/app_17md7tncmgh" target="_blank" rel="noreferrer">《朱诺魔物学会讨伐 · 调查员总表》v1.0.17</a>。经验分 100% / 非周末 250% / 周末 300% 三档，值为 Base / Job。</p>
-    </section>
-
-    <section class="lv-panel" id="lvPanel2" data-lvpanel="2">
-      <div class="lv-sec-h"><h2>100–200 级练级路线</h2><span class="badge g">Lv 100–200</span></div>
-      <p class="sub">100 级三转后至 190 级阶段的解锁节点；200 级四转与后续节点在「200–260」栏。</p>
-      <div class="note"><b>说明：</b>路线按三转 100 级起展开，含主线和日常节奏；右侧备注同样分纯萌新自强与有大号带。</div>
-      <ol class="uxl" id="uxl-2"></ol>
-
-      <h2 class="sec2">100–200 任务工具 <span class="badge g">幻影调查团 · 乐园看板 · 大日常 · 任务编排</span></h2>
-      <div class="lv-subtabs" id="lvSubtabs" role="tablist" aria-label="100–200 任务工具">
-        <button type="button" class="on" data-lvsub="illus" role="tab" aria-selected="true">幻影调查团</button>
-        <button type="button" data-lvsub="eden" role="tab" aria-selected="false">乐园看板</button>
-        <button type="button" data-lvsub="daily" role="tab" aria-selected="false">180+ 大日常</button>
-        <button type="button" data-lvsub="plan" role="tab" aria-selected="false">任务编排</button>
-      </div>
-
-      <div class="lv-subpanel on" data-lvsub="illus">
-    <h2 class="sec2">幻影调查团任务 <span class="badge g">100~180</span></h2>
-    <p class="sub">100 到 180 级各幻影地图的调查团委托。每张图进出门口都有一个调查团员，委托内容都是击杀该地图魔物 100 只，经验随地图档位递增。</p>
-
-    <div class="note"><b>调查团规则：</b>100 级以上可到普隆德拉西门调查团办公室找团长乔尔报名，之后每张图的委托需先完成该图入场任务。橙色为报名+入场前置；单位经验 = Exp ÷ 100 只，绿色为 ≥15 万的优质档。每日 04:00 重置。</div>
-
-    <div id="illuBar"></div>
-    <div class="crdstat" id="illuCnt" style="margin-bottom:10px"></div>
-    <div class="tblwrap"><table class="mt" id="illuTable"></table></div>
-
-    <h2 class="sec2">幻影图入场与前置 <span class="badge g" id="phantCount"></span></h2>
-    <p class="sub">以下条目属于幻影调查团 / 幻影地图的入团、入场前置与每日任务资料，不是副本，已从「副本」页移出并归到本页。</p>
-    <div id="phantomArea"></div>
-
-    <p class="src">来源：国服官方资料站《幻影调查团》（rodata.zhaouc.com）及各幻影系列官方资料页。</p>
-      </div>
-
-      <div class="lv-subpanel" data-lvsub="eden">
-    <h2 class="sec2">乐园看板任务 <span class="badge g">130~190</span></h2>
-    <p class="sub">130 到 190 级乐园看板委托。档位、内容、EP 前置、Exp/Jexp 与硬币奖励均照抄游戏内看板界面，空缺条目留白待补。</p>
-
-    <div class="note"><b>看板规则：</b>每档只能接一个委托，完成后才刷新。红色是需要对应 EP 前置，橙色是该地区有进场条件（需先做开门/传送类任务），走法只作参考，实际按 NPC 传送优先。</div>
-
-    <div id="edenBar"></div>
-    <div class="crdstat" id="edenCnt" style="margin-bottom:10px"></div>
-    <div class="tblwrap"><table class="mt" id="edenTable"></table></div>
-
-    <p class="src">数据来源：游戏内乐园看板实拍界面；走法参考 B 站「兴宝铺」<a href="https://www.bilibili.com/video/BV1xNYg6xEY3/" target="_blank" rel="noreferrer">《仙境传说乐园看板任务地点》</a>（BV1xNYg6xEY3）。</p>
-      </div>
-
-      <div class="lv-subpanel" data-lvsub="daily">
-    <h2 class="sec2">180+ 大日常 <span class="badge g">地区日常</span></h2>
-    <p class="sub">180 级以上地区的大日常任务汇总：任务 NPC、位置、每日任务名称与内容。经验值暂未确认的留空，后续补充。</p>
-    <div id="dailyWrap"></div>
-      </div>
-
-      <div class="lv-subpanel" data-lvsub="plan">
-    <h2 class="sec2">任务编排 <span class="badge g">乐园看板 + 幻影调查团 + 大日常</span></h2>
-    <p class="sub">把今天要做的乐园看板、幻影调查团和 180+ 大日常任务勾上，下面会汇总出要去的地点、要打的怪和合计经验。</p>
-
-    <div class="note"><b>用法：</b>左栏乐园看板（数据已齐的条目才会出现在这里），中栏幻影调查团，右栏 180+ 大日常（艾音贝赫矿山 / 达纳托斯塔 / 海底下层）；勾完看下面「今日总览」。每条右边另有「已完成」勾选：做完的打勾后整条灰显，总览表里对应行也一并变灰；总览表最后一列同样有「已完成」勾选，上下两边实时同步；勾选与已完成标记都记在本机浏览器里，下次打开还在，换设备或清缓存后需重勾。</div>
-
-    <div id="planBar"></div>
-    <div id="planPick"></div>
-
-    <h2 class="sec2">今日总览</h2>
-    <div id="planOut"></div>
-      </div>
-    </section>
-
-    <section class="lv-panel" id="lvPanel3" data-lvpanel="3">
-      <div class="lv-sec-h"><h2>200–260 级练级路线</h2><span class="badge g">Lv 200–260</span></div>
-      <p class="sub">200 级四转后到 260 级上限的解锁节点：四转、阿米希提娅、EP18 后半段、尼芙菲姆密穴与等级封顶。</p>
-      <div class="note"><b>说明：</b>四转后灰狼村、蟾蜍洞等野怪更好处理，免费洗点建议留到 230 级之后；越级打怪仍有等级差经验惩罚。</div>
-      <ol class="uxl" id="uxl-3"></ol>
-    </section>
-
-    <h2 class="sec2">通用经验参考</h2>
-    <p class="sub">怪物等级差经验倍率与额外经验入口，三个等级段通用。</p>
-    <div class="pengrid">
-      <div class="tblwrap"><table class="mt" id="penA"></table></div>
-      <div class="tblwrap"><table class="mt" id="penB"></table></div>
-    </div>
-
-    <h2 class="sec2">额外经验入口</h2>
-    <div class="tblwrap"><table class="mt" id="expTable"></table></div>
-  </div>
+<h2 class="sec2">通用经验参考</h2>
+<p class="sub">怪物等级差经验倍率与额外经验入口，三个等级段通用。</p>
+<div class="pengrid">
+<div class="tblwrap"><table class="mt" id="penA"></table></div>
+<div class="tblwrap"><table class="mt" id="penB"></table></div>
+</div>
+<h2 class="sec2">额外经验入口</h2>
+<div class="tblwrap"><table class="mt" id="expTable"></table></div>
+</div>
 </div>
 
 <div id="v-cards" class="page">
@@ -3410,6 +3399,10 @@ const EXP=[
   const tabs=[].slice.call(document.querySelectorAll('#lvTabs button'));
   const panels=[].slice.call(document.querySelectorAll('.lv-panel'));
   let curMain='1';
+  function activeSub(mainId){
+    const p=document.querySelector('#lvPanel'+mainId+' .lv-subpanel.on');
+    return p?p.getAttribute('data-lvsub'):null;
+  }
   function setMainTab(id){
     curMain=String(id);
     tabs.forEach(function(b){
@@ -3417,27 +3410,35 @@ const EXP=[
       b.classList.toggle('on',on); b.setAttribute('aria-selected',on?'true':'false');
     });
     panels.forEach(function(p){ p.classList.toggle('on',p.getAttribute('data-lvpanel')===curMain); });
-    if(curMain==='1') requestAnimationFrame(function(){ drawLoop(); });
+    if(curMain==='1' && activeSub('1')==='route') requestAnimationFrame(function(){ drawLoop(); });
   }
   tabs.forEach(function(b){ b.addEventListener('click',function(){ setMainTab(b.getAttribute('data-lvtab')); }); });
 
-  /* ===== 100–200 子弹：幻影调查团 / 乐园看板 / 180+ 大日常 / 任务编排 ===== */
-  const subtabs=[].slice.call(document.querySelectorAll('#lvSubtabs button'));
-  const subpanels=[].slice.call(document.querySelectorAll('.lv-subpanel'));
-  function setSubTab(name){
-    subtabs.forEach(function(b){
+  /* ===== 各等级段内的子栏目 ===== */
+  function setSubTab(mainId,name){
+    const pan=document.getElementById('lvPanel'+mainId);
+    if(!pan) return;
+    pan.querySelectorAll('.lv-subtabs button').forEach(function(b){
       var on=b.getAttribute('data-lvsub')===name;
       b.classList.toggle('on',on); b.setAttribute('aria-selected',on?'true':'false');
     });
-    subpanels.forEach(function(p){ p.classList.toggle('on',p.getAttribute('data-lvsub')===name); });
+    pan.querySelectorAll('.lv-subpanel').forEach(function(p){
+      p.classList.toggle('on',p.getAttribute('data-lvsub')===name);
+    });
+    if(mainId==='1' && name==='route') requestAnimationFrame(function(){ drawLoop(); });
   }
-  subtabs.forEach(function(b){ b.addEventListener('click',function(){ setSubTab(b.getAttribute('data-lvsub')); }); });
+  document.querySelectorAll('.lv-subtabs button').forEach(function(b){
+    b.addEventListener('click',function(){
+      var pan=b.closest('.lv-panel');
+      setSubTab(pan.getAttribute('data-lvpanel'),b.getAttribute('data-lvsub'));
+    });
+  });
 
   /* 兼容旧地址 #/ro/eden、#/ro/illus、#/ro/plan、#/ro/daily */
   window.showLevelView=function(alias){
     if(alias && ['illus','eden','daily','plan'].indexOf(alias)>=0){
-      setMainTab('2'); setSubTab(alias);
-    } else if(curMain==='1'){
+      setMainTab('2'); setSubTab('2',alias);
+    } else if(curMain==='1' && activeSub('1')==='route'){
       requestAnimationFrame(function(){ drawLoop(); });
     }
   };
