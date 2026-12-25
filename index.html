@@ -968,22 +968,22 @@ table.mt tr.mapgrp td{background:#f4f6f9;padding:6px 10px;font-size:12px;color:#
 .lv-subpanel{display:none}
 .lv-subpanel.on{display:block}
 .lv-subpanel h2.sec2:first-child{margin-top:0}
-.juno-table{min-width:1236px;font-size:12.5px}
-.juno-table th{white-space:nowrap}
-.juno-table td.route{white-space:nowrap}
-.juno-table td{padding:9px 10px}
-.juno-table .j-content{line-height:1.7;color:#5f6771}
-.juno-table .j-reward{font-size:11.5px;line-height:1.75;white-space:nowrap}
+.juno-table{width:100%;min-width:960px;table-layout:fixed;font-size:12px}
+.juno-table th{white-space:nowrap;padding:8px 6px;font-size:12px}
+.juno-table td{padding:8px 6px}
+.juno-table .j-name{white-space:nowrap}
+.juno-table .j-content{line-height:1.65;color:#5f6771}
+.juno-table .j-reward{font-size:10.5px;line-height:1.65;white-space:normal}
 .juno-table .j-reward b{color:#1c2026;font-weight:600}
 .juno-table .j-reward .jt{color:#8b939e}
 .juno-table .j-reward .jv{font-variant-numeric:tabular-nums}
-.juno-table .j-per{font-size:12.5px;line-height:1.55}
+.juno-table .j-per{font-size:12px;line-height:1.55}
 .juno-table .j-per b{color:#1c7a52;font-weight:700}
-.juno-table .j-per small{display:block;font-size:10.5px;color:#9aa1aa;margin-top:1px;white-space:nowrap}
-.juno-table .j-nav{line-height:1.85;color:#3d454f}
-.juno-table .j-walk{line-height:1.85;color:#3d454f}
-.juno-table .j-walk code,.juno-table .j-nav code{font-family:Consolas,Menlo,monospace;font-size:11.5px;color:#4f5b68;background:#f3f5f7;border:1px solid #e6e9ee;border-radius:3px;padding:1px 5px;white-space:nowrap}
-.juno-table .j-tag{display:inline-block;padding:1px 6px;border-radius:10px;font-size:11px;line-height:17px;font-weight:600;white-space:nowrap;background:#eef7f2;border:1px solid #cfe7db;color:#1c7a52}
+.juno-table .j-per small{display:block;font-size:10px;color:#9aa1aa;margin-top:1px;white-space:nowrap}
+.juno-table .j-nav{line-height:1.7;color:#3d454f}
+.juno-table .j-walk{line-height:1.65;color:#3d454f}
+.juno-table .j-walk code,.juno-table .j-nav code{font-family:Consolas,Menlo,monospace;font-size:10.5px;color:#4f5b68;background:#f3f5f7;border:1px solid #e6e9ee;border-radius:3px;padding:1px 4px;white-space:nowrap}
+.juno-table .j-tag{display:inline-block;padding:1px 4px;border-radius:10px;font-size:10.5px;line-height:16px;font-weight:600;white-space:nowrap;background:#eef7f2;border:1px solid #cfe7db;color:#1c7a52}
 .juno-table tr[hidden]{display:none}
 @media (max-width:640px){
  .lv-tabs{grid-template-columns:1fr}
@@ -3401,15 +3401,15 @@ const EXP=[
     function perExp(r){ return Number(String(r[5][1]).replace(/,/g,''))/80; }
     function fmtPer(v){ return Math.round(v).toLocaleString('en-US'); }
     function rewardCell(r){
-      return '<span class="jt">100%</span> Base <b class="jv">'+r[5][0]+'</b> / Job <span class="jv">'+r[6][0]+'</span><br>'+
-             '<span class="jt">非周末 250%</span> Base <b class="jv">'+r[5][1]+'</b> / Job <span class="jv">'+r[6][1]+'</span><br>'+
-             '<span class="jt">周末 300%</span> Base <b class="jv">'+r[5][2]+'</b> / Job <span class="jv">'+r[6][2]+'</span>';
+      return '<span class="jt">100%</span> Base <b class="jv">'+r[5][0]+'</b><br><span class="jt">Job</span> <span class="jv">'+r[6][0]+'</span><br>'+
+             '<span class="jt">非周末 250%</span> Base <b class="jv">'+r[5][1]+'</b><br><span class="jt">Job</span> <span class="jv">'+r[6][1]+'</span><br>'+
+             '<span class="jt">周末 300%</span> Base <b class="jv">'+r[5][2]+'</b><br><span class="jt">Job</span> <span class="jv">'+r[6][2]+'</span>';
     }
     function rowHtml(r,i){
       var per=perExp(r), wk=JUNO_WALK[r[2]]||'', nt=JUNO_NOTE[r[2]]||'', tg=JUNO_TAG[r[2]]||'';
       return '<tr data-per="'+per.toFixed(4)+'" data-ord="'+i+'">'+
         '<td class="lv">≥'+r[4]+'</td>'+
-        '<td class="route"><span class="mtag">'+r[1]+'</span>'+r[0]+'</td>'+
+        '<td class="route"><span class="mtag">'+r[1]+'</span><span class="j-name">'+r[0]+'</span></td>'+
         '<td class="rmk j-tagcell"><span class="j-tag">'+tg+'</span></td>'+
         '<td class="mob j-content">'+CONTENT+'</td>'+
         '<td class="rmk j-reward">'+rewardCell(r)+'</td>'+
@@ -3456,15 +3456,15 @@ const EXP=[
         list.push({r:r,i:i,per:perExp(r)});
       });
       var h='<thead><tr>'
-        +'<th style="width:56px;background:#f7fafd">最低等级</th>'
-        +'<th style="width:174px;background:#f7fafd">调查员</th>'
-        +'<th style="width:108px;background:#f7fafd">线路</th>'
-        +'<th style="width:148px;background:#f7fafd">内容</th>'
-        +'<th style="width:176px;background:#f7fafd">奖励</th>'
-        +'<th style="width:106px;background:#f2f8f4">单位经验</th>'
-        +'<th style="width:176px;background:#f7fafd">导航</th>'
-        +'<th style="width:88px;background:#f7fafd">点评</th>'
-        +'<th style="width:204px;background:#f7fafd">走法</th>'
+        +'<th style="width:6%;background:#f7fafd">最低等级</th>'
+        +'<th style="width:13%;background:#f7fafd">调查员</th>'
+        +'<th style="width:9%;background:#f7fafd">线路</th>'
+        +'<th style="width:9%;background:#f7fafd">内容</th>'
+        +'<th style="width:16%;background:#f7fafd">奖励</th>'
+        +'<th style="width:9%;background:#f2f8f4">单位经验</th>'
+        +'<th style="width:16%;background:#f7fafd">导航</th>'
+        +'<th style="width:9%;background:#f7fafd">点评</th>'
+        +'<th style="width:13%;background:#f7fafd">走法</th>'
         +'</tr></thead><tbody>';
       if(grpMap){
         MAPLIST.forEach(function(m){
