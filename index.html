@@ -997,6 +997,72 @@ table.mt tr.mapgrp td{background:#f4f6f9;padding:6px 10px;font-size:12px;color:#
 .lv-minitabs button.on{background:#eaf5ee;border-color:#9cc9b3;color:#1c7a52}
 .lv-taskpanel{display:none}
 .lv-taskpanel.on{display:block}
+
+
+/* ===== 任务计时 ===== */
+.pkact{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:4px;padding:6px 4px 6px 0;min-width:92px}
+.pkact .pkd{margin:0}
+.tmbtn{height:24px;padding:0 8px;border:1px solid #cfd8e3;border-radius:5px;background:#fff;font-family:inherit;font-size:11px;color:#365b86;cursor:pointer;white-space:nowrap}
+.tmbtn:hover{border-color:#9db6d2;background:#f4f8fc}
+.tmbtn.on{border-color:#e19a55;background:#fff5eb;color:#a34e00;font-weight:600}
+.tmavg{font-size:10px;color:#9aa1a9;white-space:nowrap}
+.tmbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 12px;padding:8px 12px;background:#f7fafd;border:1px solid var(--line);border-radius:6px}
+.tmbar .bldclr{height:28px;padding:0 10px;font-size:12px}
+.tmbar .tmexp{border-color:#1c7a52;color:#1c7a52}
+.tmbar .tmexp:hover{background:#f2f8f4}
+.tmbar .tmdel{color:#b53a3a;border-color:#e3bdbd}
+.tmbar .tmdel:hover{background:#fff4f4;border-color:#d99b9b}
+.tmall{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:#5f6771;cursor:pointer;user-select:none}
+.tmall input{accent-color:#1c7a52;cursor:pointer}
+.tmtip{font-size:11.5px;color:#8b929a;margin-left:auto}
+.tmrunbox{margin:0 0 12px;padding:8px 12px;background:#fff8f0;border:1px solid #f0d7b8;border-radius:6px}
+.tmrun-h{font-size:11.5px;font-weight:700;color:#a35b16;margin-bottom:4px}
+.tmrunrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:3px 0;font-size:12px;color:#3d454f}
+.tmrun-name{flex:1;min-width:160px}
+.tmrun-time{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;font-weight:700;color:#a34e00;min-width:56px}
+.tmrunrow .bldclr{height:24px;padding:0 8px;font-size:11px}
+.tmsumgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:8px;margin:0 0 12px}
+.tmsum{padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:#fff}
+.tmsum-name{font-size:12px;font-weight:600;color:#23272d;line-height:1.45}
+.tmsum-val{font-size:12px;color:#5f6771;margin-top:3px}
+.tmsum-val b{color:#1c7a52}
+.tmsum-sub{font-size:11px;color:#9aa1a9;margin-top:2px;line-height:1.5}
+#timerPanel .tmtable{table-layout:fixed;width:100%}
+#timerPanel .tmtable th,#timerPanel .tmtable td{vertical-align:middle}
+#timerPanel .tmtable td{font-size:12px}
+.tmsel{text-align:center}
+.tmsel input{accent-color:#1c7a52;cursor:pointer}
+.tmname{line-height:1.55;word-break:break-word}
+.tmdate{white-space:nowrap;color:#5f6771}
+.tmdur{text-align:center;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:600;color:#1c2026;white-space:nowrap}
+.tmops{text-align:center;white-space:nowrap}
+.tmops .bldclr{height:26px;padding:0 8px;font-size:11px;margin:0 2px}
+.tminput{width:76px;height:26px;padding:0 5px;border:1px solid #9db6d2;border-radius:4px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;text-align:center;color:#1c2026;outline:none}
+.tminput:focus{border-color:#1c7a52;box-shadow:0 0 0 2px rgba(28,122,82,.12)}
+.tmedited{display:inline-block;margin-left:3px;padding:0 3px;border:1px solid #e3c58f;border-radius:3px;font-family:inherit;font-size:9.5px;line-height:14px;color:#a2731c;vertical-align:1px}
+.tmeditrow{background:#f7fbf9}
+.tmsave{color:#1c7a52;border-color:#a9cdbb}
+.tmdel{color:#b53a3a;border-color:#e3bdbd}
+@media(max-width:700px){
+  .pkact{min-width:82px}
+  .pkact .tmbtn{padding:0 6px;font-size:10.5px}
+  .tmtip{margin-left:0;width:100%}
+  .tmtable th:nth-child(3),.tmtable td:nth-child(3){display:none}
+  #timerPanel .tmtable th,#timerPanel .tmtable td{font-size:11.5px}
+}
+
+
+
+.tmmodal{position:fixed;inset:0;z-index:1200;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(20,28,36,.42)}
+.tmmodal[hidden]{display:none}
+.tmmodal-box{width:min(460px,100%);background:#fff;border:1px solid #dfe3e8;border-radius:8px;box-shadow:0 16px 44px rgba(20,28,36,.24);padding:16px 18px 14px}
+.tmmodal-title{font-size:14px;font-weight:700;color:#1c2026;margin-bottom:8px}
+.tmmodal-text{font-size:12.5px;line-height:1.75;color:#3d454f;white-space:pre-line}
+.tmmodal-btns{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:14px}
+.tmmodal-btns .bldclr{height:30px;padding:0 12px;font-size:12px}
+.tmmodal-btns .tmboth{border-color:#1c7a52;background:#f2f8f4;color:#1c7a52;font-weight:600}
+.tmmodal-btns .tmboth:hover{background:#e8f4ec}
+@media(max-width:700px){.tmmodal-box{padding:14px 14px 12px}.tmmodal-btns{gap:6px}.tmmodal-btns .bldclr{padding:0 9px}}
 </style>
 </head>
 <body>
@@ -1429,11 +1495,14 @@ table.mt tr.mapgrp td{background:#f4f6f9;padding:6px 10px;font-size:12px;color:#
 <div class="lv-subpanel" data-lvsub="plan">
 <h2 class="sec2">练级规划 <span class="badge g">乐园看板 + 幻影调查团 + 大日常</span></h2>
 <p class="sub">把今天要做的乐园看板、幻影调查团和 180+ 大日常任务勾上，下面会汇总出要去的地点、要打的怪和合计经验。</p>
-<div class="note"><b>用法：</b>左栏乐园看板（数据已齐的条目才会出现在这里），中栏幻影调查团，右栏 180+ 大日常（艾音贝赫矿山 / 达纳托斯塔 / 海底下层）；勾完看下面「今日总览」。每条右边另有「已完成」勾选：做完的打勾后整条灰显，总览表里对应行也一并变灰；总览表最后一列同样有「已完成」勾选，上下两边实时同步；勾选与已完成标记都记在本机浏览器里，下次打开还在，换设备或清缓存后需重勾。</div>
+<div class="note"><b>用法：</b>左栏乐园看板（数据已齐的条目才会出现在这里），中栏幻影调查团，右栏 180+ 大日常（艾音贝赫矿山 / 达纳托斯塔 / 深渊湖水 / 海底下层）；勾完看下面「今日总览」。每条右边另有「已完成」勾选：做完的打勾后整条灰显，总览表里对应行也一并变灰；总览表最后一列同样有「已完成」勾选，上下两边实时同步；勾选与已完成标记都记在本机浏览器里，下次打开还在，换设备或清缓存后需重勾。</div>
 <div id="planBar"></div>
 <div id="planPick"></div>
 <h2 class="sec2">今日总览</h2>
 <div id="planOut"></div>
+<h2 class="sec2">任务计时记录 <span class="badge g">本地保存</span></h2>
+<p class="sub">每个任务右侧点「计时」开始、再点一次停止；已有任务在计时时再点另一个，会询问「停止上一个」还是「同时计时」。结果自动保存在本机浏览器，可导出 JSON。下面按任务统计次数与平均用时，单条可修改或删除，也可勾选多条批量删除。</p>
+<div id="timerPanel"></div>
 </div>
 </section>
 <section class="lv-panel" data-lvpanel="3" id="lvPanel3">
@@ -4198,6 +4267,27 @@ const DAILY=[
   ]
  },
  {
+  id:'abyss_lake',
+  area:'深渊湖水大日常',
+  tier:'190+',
+  lv:190,
+  map:'深渊湖水',
+  kills:130,
+  planWhat:'特殊颜色的贝勒斯（紫色贝勒斯×20）、调查新种宝箱（珠宝邪恶箱×10）、俄希托斯属性研究（黑色/银色俄希托斯各20）、违反常理的事情（骷髅贝勒斯/骷髅俄希托斯各30）',
+  npc:'民俗学家 玛丽古德',
+  loc:'hugel 广场 102, 148',
+  navi:'/navi hugel 102/148',
+  entryMap:'深渊湖水地下洞穴3层（abyss_03）',
+  entryNpc:'地下4层入口传送门',
+  entryCoord:'91, 110',
+  tasks:[
+   {name:'特殊颜色的贝勒斯', desc:'在深渊湖水地下洞穴4层击杀紫色贝勒斯20只。', exp:null, jexp:null},
+   {name:'调查新种宝箱', desc:'在深渊湖水地下洞穴4层击杀珠宝邪恶箱10只。', exp:null, jexp:null},
+   {name:'俄希托斯属性研究', desc:'在深渊湖水地下洞穴4层击杀黑色俄希托斯、银色俄希托斯各20只。', exp:null, jexp:null},
+   {name:'违反常理的事情', desc:'在深渊湖水地下洞穴4层击杀骷髅贝勒斯、骷髅俄希托斯各30只。', exp:null, jexp:null}
+  ]
+ },
+ {
   id:'sea_upper',
   area:'海底下层大日常',
   tier:'180+',
@@ -4256,6 +4346,7 @@ const DAILY=[
   const KEY='ro_plan_picks_v1';
 
   function clean(s){ return String(s==null?'':s).replace(/<[^>]+>/g,''); }
+  function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
   function num(s){ const n=parseInt(String(s==null?'':s).replace(/[^0-9]/g,''),10); return isNaN(n)?0:n; }
 
   const ITEMS=[];
@@ -4322,7 +4413,11 @@ const DAILY=[
         +'<br><span class="pks">'+it.what+'</span>'
         +(it.note?'<br><span class="pks" style="color:#8a5a00">点评：'+it.note+'</span>':'')
         +'</span></label>'
+        +'<div class="pkact">'
         +'<label class="pkd" title="完成后打勾，整条灰显"><input type="checkbox" class="pkdchk" data-d="'+it.k+'"'+(doneSet[it.k]?' checked':'')+'><span>已完成</span></label>'
+        +'<button type="button" class="tmbtn" data-k="'+it.k+'" data-name="'+esc(it.name)+'" data-map="'+esc(it.map||'')+'" title="开始或停止计时，结果保存在本机">▶ 计时</button>'
+        +'<span class="tmavg" data-tmavg="'+it.k+'">暂无记录</span>'
+        +'</div>'
         +'</div>';
     });
     return h+'</div>';
@@ -4495,6 +4590,7 @@ const DAILY=[
         save(); drawOut();
       });
     });
+    if(window.RoTimer) RoTimer.refresh();
   }
   bindPick();
 
@@ -4544,6 +4640,399 @@ const DAILY=[
   });
 
   drawOut();
+})();
+/* ===== 任务计时：单任务计时 / 本地保存 / 平均用时 / 编辑删除 / 导出 JSON ===== */
+(function(){
+  const RUN_KEY='ro_plan_timer_running_v1';
+  const REC_KEY='ro_plan_timer_records_v1';
+
+  function load(key,fallback){
+    try{
+      const v=JSON.parse(localStorage.getItem(key)||'null');
+      return v==null?fallback:v;
+    }catch(e){ return fallback; }
+  }
+  function save(key,val){
+    try{
+      if(val==null) localStorage.removeItem(key);
+      else localStorage.setItem(key,JSON.stringify(val));
+    }catch(e){}
+  }
+  function esc(s){
+    return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+  function pad(n){ return n<10?'0'+n:String(n); }
+  function fmtDur(sec){
+    sec=Math.max(0,Math.round(Number(sec)||0));
+    const h=Math.floor(sec/3600), m=Math.floor(sec%3600/60), s=sec%60;
+    return h?h+':'+pad(m)+':'+pad(s):pad(m)+':'+pad(s);
+  }
+  function fmtDate(ms){
+    const d=new Date(ms);
+    if(isNaN(d.getTime())) return '—';
+    return pad(d.getMonth()+1)+'-'+pad(d.getDate())+' '+pad(d.getHours())+':'+pad(d.getMinutes());
+  }
+  function parseDur(s){
+    s=String(s||'').trim();
+    if(!s) return null;
+    if(/^\d+$/.test(s)) return parseInt(s,10);
+    const p=s.split(':');
+    if(p.length<2||p.length>3||p.some(function(x){ return !/^\d+$/.test(x); })) return null;
+    let sec=0;
+    p.forEach(function(x){ sec=sec*60+parseInt(x,10); });
+    return sec;
+  }
+
+  let running=load(RUN_KEY,{});
+  if(running&&running.k&&running.start){ const one=running; running={}; running[one.k]=one; }
+  if(!running||typeof running!=='object'||Array.isArray(running)) running={};
+  Object.keys(running).forEach(function(k){
+    if(!running[k]||!running[k].start) delete running[k];
+  });
+  let records=load(REC_KEY,[]);
+  if(!Array.isArray(records)) records=[];
+  records=records.filter(function(r){ return r&&r.id&&typeof r.sec==='number'&&isFinite(r.sec)&&r.sec>=0; });
+  let selected={};
+  let editingId=null;
+
+  function getStats(){
+    const m={};
+    records.forEach(function(r){
+      const k=r.k||'';
+      if(!m[k]) m[k]={n:0,total:0,min:Infinity,max:0,name:r.name||k,map:r.map||''};
+      m[k].n++; m[k].total+=r.sec;
+      if(r.sec<m[k].min) m[k].min=r.sec;
+      if(r.sec>m[k].max) m[k].max=r.sec;
+      if(r.name) m[k].name=r.name;
+      if(r.map) m[k].map=r.map;
+    });
+    Object.keys(m).forEach(function(k){
+      m[k].avg=m[k].total/m[k].n;
+      if(m[k].min===Infinity) m[k].min=0;
+    });
+    return m;
+  }
+
+  function updateRunningLabels(){
+    document.querySelectorAll('[data-tm-run]').forEach(function(el){
+      const r=running[el.dataset.tmRun];
+      el.textContent=r?fmtDur(Math.max(0,Math.floor((Date.now()-r.start)/1000))):'';
+    });
+  }
+
+  function updateButtons(){
+    const stats=getStats();
+    document.querySelectorAll('#planPick .tmbtn').forEach(function(b){
+      const k=b.dataset.k, r=running[k];
+      const isThis=!!r;
+      b.classList.toggle('on',isThis);
+      b.textContent=isThis?('⏹ 停止 '+fmtDur(Math.max(0,Math.floor((Date.now()-r.start)/1000)))):'▶ 计时';
+      b.title=isThis?'点击停止并保存本次计时':'开始计时；若已有任务在计时会询问是否同时计时';
+      const avg=document.querySelector('#planPick .tmavg[data-tmavg="'+k+'"]');
+      if(avg){
+        const st=stats[k];
+        avg.textContent=st?(st.n+' 次 · 平均 '+fmtDur(st.avg)):'暂无记录';
+      }
+    });
+    updateRunningLabels();
+  }
+
+  function renderPanel(){
+    const box=document.getElementById('timerPanel');
+    if(!box) return;
+    const stats=getStats();
+    const byTime=records.slice().sort(function(a,b){ return (b.end||b.start||0)-(a.end||a.start||0); });
+    const totalSec=records.reduce(function(s,r){ return s+r.sec; },0);
+
+    let h='<div class="tmbar">'
+      +'<button type="button" class="bldclr tmexp" data-tm-export title="导出全部计时记录为 JSON 文件">导出 JSON</button>'
+      +'<button type="button" class="bldclr tmdel" data-tm-batch>删除选中</button>'
+      +'<label class="tmall"><input type="checkbox" data-tm-all> 全选</label>'
+      +'<span class="tmtip">共 <b>'+records.length+'</b> 条 · 合计 <b>'+fmtDur(totalSec)+'</b> · 自动保存在本机浏览器</span>'
+      +'</div>';
+
+    const runKeys=Object.keys(running);
+    if(runKeys.length){
+      h+='<div class="tmrunbox"><div class="tmrun-h">正在计时 · '+runKeys.length+' 项</div>';
+      runKeys.forEach(function(k){
+        const r=running[k];
+        h+='<div class="tmrunrow"><span class="tmrun-name">'+esc(r.name||k)+(r.map?' <span class="mtag">'+esc(r.map)+'</span>':'')+'</span>'
+          +'<span class="tmrun-time" data-tm-run="'+esc(k)+'">'+fmtDur(Math.max(0,Math.floor((Date.now()-r.start)/1000)))+'</span>'
+          +'<button type="button" class="bldclr" data-tm-stop="'+esc(k)+'">停止并保存</button></div>';
+      });
+      h+='</div>';
+    }
+
+    const sk=Object.keys(stats).sort(function(a,b){ return stats[b].n-stats[a].n || stats[b].total-stats[a].total; });
+    if(sk.length){
+      h+='<div class="tmsumgrid">';
+      sk.forEach(function(k){
+        const s=stats[k];
+        h+='<div class="tmsum"><div class="tmsum-name">'+esc(s.name)+(s.map?' <span class="mtag">'+esc(s.map)+'</span>':'')+'</div>'
+          +'<div class="tmsum-val"><b>'+s.n+'</b> 次 · 平均 <b>'+fmtDur(s.avg)+'</b></div>'
+          +'<div class="tmsum-sub">最短 '+fmtDur(s.min)+' / 最长 '+fmtDur(s.max)+' / 合计 '+fmtDur(s.total)+'</div></div>';
+      });
+      h+='</div>';
+    }
+
+    if(!records.length){
+      h+='<div class="ph">还没有计时记录。在任务右侧点「▶ 计时」开始，再点「⏹ 停止」保存本次用时。</div>';
+      box.innerHTML=h;
+      return;
+    }
+
+    h+='<div class="tblwrap"><table class="mt tmtable"><thead><tr>'
+      +'<th style="width:42px;background:#f7fafd"><input type="checkbox" data-tm-all title="全选"></th>'
+      +'<th style="background:#f2f8f4">任务</th>'
+      +'<th style="width:118px;background:#f7fafd">开始时间</th>'
+      +'<th style="width:104px;background:#f7fafd;text-align:center">用时</th>'
+      +'<th style="width:152px;background:#f7fafd;text-align:center">操作</th>'
+      +'</tr></thead><tbody>';
+    byTime.forEach(function(r){
+      const isEdit=editingId===r.id;
+      h+='<tr'+(isEdit?' class="tmeditrow"':'')+'>'
+        +'<td class="tmsel"><input type="checkbox" class="tmchk" data-id="'+esc(r.id)+'"'+(selected[r.id]?' checked':'')+'></td>'
+        +'<td class="tmname">'+esc(r.name||r.k||'未命名任务')+(r.map?' <span class="mtag">'+esc(r.map)+'</span>':'')+'</td>'
+        +'<td class="tmdate">'+fmtDate(r.start)+'</td>'
+        +'<td class="tmdur">'+(isEdit
+          ?'<input type="text" class="tminput" data-tm-input value="'+esc(fmtDur(r.sec))+'" aria-label="用时，格式 mm:ss 或秒数">'
+          :fmtDur(r.sec)+(r.edited?' <span class="tmedited" title="已手动修改">改</span>':''))+'</td>'
+        +'<td class="tmops">'+(isEdit
+          ?'<button type="button" class="bldclr tmsave" data-tm-save="'+esc(r.id)+'">保存</button><button type="button" class="bldclr" data-tm-cancel>取消</button>'
+          :'<button type="button" class="bldclr" data-tm-edit="'+esc(r.id)+'">修改</button><button type="button" class="bldclr tmdel" data-tm-del="'+esc(r.id)+'">删除</button>')+'</td>'
+        +'</tr>';
+    });
+    h+='</tbody></table></div>';
+    box.innerHTML=h;
+
+    const all=box.querySelector('[data-tm-all]');
+    if(all) all.checked=records.length>0&&records.every(function(r){ return !!selected[r.id]; });
+    if(editingId){
+      const inp=box.querySelector('[data-tm-input]');
+      if(inp){ inp.focus(); inp.select(); }
+    }
+  }
+
+  function refresh(){
+    updateButtons();
+    renderPanel();
+  }
+
+  let pending=null;
+
+  function ensureModal(){
+    let m=document.getElementById('tmChoice');
+    if(m) return m;
+    m=document.createElement('div');
+    m.id='tmChoice'; m.className='tmmodal'; m.hidden=true;
+    m.innerHTML='<div class="tmmodal-box" role="dialog" aria-modal="true" aria-labelledby="tmChoiceTitle">'
+      +'<div class="tmmodal-title" id="tmChoiceTitle">已有任务正在计时</div>'
+      +'<div class="tmmodal-text" id="tmChoiceText"></div>'
+      +'<div class="tmmodal-btns">'
+      +'<button type="button" class="bldclr" data-tm-choice="stop" id="tmChoiceStop">停止上一个</button>'
+      +'<button type="button" class="bldclr tmboth" data-tm-choice="both">同时计时</button>'
+      +'<button type="button" class="bldclr" data-tm-choice="cancel">取消</button>'
+      +'</div></div>';
+    document.body.appendChild(m);
+    return m;
+  }
+
+  function openChoice(k,name,map){
+    pending={k:k,name:name||k,map:map||''};
+    const m=ensureModal();
+    const keys=Object.keys(running);
+    const names=keys.map(function(x){ return running[x].name||x; });
+    document.getElementById('tmChoiceText').textContent='当前正在计时：'+names.join('、')+'。\n开始「'+(name||k)+'」时，要停止已有计时，还是同时计时？';
+    document.getElementById('tmChoiceStop').textContent=keys.length>1?'停止全部已有':'停止上一个';
+    m.hidden=false;
+    const both=m.querySelector('[data-tm-choice="both"]');
+    if(both) setTimeout(function(){ both.focus(); },0);
+  }
+  function closeChoice(){
+    const m=document.getElementById('tmChoice');
+    if(m) m.hidden=true;
+    pending=null;
+  }
+
+  function addRunning(k,name,map){
+    running[k]={start:Date.now(),k:k,name:name||k,map:map||''};
+    save(RUN_KEY,running);
+    refresh();
+  }
+  function begin(k,name,map){
+    if(running[k]) return;
+    if(Object.keys(running).length){ openChoice(k,name,map); return; }
+    addRunning(k,name,map);
+  }
+  function finish(k){
+    const r=running[k];
+    if(!r) return false;
+    const end=Date.now();
+    const sec=Math.max(1,Math.round((end-r.start)/1000));
+    records.unshift({
+      id:'t'+end.toString(36)+Math.random().toString(36).slice(2,6),
+      k:r.k,
+      name:r.name||r.k,
+      map:r.map||'',
+      start:r.start,
+      end:end,
+      sec:sec,
+      edited:false
+    });
+    delete running[k];
+    save(RUN_KEY,Object.keys(running).length?running:null);
+    save(REC_KEY,records);
+    return true;
+  }
+  function stop(k){
+    if(finish(k)) refresh();
+  }
+  function stopAll(){
+    let any=false;
+    Object.keys(running).forEach(function(k){ if(finish(k)) any=true; });
+    if(any) refresh();
+  }
+
+  document.addEventListener('click',function(e){
+    const t=e.target;
+    if(!t||!t.closest) return;
+
+    if(t.id==='tmChoice'){ closeChoice(); return; }
+    const choice=t.closest('[data-tm-choice]');
+    if(choice){
+      const c=choice.dataset.tmChoice, p=pending;
+      closeChoice();
+      if(!p) return;
+      if(c==='both'){ if(!running[p.k]) addRunning(p.k,p.name,p.map); }
+      else if(c==='stop'){ stopAll(); if(!running[p.k]) addRunning(p.k,p.name,p.map); }
+      return;
+    }
+
+    const tb=t.closest('.tmbtn');
+    if(tb){
+      e.preventDefault();
+      const k=tb.dataset.k;
+      if(running[k]) stop(k);
+      else begin(k,tb.dataset.name,tb.dataset.map);
+      return;
+    }
+
+    const stopBtn=t.closest('[data-tm-stop]');
+    if(stopBtn){ e.preventDefault(); stop(stopBtn.dataset.tmStop); return; }
+
+    const edit=t.closest('[data-tm-edit]');
+    if(edit){ editingId=edit.dataset.tmEdit; renderPanel(); return; }
+
+    const del=t.closest('[data-tm-del]');
+    if(del){
+      const id=del.dataset.tmDel;
+      const r=records.filter(function(x){ return x.id===id; })[0];
+      if(!r) return;
+      if(!window.confirm('删除这条计时记录？\n'+r.name+' · '+fmtDur(r.sec))) return;
+      records=records.filter(function(x){ return x.id!==id; });
+      delete selected[id];
+      if(editingId===id) editingId=null;
+      save(REC_KEY,records);
+      refresh();
+      return;
+    }
+
+    const saveBtn=t.closest('[data-tm-save]');
+    if(saveBtn){
+      const id=saveBtn.dataset.tmSave;
+      const r=records.filter(function(x){ return x.id===id; })[0];
+      const inp=document.querySelector('[data-tm-input]');
+      if(!r||!inp) return;
+      const sec=parseDur(inp.value);
+      if(sec==null){ window.alert('用时格式不正确。请输入 mm:ss（如 12:34）、hh:mm:ss（如 1:02:03）或纯秒数。'); inp.focus(); return; }
+      r.sec=sec;
+      r.end=(r.start||Date.now())+sec*1000;
+      r.edited=true;
+      editingId=null;
+      save(REC_KEY,records);
+      refresh();
+      return;
+    }
+
+    const cancel=t.closest('[data-tm-cancel]');
+    if(cancel){ editingId=null; renderPanel(); return; }
+
+    const batch=t.closest('[data-tm-batch]');
+    if(batch){
+      const ids=Object.keys(selected).filter(function(id){ return records.some(function(r){ return r.id===id; }); });
+      if(!ids.length){ window.alert('请先勾选要删除的计时记录。'); return; }
+      if(!window.confirm('确定删除选中的 '+ids.length+' 条计时记录？删除后不可恢复。')) return;
+      const set={}; ids.forEach(function(id){ set[id]=1; });
+      records=records.filter(function(r){ return !set[r.id]; });
+      selected={};
+      if(editingId&&set[editingId]) editingId=null;
+      save(REC_KEY,records);
+      refresh();
+      return;
+    }
+
+    const exportBtn=t.closest('[data-tm-export]');
+    if(exportBtn){
+      if(!records.length){ window.alert('还没有计时记录可以导出。'); return; }
+      const stats=getStats();
+      const payload={
+        app:'game-hub',
+        type:'ro-plan-timer',
+        version:1,
+        exportedAt:new Date().toISOString(),
+        records:records.slice().sort(function(a,b){ return (a.start||0)-(b.start||0); }).map(function(r){
+          return {
+            id:r.id,
+            taskKey:r.k,
+            taskName:r.name,
+            map:r.map||'',
+            startedAt:new Date(r.start||0).toISOString(),
+            endedAt:new Date(r.end||0).toISOString(),
+            durationSeconds:r.sec,
+            edited:!!r.edited
+          };
+        }),
+        summaries:Object.keys(stats).map(function(k){
+          const s=stats[k];
+          return {taskKey:k,taskName:s.name,taskCount:s.n,averageSeconds:Math.round(s.avg),minSeconds:s.min,maxSeconds:s.max,totalSeconds:s.total};
+        })
+      };
+      const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json;charset=utf-8'});
+      const url=URL.createObjectURL(blob);
+      const d=new Date();
+      const name='ro-plan-timer-'+d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+'-'+pad(d.getHours())+pad(d.getMinutes())+'.json';
+      const a=document.createElement('a');
+      a.href=url; a.download=name;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function(){ URL.revokeObjectURL(url); },1000);
+      return;
+    }
+  });
+
+  document.addEventListener('change',function(e){
+    const t=e.target;
+    if(!t) return;
+    if(t.classList&&t.classList.contains('tmchk')){
+      const id=t.dataset.id;
+      if(t.checked) selected[id]=1; else delete selected[id];
+      const all=document.querySelector('#timerPanel [data-tm-all]');
+      if(all) all.checked=records.length>0&&records.every(function(r){ return !!selected[r.id]; });
+      return;
+    }
+    if(t.hasAttribute&&t.hasAttribute('data-tm-all')){
+      selected={};
+      if(t.checked) records.forEach(function(r){ selected[r.id]=1; });
+      renderPanel();
+    }
+  });
+
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'&&pending) closeChoice();
+  });
+
+  window.RoTimer={ refresh:refresh, update:updateButtons };
+  refresh();
+  setInterval(updateButtons,1000);
 })();
 /* 由 ro_ep19/build_gear_data.py 自动生成，请勿手改 */
 const GEAR_DATA = {"auto":{"version":"EP17.2","title":"全自动(印记)装备","items":[{"id":450218,"name":"全自动机甲A型(印记)","pos":"盔甲","level":160,"slot":1,"desc":"以霸肋门德大宅的尖端技术改良而成的战斗铠甲A型。据说安装各种模组还能提升能力。不可进行一般精炼。ATK+125。精炼每+2时，ATK+10。精炼+7时，攻击速度增加(攻击后延迟-15%)。搭配全自动推进翼A型(印记)时，ATK+50。搭配全自动推进翼B型(印记)时，技能后延迟-10%。防御:135。","groups":[{"tier":"史诗附魔","items":[{"n":"龙之气息","c":"2次","e":"龙之气息、龙之气息-水伤害+15%。 精炼+9时，龙之气息、龙之气息-水伤害追加+3%。 精炼+11时，龙之气息、龙之气息-水伤害追加+7%。"},{"n":"冲击波爆裂","c":"2次","e":"音速冲击波、致命爆裂伤害+15%。 精炼+9时，音速冲击波、致命爆裂伤害追加+3%。 精炼+11时，音速冲击波伤害追加+7%，致命爆裂技能冷却时间-0.25秒。"},{"n":"螺旋穿刺","c":"2次","e":"螺旋击刺、百矛穿刺伤害+15%。 精炼+9时，螺旋击刺、百矛穿刺伤害追加+3%。 精炼+11时，螺旋击刺伤害追加+7%，百矛穿刺技能冷却时间-0.25秒。"},{"n":"毁灭盾击","c":"2次","e":"大地毁灭、重压盾击伤害+15%。 精炼+9时，大地毁灭、重压盾击伤害追加+3%。 精炼+11时，大地毁灭、重压盾击伤害追加+7%。"},{"n":"放逐加农炮","c":"2次","e":"放逐攻击、加农炮攻击伤害+15%。 精炼+9时，放逐攻击、加农炮攻击伤害追加+3%。 精炼+11时，放逐攻击、加农炮攻击伤害追加+7%。"},{"n":"创世威压","c":"2次","e":"神之威压、创世之光伤害+15%。 精炼+9时，神之威压、创世之光伤害追加+3%。 精炼+11时，神之威压、创世之光伤害追加+7%。"},{"n":"喷射加农炮","c":"2次","e":"喷射飞拳、加农炮伤害+15%。 精炼+9时，喷射飞拳、加农炮伤害追加+3%。 精炼+11时，喷射飞拳、加农炮伤害追加+7%。"},{"n":"冷却火焰喷射","c":"2次","e":"液体冷却弹、火焰喷射器伤害+15%。 精炼+9时，液体冷却弹、火焰喷射器伤害追加+3%。 精炼+11时，液体冷却弹、火焰喷射器伤害追加+7%。"},{"n":"飓风挥斧","c":"2次","e":"战斧飓风、挥斧重击伤害+15%。 精炼+9时，战斧飓风、挥斧重击伤害追加+3%。 精炼+11时，战斧飓风、挥斧重击伤害追加+7%。"},{"n":"加农炮龙卷风","c":"2次","e":"手推车龙卷风、手推车加农炮伤害+15%。 精炼+9时，手推车龙卷风、手推车加农炮伤害追加+3%。 精炼+11时，手推车龙卷风、手推车加农炮伤害追加+7%。"},{"n":"疯狂曼陀罗魔花","c":"2次","e":"疯狂野草伤害+15%，曼陀罗魔花的尖叫技能冷却时间-0.3秒。 精炼+9时，疯狂野草伤害追加+3%，曼陀罗魔花的尖叫技能冷却时间追加-0.3秒。 精炼+11时，疯狂野草伤害追加+7%，曼陀罗魔花的尖叫技能冷却时间追加-0.4秒。"},{"n":"强酸爆炸","c":"2次","e":"强酸火烟瓶投掷、爆炸孢子伤害+15%。 精炼+9时，强酸火烟瓶投掷、爆炸孢子伤害追加+3%。 精炼+11时，强酸火烟瓶投掷、爆炸孢子伤害追加+7%。"},{"n":"音速十字斩","c":"2次","e":"音速投掷、十字斩伤害+15%。 精炼+9时，音速投掷、十字斩伤害追加+3%。 精炼+11时，音速投掷、十字斩伤害追加+7%。"},{"n":"十字斩刀刃","c":"2次","e":"回旋十字斩、回旋刀刃伤害+15%。 精炼+9时，回旋十字斩、回旋刀刃伤害追加+3%。 精炼+11时，回旋十字斩、回旋刀刃伤害追加+7%。"},{"n":"震波反击斩","c":"2次","e":"心灵震波、反击斩伤害+15%。 精炼+9时，心灵震波、反击斩伤害追加+3%。 精炼+11时，心灵震波、反击斩伤害追加+7%。"},{"n":"致命潜击","c":"2次","e":"致命威胁、潜击伤害+15%。 精炼+9时，致命威胁、潜击伤害追加+3%。 精炼+11时，致命威胁、潜击伤害追加+7%。"},{"n":"魅影念咒","c":"2次","e":"所有属性魔法伤害+15%。 精炼+9时，所有属性魔法伤害追加+3%。 精炼+11时，所有属性魔法伤害追加+7%。"},{"n":"三角射击","c":"2次","e":"三角射击伤害+15%，远程物理伤害+10%。 精炼+9时，三角射击伤害追加+3%。 精炼+11时，三角射击伤害追加+7%，远程物理伤害追加+5%。"},{"n":"碧血翻身","c":"2次","e":"碧血陨石、地牛翻身伤害+15%。 精炼+9时，碧血陨石、地牛翻身伤害追加+3%。 精炼+11时，碧血陨石、地牛翻身伤害追加+7%。"},{"n":"冻僵电击","c":"2次","e":"冻僵术、连锁电击伤害+15%。 精炼+9时，冻僵术、连锁电击伤害追加+3%。 精炼+11时，冻僵术、连锁电击伤害追加+7%。"},{"n":"彗星漩涡","c":"2次","e":"毁灭彗星、属性漩涡伤害+15%。 精炼+9时，毁灭彗星、属性漩涡伤害追加+3%。 精炼+11时，毁灭彗星、属性漩涡伤害追加+7%。"},{"n":"元素箭","c":"2次","e":"火箭术、冰箭术、雷击术伤害+15%。 精炼+9时，火箭术、冰箭术、雷击术伤害追加+3%。 精炼+11时，火箭术、冰箭术、雷击术伤害追加+7%。"},{"n":"自然波加热","c":"2次","e":"超自然波伤害+15%，加热术技能冷却时间-1秒。 精炼+9时，超自然波伤害追加+3%，加热术技能冷却时间追加-2秒。 精炼+11时，超自然波伤害追加+7%，加热术技能冷却时间追加-4秒。"},{"n":"钻石坟场","c":"2次","e":"钻石星尘、大地坟场伤害+15%。 精炼+9时，钻石星尘、大地坟场伤害追加+3%。 精炼+11时，钻石星尘、大地坟场伤害追加+7%。"},{"n":"驱魔讴歌","c":"2次","e":"十字驱魔攻击、讴歌伤害+15%。 精炼+9时，十字驱魔攻击、讴歌伤害追加+3%。 精炼+11时，十字驱魔攻击、讴歌伤害追加+7%。"},{"n":"神圣审判","c":"2次","e":"神圣之光、审判伤害+15%。 精炼+9时，神圣之光、审判伤害追加+3%。 精炼+11时，神圣之光、审判伤害追加+7%。"},{"n":"二道殿堂","c":"2次","e":"二道圣光伤害+15%，神圣殿堂技能冷却时间-2秒。 精炼+9时，二道圣光伤害追加+3%，神圣殿堂技能冷却时间追加-3秒。 精炼+11时，二道圣光伤害追加+7%，神圣殿堂技能冷却时间追加-5秒。"},{"n":"虎炮崩坠","c":"2次","e":"虎炮、大缠崩坠伤害+15%。 精炼+9时，虎炮、大缠崩坠伤害追加+3%。 精炼+11时，虎炮、大缠崩坠伤害追加+7%。"},{"n":"爆气身弹","c":"2次","e":"爆气散弹、修罗身弹伤害+15%。 精炼+9时，爆气散弹、修罗身弹伤害追加+3%。 精炼+11时，爆气散弹、修罗身弹伤害追加+7%。"},{"n":"猛龙崩击","c":"2次","e":"猛龙过江、气绝崩击伤害+15%。 精炼+9时，猛龙过江、气绝崩击伤害追加+3%。 精炼+11时，猛龙过江、气绝崩击伤害追加+7%。"},{"n":"榴霰弹","c":"2次","e":"榴霰弹伤害+15%。 精炼+9时，榴霰弹伤害追加+3%。 精炼+11时，榴霰弹伤害追加+7%。"},{"n":"锐利射击","c":"2次","e":"锐利射击伤害+15%，暴击伤害+10%。 精炼+9时，锐利射击伤害追加+3%。 精炼+11时，锐利射击伤害追加+7%，暴击伤害追加+5%。"},{"n":"瞄准风暴","c":"2次","e":"瞄准标靶、箭雨风暴伤害+15%。 精炼+9时，瞄准标靶、箭雨风暴伤害追加+3%。 精炼+11时，瞄准标靶、箭雨风暴伤害追加+7%。"},{"n":"重金属共鸣","c":"2次","e":"重金属音乐、巨大共鸣伤害+15%。 精炼+9时，重金属音乐、巨大共鸣伤害追加+3%。 精炼+11时，重金属音乐、巨大共鸣伤害追加+7%。"},{"n":"残响","c":"2次","e":"残响伤害+15%。 精炼+9时，残响伤害追加+3%。 精炼+11时，残响伤害追加+7%。"},{"n":"乱舞大暴雨","c":"2次","e":"奥义箭乱舞、大暴雨伤害+15%。 精炼+9时，奥义箭乱舞、大暴雨伤害追加+3%。 精炼+11时，奥义箭乱舞、大暴雨伤害追加+7%。"},{"n":"红焰爆炸","c":"2次","e":"红焰脚、太阳爆炸伤害+15%。 精炼+9时，红焰脚、太阳爆炸伤害追加+3%。 精炼+11时，红焰脚、太阳爆炸伤害追加+7%。"},{"n":"朔月满月","c":"2次","e":"朔月脚、满月脚伤害+15%。 精炼+9时，朔月脚、满月脚伤害追加+3%。 精炼+11时，朔月脚、满月脚伤害追加+7%，暴击伤害+5%。"},{"n":"闪光陨落","c":"2次","e":"闪光脚、流星陨落伤害+15%。 精炼+9时，闪光脚、流星陨落伤害追加+3%。 精炼+11时，闪光脚、流星陨落伤害追加+7%。"},{"n":"艾斯核","c":"2次","e":"艾斯麻、艾斯核伤害+15%。 精炼+9时，艾斯麻、艾斯核伤害追加+3%。 精炼+11时，艾斯麻、艾斯核伤害追加+7%。"},{"n":"艾斯帕","c":"2次","e":"艾斯帕+15%。 精炼+9时，艾斯帕伤害追加+3%。 精炼+11时，艾斯帕伤害追加+7%。"},{"n":"邪灵爆炸","c":"2次","e":"邪灵爆炸伤害+15%。 精炼+9时，邪灵爆炸伤害追加+3%。 精炼+11时，邪灵爆炸伤害追加+7%。"},{"n":"亡命天神暗舞","c":"2次","e":"亡命之徒、杀戮暗舞、天神愤怒伤害+15%。 精炼+9时，亡命之徒、杀戮暗舞、天神愤怒伤害追加+3%。 精炼+11时，亡命之徒、杀戮暗舞、天神愤怒伤害追加+7%。"},{"n":"火焰怒吼摆尾","c":"2次","e":"火焰暴雨、破坏怒吼、魔兽摆尾伤害+15%。 精炼+9时，火焰暴雨、破坏怒吼、魔兽摆尾伤害追加+3%。 精炼+11时，火焰暴雨、破坏怒吼、魔兽摆尾伤害追加+7%。"},{"n":"风暴驱逐舞蹈","c":"2次","e":"粉碎风暴、强制驱逐、圆桌舞蹈伤害+15%。 精炼+9时，粉碎风暴、强制驱逐、圆桌舞蹈伤害追加+3%。 精炼+11时，粉碎风暴、强制驱逐、圆桌舞蹈伤害追加+7%。"},{"n":"忍术","c":"2次","e":"火炎花、冰闪枪、风刃伤害+15%。 精炼+9时，火炎花、冰闪枪、风刃伤害追加+3%。 精炼+11时，火炎花、冰闪枪、风刃伤害追加+7%。"},{"n":"幽冥十字斩","c":"2次","e":"幽冥十字斩伤害+15%。 精炼+9时，幽冥十字斩伤害追加+3%。 精炼+11时，幽冥十字斩伤害追加+7%。"},{"n":"禁术","c":"2次","e":"爆炎龙、冰晶落、朔风伤害+15%。 精炼+9时，爆炎龙、冰晶落、朔风伤害追加+3%。 精炼+11时，爆炎龙、冰晶落、朔风伤害追加+7%。"},{"n":"海洋力量","c":"2次","e":"金枪鱼派对、美味的鲜虾派对技能冷却时间-0.5秒。 精炼+9时，金枪鱼派对、美味的鲜虾派对技能冷却时间追加-1秒。 精炼+11时，金枪鱼派对、美味的鲜虾派对技能冷却时间追加-1.5秒。"},{"n":"大地力量","c":"2次","e":"猕猴桃梗枪、猫薄荷陨石伤害+15%。 精炼+9时，猕猴桃梗枪、猫薄荷陨石伤害追加+3%。 精炼+11时，猕猴桃梗枪、猫薄荷陨石伤害追加+7%。"},{"n":"生命力量","c":"2次","e":"小鸡啄击、疯兔胡萝卜重击伤害+15%。 精炼+9时，小鸡啄击、疯兔胡萝卜重击伤害追加+3%。 精炼+11时，小鸡啄击、疯兔胡萝卜重击伤害追加+7%。"}]},{"tier":"一般附魔","items":[{"n":"DEF","c":"3次","e":"DEF+150。 精炼+9时，DEF追加+75。 精炼+11时，DEF追加+75。"},{"n":"MDEF","c":"3次","e":"MDEF+15。 精炼+9时，MDEF追加+7。 精炼+11时，MDEF追加+7。"}]},{"tier":"稀有附魔","items":[{"n":"ATK","c":"2次","e":"ATK+5%，ATK+75。 精炼+9时，近距离物理伤害+2%。 精炼+11时，近距离物理伤害追加+3%。"},{"n":"MATK","c":"2次","e":"MATK+5%，MATK+75。 精炼+9时，MATK追加+2%。 精炼+11时，MATK追加+3%。"},{"n":"Archer","c":"2次","e":"远程物理伤害+3%。 精炼+9时，远程物理伤害追加+3%。 精炼+11时，远程物理伤害追加+3%。"}]},{"tier":"独特附魔","items":[{"n":"魔法力量","c":"1次","e":"MATK+20，变动咏唱时间-10%，所有属性魔法伤害+2%。 精炼+9时，所有属性魔法伤害追加+1%。 精炼+11时，所有属性魔法伤害追加+2%。"},{"n":"攻击力量","c":"1次","e":"ATK+20，近距离物理伤害+10%，对所有体型敌人的物理伤害+3%。 精炼+9时，对所有体型敌人的物理伤害追加+1%。 精炼+11时，对所有体型敌人的物理伤害追加+1%。"},{"n":"射程力量","c":"1次","e":"ATK+20，远程物理伤害+10%，对所有体型敌人的物理伤害+3%。 精炼+9时，对所有体型敌人的物理伤害追加+1%。 精炼+11时，对所有体型敌人的物理伤害追加+1%。"},{"n":"暴击力量","c":"1次","e":"CRI+5，暴击伤害+10%，对所有体型敌人的物理伤害+3%。 精炼+9时，对所有体型敌人的物理伤害追加+1%。 精炼+11时，对所有体型敌人的物理伤害追加+1%。"},{"n":"恢复力量","c":"1次","e":"MATK+20，变动咏唱时间-10%，治愈恢复量+5%。 精炼+9时，治愈恢复量追加+5%。 精炼+11时，治愈恢复量追加+5%。"},{"n":"反射机甲","c":"1次","e":"受到的反射伤害-2%。 精炼+9时，受到的反射伤害追加-2%。 精炼+11时，受到的反射伤害追加-3%。"},{"n":"Delay","c":"1次","e":"技能后延迟-4%。 精炼+9时，技能后延迟追加-6%。 精炼+11时，技能后延迟追加-6%。"},{"n":"洪荒之力","c":"1次","e":"ATK+3%，MATK+3%。 精炼+9时，ATK、MATK追加+3%。 精炼+11时，ATK、MATK追加+4%。"}]}]},{"id":450219,"name":"全自动机甲B型(印记)","pos":"盔甲","level":160,"slot":1,"desc":"以霸肋门德大宅的尖端技术改良而成的战斗铠甲B型。据说安装各种模组还能提升能力。不可进行一般精炼。MATK+125。精炼每+2时，MATK+10。精炼+7时，变动咏唱-15%。搭配全自动推进翼A型(印记)时，攻击速度增加(攻击后延迟-10%)。搭配全自动推进翼B型(印记)时，MATK+50。防御:135。","groups":[{"tier":"史诗附魔","items":[{"n":"龙之气息","c":"2次","e":"龙之气息、龙之气息-水伤害+15%。 精炼+9时，龙之气息、龙之气息-水伤害追加+3%。 精炼+11时，龙之气息、龙之气息-水伤害追加+7%。"},{"n":"冲击波爆裂","c":"2次","e":"音速冲击波、致命爆裂伤害+15%。 精炼+9时，音速冲击波、致命爆裂伤害追加+3%。 精炼+11时，音速冲击波伤害追加+7%，致命爆裂技能冷却时间-0.25秒。"},{"n":"螺旋穿刺","c":"2次","e":"螺旋击刺、百矛穿刺伤害+15%。 精炼+9时，螺旋击刺、百矛穿刺伤害追加+3%。 精炼+11时，螺旋击刺伤害追加+7%，百矛穿刺技能冷却时间-0.25秒。"},{"n":"毁灭盾击","c":"2次","e":"大地毁灭、重压盾击伤害+15%。 精炼+9时，大地毁灭、重压盾击伤害追加+3%。 精炼+11时，大地毁灭、重压盾击伤害追加+7%。"},{"n":"放逐加农炮","c":"2次","e":"放逐攻击、加农炮攻击伤害+15%。 精炼+9时，放逐攻击、加农炮攻击伤害追加+3%。 精炼+11时，放逐攻击、加农炮攻击伤害追加+7%。"},{"n":"创世威压","c":"2次","e":"神之威压、创世之光伤害+15%。 精炼+9时，神之威压、创世之光伤害追加+3%。 精炼+11时，神之威压、创世之光伤害追加+7%。"},{"n":"喷射加农炮","c":"2次","e":"喷射飞拳、加农炮伤害+15%。 精炼+9时，喷射飞拳、加农炮伤害追加+3%。 精炼+11时，喷射飞拳、加农炮伤害追加+7%。"},{"n":"冷却火焰喷射","c":"2次","e":"液体冷却弹、火焰喷射器伤害+15%。 精炼+9时，液体冷却弹、火焰喷射器伤害追加+3%。 精炼+11时，液体冷却弹、火焰喷射器伤害追加+7%。"},{"n":"飓风挥斧","c":"2次","e":"战斧飓风、挥斧重击伤害+15%。 精炼+9时，战斧飓风、挥斧重击伤害追加+3%。 精炼+11时，战斧飓风、挥斧重击伤害追加+7%。"},{"n":"加农炮龙卷风","c":"2次","e":"手推车龙卷风、手推车加农炮伤害+15%。 精炼+9时，手推车龙卷风、手推车加农炮伤害追加+3%。 精炼+11时，手推车龙卷风、手推车加农炮伤害追加+7%。"},{"n":"疯狂曼陀罗魔花","c":"2次","e":"疯狂野草伤害+15%，曼陀罗魔花的尖叫技能冷却时间-0.3秒。 精炼+9时，疯狂野草伤害追加+3%，曼陀罗魔花的尖叫技能冷却时间追加-0.3秒。 精炼+11时，疯狂野草伤害追加+7%，曼陀罗魔花的尖叫技能冷却时间追加-0.4秒。"},{"n":"强酸爆炸","c":"2次","e":"强酸火烟瓶投掷、爆炸孢子伤害+15%。 精炼+9时，强酸火烟瓶投掷、爆炸孢子伤害追加+3%。 精炼+11时，强酸火烟瓶投掷、爆炸孢子伤害追加+7%。"},{"n":"音速十字斩","c":"2次","e":"音速投掷、十字斩伤害+15%。 精炼+9时，音速投掷、十字斩伤害追加+3%。 精炼+11时，音速投掷、十字斩伤害追加+7%。"},{"n":"十字斩刀刃","c":"2次","e":"回旋十字斩、回旋刀刃伤害+15%。 精炼+9时，回旋十字斩、回旋刀刃伤害追加+3%。 精炼+11时，回旋十字斩、回旋刀刃伤害追加+7%。"},{"n":"震波反击斩","c":"2次","e":"心灵震波、反击斩伤害+15%。 精炼+9时，心灵震波、反击斩伤害追加+3%。 精炼+11时，心灵震波、反击斩伤害追加+7%。"},{"n":"致命潜击","c":"2次","e":"致命威胁、潜击伤害+15%。 精炼+9时，致命威胁、潜击伤害追加+3%。 精炼+11时，致命威胁、潜击伤害追加+7%。"},{"n":"魅影念咒","c":"2次","e":"所有属性魔法伤害+15%。 精炼+9时，所有属性魔法伤害追加+3%。 精炼+11时，所有属性魔法伤害追加+7%。"},{"n":"三角射击","c":"2次","e":"三角射击伤害+15%，远程物理伤害+10%。 精炼+9时，三角射击伤害追加+3%。 精炼+11时，三角射击伤害追加+7%，远程物理伤害追加+5%。"},{"n":"碧血翻身","c":"2次","e":"碧血陨石、地牛翻身伤害+15%。 精炼+9时，碧血陨石、地牛翻身伤害追加+3%。 精炼+11时，碧血陨石、地牛翻身伤害追加+7%。"},{"n":"冻僵电击","c":"2次","e":"冻僵术、连锁电击伤害+15%。 精炼+9时，冻僵术、连锁电击伤害追加+3%。 精炼+11时，冻僵术、连锁电击伤害追加+7%。"},{"n":"彗星漩涡","c":"2次","e":"毁灭彗星、属性漩涡伤害+15%。 精炼+9时，毁灭彗星、属性漩涡伤害追加+3%。 精炼+11时，毁灭彗星、属性漩涡伤害追加+7%。"},{"n":"元素箭","c":"2次","e":"火箭术、冰箭术、雷击术伤害+15%。 精炼+9时，火箭术、冰箭术、雷击术伤害追加+3%。 精炼+11时，火箭术、冰箭术、雷击术伤害追加+7%。"},{"n":"自然波加热","c":"2次","e":"超自然波伤害+15%，加热术技能冷却时间-1秒。 精炼+9时，超自然波伤害追加+3%，加热术技能冷却时间追加-2秒。 精炼+11时，超自然波伤害追加+7%，加热术技能冷却时间追加-4秒。"},{"n":"钻石坟场","c":"2次","e":"钻石星尘、大地坟场伤害+15%。 精炼+9时，钻石星尘、大地坟场伤害追加+3%。 精炼+11时，钻石星尘、大地坟场伤害追加+7%。"},{"n":"驱魔讴歌","c":"2次","e":"十字驱魔攻击、讴歌伤害+15%。 精炼+9时，十字驱魔攻击、讴歌伤害追加+3%。 精炼+11时，十字驱魔攻击、讴歌伤害追加+7%。"},{"n":"神圣审判","c":"2次","e":"神圣之光、审判伤害+15%。 精炼+9时，神圣之光、审判伤害追加+3%。 精炼+11时，神圣之光、审判伤害追加+7%。"},{"n":"二道殿堂","c":"2次","e":"二道圣光伤害+15%，神圣殿堂技能冷却时间-2秒。 精炼+9时，二道圣光伤害追加+3%，神圣殿堂技能冷却时间追加-3秒。 精炼+11时，二道圣光伤害追加+7%，神圣殿堂技能冷却时间追加-5秒。"},{"n":"虎炮崩坠","c":"2次","e":"虎炮、大缠崩坠伤害+15%。 精炼+9时，虎炮、大缠崩坠伤害追加+3%。 精炼+11时，虎炮、大缠崩坠伤害追加+7%。"},{"n":"爆气身弹","c":"2次","e":"爆气散弹、修罗身弹伤害+15%。 精炼+9时，爆气散弹、修罗身弹伤害追加+3%。 精炼+11时，爆气散弹、修罗身弹伤害追加+7%。"},{"n":"猛龙崩击","c":"2次","e":"猛龙过江、气绝崩击伤害+15%。 精炼+9时，猛龙过江、气绝崩击伤害追加+3%。 精炼+11时，猛龙过江、气绝崩击伤害追加+7%。"},{"n":"榴霰弹","c":"2次","e":"榴霰弹伤害+15%。 精炼+9时，榴霰弹伤害追加+3%。 精炼+11时，榴霰弹伤害追加+7%。"},{"n":"锐利射击","c":"2次","e":"锐利射击伤害+15%，暴击伤害+10%。 精炼+9时，锐利射击伤害追加+3%。 精炼+11时，锐利射击伤害追加+7%，暴击伤害追加+5%。"},{"n":"瞄准风暴","c":"2次","e":"瞄准标靶、箭雨风暴伤害+15%。 精炼+9时，瞄准标靶、箭雨风暴伤害追加+3%。 精炼+11时，瞄准标靶、箭雨风暴伤害追加+7%。"},{"n":"重金属共鸣","c":"2次","e":"重金属音乐、巨大共鸣伤害+15%。 精炼+9时，重金属音乐、巨大共鸣伤害追加+3%。 精炼+11时，重金属音乐、巨大共鸣伤害追加+7%。"},{"n":"残响","c":"2次","e":"残响伤害+15%。 精炼+9时，残响伤害追加+3%。 精炼+11时，残响伤害追加+7%。"},{"n":"乱舞大暴雨","c":"2次","e":"奥义箭乱舞、大暴雨伤害+15%。 精炼+9时，奥义箭乱舞、大暴雨伤害追加+3%。 精炼+11时，奥义箭乱舞、大暴雨伤害追加+7%。"},{"n":"红焰爆炸","c":"2次","e":"红焰脚、太阳爆炸伤害+15%。 精炼+9时，红焰脚、太阳爆炸伤害追加+3%。 精炼+11时，红焰脚、太阳爆炸伤害追加+7%。"},{"n":"朔月满月","c":"2次","e":"朔月脚、满月脚伤害+15%。 精炼+9时，朔月脚、满月脚伤害追加+3%。 精炼+11时，朔月脚、满月脚伤害追加+7%，暴击伤害+5%。"},{"n":"闪光陨落","c":"2次","e":"闪光脚、流星陨落伤害+15%。 精炼+9时，闪光脚、流星陨落伤害追加+3%。 精炼+11时，闪光脚、流星陨落伤害追加+7%。"},{"n":"艾斯核","c":"2次","e":"艾斯麻、艾斯核伤害+15%。 精炼+9时，艾斯麻、艾斯核伤害追加+3%。 精炼+11时，艾斯麻、艾斯核伤害追加+7%。"},{"n":"艾斯帕","c":"2次","e":"艾斯帕+15%。 精炼+9时，艾斯帕伤害追加+3%。 精炼+11时，艾斯帕伤害追加+7%。"},{"n":"邪灵爆炸","c":"2次","e":"邪灵爆炸伤害+15%。 精炼+9时，邪灵爆炸伤害追加+3%。 精炼+11时，邪灵爆炸伤害追加+7%。"},{"n":"亡命天神暗舞","c":"2次","e":"亡命之徒、杀戮暗舞、天神愤怒伤害+15%。 精炼+9时，亡命之徒、杀戮暗舞、天神愤怒伤害追加+3%。 精炼+11时，亡命之徒、杀戮暗舞、天神愤怒伤害追加+7%。"},{"n":"火焰怒吼摆尾","c":"2次","e":"火焰暴雨、破坏怒吼、魔兽摆尾伤害+15%。 精炼+9时，火焰暴雨、破坏怒吼、魔兽摆尾伤害追加+3%。 精炼+11时，火焰暴雨、破坏怒吼、魔兽摆尾伤害追加+7%。"},{"n":"风暴驱逐舞蹈","c":"2次","e":"粉碎风暴、强制驱逐、圆桌舞蹈伤害+15%。 精炼+9时，粉碎风暴、强制驱逐、圆桌舞蹈伤害追加+3%。 精炼+11时，粉碎风暴、强制驱逐、圆桌舞蹈伤害追加+7%。"},{"n":"忍术","c":"2次","e":"火炎花、冰闪枪、风刃伤害+15%。 精炼+9时，火炎花、冰闪枪、风刃伤害追加+3%。 精炼+11时，火炎花、冰闪枪、风刃伤害追加+7%。"},{"n":"幽冥十字斩","c":"2次","e":"幽冥十字斩伤害+15%。 精炼+9时，幽冥十字斩伤害追加+3%。 精炼+11时，幽冥十字斩伤害追加+7%。"},{"n":"禁术","c":"2次","e":"爆炎龙、冰晶落、朔风伤害+15%。 精炼+9时，爆炎龙、冰晶落、朔风伤害追加+3%。 精炼+11时，爆炎龙、冰晶落、朔风伤害追加+7%。"},{"n":"海洋力量","c":"2次","e":"金枪鱼派对、美味的鲜虾派对技能冷却时间-0.5秒。 精炼+9时，金枪鱼派对、美味的鲜虾派对技能冷却时间追加-1秒。 精炼+11时，金枪鱼派对、美味的鲜虾派对技能冷却时间追加-1.5秒。"},{"n":"大地力量","c":"2次","e":"猕猴桃梗枪、猫薄荷陨石伤害+15%。 精炼+9时，猕猴桃梗枪、猫薄荷陨石伤害追加+3%。 精炼+11时，猕猴桃梗枪、猫薄荷陨石伤害追加+7%。"},{"n":"生命力量","c":"2次","e":"小鸡啄击、疯兔胡萝卜重击伤害+15%。 精炼+9时，小鸡啄击、疯兔胡萝卜重击伤害追加+3%。 精炼+11时，小鸡啄击、疯兔胡萝卜重击伤害追加+7%。"}]},{"tier":"一般附魔","items":[{"n":"DEF","c":"3次","e":"DEF+150。 精炼+9时，DEF追加+75。 精炼+11时，DEF追加+75。"},{"n":"MDEF","c":"3次","e":"MDEF+15。 精炼+9时，MDEF追加+7。 精炼+11时，MDEF追加+7。"}]},{"tier":"稀有附魔","items":[{"n":"ATK","c":"2次","e":"ATK+5%，ATK+75。 精炼+9时，近距离物理伤害+2%。 精炼+11时，近距离物理伤害追加+3%。"},{"n":"MATK","c":"2次","e":"MATK+5%，MATK+75。 精炼+9时，MATK追加+2%。 精炼+11时，MATK追加+3%。"},{"n":"Archer","c":"2次","e":"远程物理伤害+3%。 精炼+9时，远程物理伤害追加+3%。 精炼+11时，远程物理伤害追加+3%。"}]},{"tier":"独特附魔","items":[{"n":"魔法力量","c":"1次","e":"MATK+20，变动咏唱时间-10%，所有属性魔法伤害+2%。 精炼+9时，所有属性魔法伤害追加+1%。 精炼+11时，所有属性魔法伤害追加+2%。"},{"n":"攻击力量","c":"1次","e":"ATK+20，近距离物理伤害+10%，对所有体型敌人的物理伤害+3%。 精炼+9时，对所有体型敌人的物理伤害追加+1%。 精炼+11时，对所有体型敌人的物理伤害追加+1%。"},{"n":"射程力量","c":"1次","e":"ATK+20，远程物理伤害+10%，对所有体型敌人的物理伤害+3%。 精炼+9时，对所有体型敌人的物理伤害追加+1%。 精炼+11时，对所有体型敌人的物理伤害追加+1%。"},{"n":"暴击力量","c":"1次","e":"CRI+5，暴击伤害+10%，对所有体型敌人的物理伤害+3%。 精炼+9时，对所有体型敌人的物理伤害追加+1%。 精炼+11时，对所有体型敌人的物理伤害追加+1%。"},{"n":"恢复力量","c":"1次","e":"MATK+20，变动咏唱时间-10%，治愈恢复量+5%。 精炼+9时，治愈恢复量追加+5%。 精炼+11时，治愈恢复量追加+5%。"},{"n":"反射机甲","c":"1次","e":"受到的反射伤害-2%。 精炼+9时，受到的反射伤害追加-2%。 精炼+11时，受到的反射伤害追加-3%。"},{"n":"Delay","c":"1次","e":"技能后延迟-4%。 精炼+9时，技能后延迟追加-6%。 精炼+11时，技能后延迟追加-6%。"},{"n":"洪荒之力","c":"1次","e":"ATK+3%，MATK+3%。 精炼+9时，ATK、MATK追加+3%。 精炼+11时，ATK、MATK追加+4%。"}]}]},{"id":470125,"name":"全自动战靴A型(印记)","pos":"鞋子","level":160,"slot":1,"desc":"以霸肋门德大宅的尖端技术改良而成的战靴A型。据说安装各种模组还能提升能力。不可进行一般精炼。MSP+250。精炼每+2时，MSP+20。精炼+7时，远距离物理伤害+7%。搭配全自动机甲A型(印记)时，ATK+7%。搭配全自动机甲B型(印记)时，攻击速度增加(攻击后延迟-7%)。防御:70。","groups":[{"tier":"一般附魔","items":[{"n":"DEF","c":"3次","e":"DEF+150。 精炼+9时，DEF追加+75。 精炼+11时，DEF追加+75。"},{"n":"MDEF","c":"3次","e":"MDEF+15。 精炼+9时，MDEF追加+7。 精炼+11时，MDEF追加+7。"}]},{"tier":"稀有附魔","items":[{"n":"MHP","c":"2次","e":"MHP+5%，MHP+1500。 精炼+9时，MHP追加+2%。 精炼+11时，MHP追加+3%。"},{"n":"MSP","c":"2次","e":"MSP+5%，MSP+300。 精炼+9时，MSP追加+2%。 精炼+11时，MSP追加+3%。"},{"n":"Heal","c":"2次","e":"治愈量+5%。 精炼+9时，治愈量追加+5%。 精炼+11时，治愈量追加+7%。"}]},{"tier":"独特附魔","items":[{"n":"固定咏唱","c":"1次","e":"固定咏唱-0.1秒。 精炼+9时，固定咏唱追加-0.2秒。 精炼+11时，固定咏唱追加-0.5秒。"},{"n":"精力旺盛","c":"1次","e":"MHP+2000，MSP+300，MHP+5%，MSP+5%。 精炼+9时，MHP、MSP追加+2%。 精炼+11时，MHP、MSP追加+3%。"}]},{"tier":"传奇附魔","items":[{"n":"L VIT","c":"1次","e":"受到物理/魔法时，一定概率(5%)10秒内触发强化无限体力。 强化无限体力：10秒内VIT+50，每0.4秒HP恢复800，共23次。"},{"n":"L INT","c":"1次","e":"魔法攻击时，以一定概率(3%)10秒内触发强化魔法风暴。 强化魔法风暴：10秒内INT+50，MATK+25%。"},{"n":"L DEX","c":"1次","e":"物理攻击时，以一定概率(3%)10秒内触发强化炮火中的神射手。 强化炮火中的神射手：10秒内DEX+50，远程物理伤害+15%。"},{"n":"L STR","c":"1次","e":"物理攻击时，以一定概率(3%)10秒内触发强化激昂的斗志。 强化激昂的斗志：10秒内STR+50，ATK+15%，近距离物理伤害+10%。"},{"n":"L AGI","c":"1次","e":"物理攻击时，以一定概率(3%)10秒内触发强化致命速度狂。 强化致命速度狂：10秒内AGI+50，暴击伤害+15%。"},{"n":"L LUK","c":"1次","e":"魔法攻击时，以一定概率(3%)10秒内触发强化大吉大利。 强化大吉大利：10秒内LUK+50，所有属性魔法伤害+15%。"}]}]},{"id":470126,"name":"全自动战靴B型(印记)","pos":"鞋子","level":160,"slot":1,"desc":"以霸肋门德大宅的尖端技术改良而成的战靴B型。据说安装各种模组还能提升能力。不可进行一般精炼。MSP+250。精炼每+2时，MSP+20。精炼+7时，全属性魔法伤害+7%。搭配全自动机甲A型(印记)时，MSP+7%。搭配全自动机甲B型(印记)时，MATK+7%。防御:70。","groups":[{"tier":"一般附魔","items":[{"n":"DEF","c":"3次","e":"DEF+150。 精炼+9时，DEF追加+75。 精炼+11时，DEF追加+75。"},{"n":"MDEF","c":"3次","e":"MDEF+15。 精炼+9时，MDEF追加+7。 精炼+11时，MDEF追加+7。"}]},{"tier":"稀有附魔","items":[{"n":"MHP","c":"2次","e":"MHP+5%，MHP+1500。 精炼+9时，MHP追加+2%。 精炼+11时，MHP追加+3%。"},{"n":"MSP","c":"2次","e":"MSP+5%，MSP+300。 精炼+9时，MSP追加+2%。 精炼+11时，MSP追加+3%。"},{"n":"Heal","c":"2次","e":"治愈量+5%。 精炼+9时，治愈量追加+5%。 精炼+11时，治愈量追加+7%。"}]},{"tier":"独特附魔","items":[{"n":"固定咏唱","c":"1次","e":"固定咏唱-0.1秒。 精炼+9时，固定咏唱追加-0.2秒。 精炼+11时，固定咏唱追加-0.5秒。"},{"n":"精力旺盛","c":"1次","e":"MHP+2000，MSP+300，MHP+5%，MSP+5%。 精炼+9时，MHP、MSP追加+2%。 精炼+11时，MHP、MSP追加+3%。"}]},{"tier":"传奇附魔","items":[{"n":"L VIT","c":"1次","e":"受到物理/魔法时，一定概率(5%)10秒内触发强化无限体力。 强化无限体力：10秒内VIT+50，每0.4秒HP恢复800，共23次。"},{"n":"L INT","c":"1次","e":"魔法攻击时，以一定概率(3%)10秒内触发强化魔法风暴。 强化魔法风暴：10秒内INT+50，MATK+25%。"},{"n":"L DEX","c":"1次","e":"物理攻击时，以一定概率(3%)10秒内触发强化炮火中的神射手。 强化炮火中的神射手：10秒内DEX+50，远程物理伤害+15%。"},{"n":"L STR","c":"1次","e":"物理攻击时，以一定概率(3%)10秒内触发强化激昂的斗志。 强化激昂的斗志：10秒内STR+50，ATK+15%，近距离物理伤害+10%。"},{"n":"L AGI","c":"1次","e":"物理攻击时，以一定概率(3%)10秒内触发强化致命速度狂。 强化致命速度狂：10秒内AGI+50，暴击伤害+15%。"},{"n":"L LUK","c":"1次","e":"魔法攻击时，以一定概率(3%)10秒内触发强化大吉大利。 强化大吉大利：10秒内LUK+50，所有属性魔法伤害+15%。"}]}]},{"id":480185,"name":"全自动推进翼A型(印记)","pos":"披肩","level":160,"slot":1,"desc":"以霸肋门德大宅的尖端技术改良而成的战斗引擎A型。据说安装各种模组还能提升能力。不可进行一般精炼。MHP+1500。精炼每+2时，MHP+100。精炼+7时，攻击速度增加(攻击后延迟-7%)。搭配全自动战靴A型(印记)时，暴击伤害+15%。搭配全自动战靴B型(印记)时，变动咏唱-15%。防御:70。","groups":[{"tier":"一般附魔","items":[{"n":"DEF","c":"3次","e":"DEF+150。 精炼+9时，DEF追加+75。 精炼+11时，DEF追加+75。"},{"n":"MDEF","c":"3次","e":"MDEF+15。 精炼+9时，MDEF追加+7。 精炼+11时，MDEF追加+7。"}]},{"tier":"稀有附魔","items":[{"n":"ASPD","c":"2次","e":"ASPD+1。 精炼+9时，攻击后延迟-5%。 精炼+11时，攻击后延迟追加-5%。"},{"n":"Cast","c":"2次","e":"变动咏唱-5%。 精炼+9时，变动咏唱追加-5%。 精炼+11时，变动咏唱追加-5%。"},{"n":"CRI","c":"2次","e":"CRI+10。 精炼+9时，暴击伤害+5%。 精炼+11时，暴击伤害追加+7%。"}]},{"tier":"独特附魔","items":[{"n":"Above","c":"1次","e":"受到一般及boss敌人的物理/魔法伤害-7%。 精炼+9时，受到所有体型敌人的物理/魔法伤害-7%。 精炼+11时，受到所有种族魔物的物理/魔法伤害-7%(玩家除外)。"},{"n":"魄力","c":"1次","e":"近距离、远程物理伤害+5%，所有属性魔法伤害+5%。 精炼+9时，近距离、远程物理伤害追加+2%，所有属性魔法伤害追加+2%。 精炼+11时，近距离、远程物理伤害追加+3%，所有属性魔法伤害追加+3%。"},{"n":"反射推进翼","c":"1次","e":"受到的反射伤害-3%。 精炼+9时，受到的反射伤害追加-2%。 精炼+11时，受到的反射伤害追加-4%。"}]}]},{"id":480186,"name":"全自动推进翼B型(印记)","pos":"披肩","level":160,"slot":1,"desc":"以霸肋门德大宅的尖端技术改良而成的战斗引擎B型。据说安装各种模组还能提升能力。不可进行一般精炼。MHP+1500。精炼每+2时，MHP+100。精炼+7时，变动咏唱-7%。搭配全自动战靴A型(印记)时，远距离物理伤害+7%。搭配全自动战靴B型(印记)时，全属性魔法伤害+15%。防御:70。","groups":[{"tier":"一般附魔","items":[{"n":"DEF","c":"3次","e":"DEF+150。 精炼+9时，DEF追加+75。 精炼+11时，DEF追加+75。"},{"n":"MDEF","c":"3次","e":"MDEF+15。 精炼+9时，MDEF追加+7。 精炼+11时，MDEF追加+7。"}]},{"tier":"稀有附魔","items":[{"n":"ASPD","c":"2次","e":"ASPD+1。 精炼+9时，攻击后延迟-5%。 精炼+11时，攻击后延迟追加-5%。"},{"n":"Cast","c":"2次","e":"变动咏唱-5%。 精炼+9时，变动咏唱追加-5%。 精炼+11时，变动咏唱追加-5%。"},{"n":"CRI","c":"2次","e":"CRI+10。 精炼+9时，暴击伤害+5%。 精炼+11时，暴击伤害追加+7%。"}]},{"tier":"独特附魔","items":[{"n":"Above","c":"1次","e":"受到一般及boss敌人的物理/魔法伤害-7%。 精炼+9时，受到所有体型敌人的物理/魔法伤害-7%。 精炼+11时，受到所有种族魔物的物理/魔法伤害-7%(玩家除外)。"},{"n":"魄力","c":"1次","e":"近距离、远程物理伤害+5%，所有属性魔法伤害+5%。 精炼+9时，近距离、远程物理伤害追加+2%，所有属性魔法伤害追加+2%。 精炼+11时，近距离、远程物理伤害追加+3%，所有属性魔法伤害追加+3%。"},{"n":"反射推进翼","c":"1次","e":"受到的反射伤害-3%。 精炼+9时，受到的反射伤害追加-2%。 精炼+11时，受到的反射伤害追加-4%。"}]}]},{"id":490215,"name":"全自动助推器L(印记)","pos":"饰品(左)","level":160,"slot":1,"desc":"以霸肋门德大宅的尖端技术改良而成的战斗强化零件。据说安装各种模组还能提升能力。ATK+5%，MSP+5%。防御:0。","groups":[{"tier":"一般附魔","items":[{"n":"VIT","c":"2次","e":"VIT+3，MHP+1%。"},{"n":"LUK","c":"2次","e":"LUK+3，暴击伤害+1%。"},{"n":"INT","c":"2次","e":"INT+3，MATK+2%。"},{"n":"DEX","c":"2次","e":"DEX+3，远程物理伤害+2%。"}]},{"tier":"稀有附魔","items":[{"n":"HealSP","c":"2次","e":"SP自然恢复量+30%。"},{"n":"魔力","c":"1次","e":"MATK+20，变动咏唱时间-10%。"},{"n":"攻击速度","c":"1次","e":"ATK+20，攻速增加(攻击后延迟-10%)。"},{"n":"致命","c":"1次","e":"CRI+10，暴击伤害+10%。"},{"n":"名弓","c":"1次","e":"HIT+10，远程物理伤害+10%。"}]},{"tier":"独特附魔","items":[{"n":"Soul","c":"1次","e":"物理攻击时，以1%概率吸收受到的伤害2%的SP。"},{"n":"SP治愈","c":"1次","e":"魔法攻击时，以1%概率每0.4秒SP恢复120，共23次。"},{"n":"全部力量","c":"1次","e":"近距离物理伤害+5%，远程物理伤害+5%，所有属性魔法伤害+5%。"}]}]},{"id":490214,"name":"全自动助推器R(印记)","pos":"饰品(右)","level":160,"slot":1,"desc":"以霸肋门德大宅的尖端技术改良而成的战斗强化零件。据说安装各种模组还能提升能力。ATK+5%，MHP+5%。防御:0。","groups":[{"tier":"一般附魔","items":[{"n":"VIT","c":"2次","e":"VIT+3，MHP+1%。"},{"n":"LUK","c":"2次","e":"LUK+3，暴击伤害+1%。"},{"n":"STR","c":"2次","e":"STR+3，ATK+2%。"},{"n":"AGI","c":"2次","e":"AGI+3，攻速增加(攻击后延迟-2%)。"}]},{"tier":"稀有附魔","items":[{"n":"HealHP","c":"2次","e":"HP自然恢复量+30%。"},{"n":"魔力","c":"1次","e":"MATK+20，变动咏唱时间-10%。"},{"n":"攻击速度","c":"1次","e":"ATK+20，攻速增加(攻击后延迟-10%)。"},{"n":"致命","c":"1次","e":"CRI+10，暴击伤害+10%。"},{"n":"名弓","c":"1次","e":"HIT+10，远程物理伤害+10%。"}]},{"tier":"独特附魔","items":[{"n":"Life","c":"1次","e":"物理攻击时，以2%概率吸收受到的伤害3%的HP。"},{"n":"HP治愈","c":"1次","e":"魔法攻击时，以2%概率每0.4秒HP恢复500，共23次。"},{"n":"全部力量","c":"1次","e":"近距离物理伤害+5%，远程物理伤害+5%，所有属性魔法伤害+5%。"}]}]},{"id":490217,"name":"全自动战斗晶片L(印记)","pos":"饰品(左)","level":160,"slot":1,"desc":"以霸肋门德大宅的尖端技术改良而成的战斗强化晶片。据说安装各种模组还能提升能力。MATK+5%，MSP+5%。防御:0。","groups":[{"tier":"一般附魔","items":[{"n":"VIT","c":"2次","e":"VIT+3，MHP+1%。"},{"n":"LUK","c":"2次","e":"LUK+3，暴击伤害+1%。"},{"n":"INT","c":"2次","e":"INT+3，MATK+2%。"},{"n":"DEX","c":"2次","e":"DEX+3，远程物理伤害+2%。"}]},{"tier":"稀有附魔","items":[{"n":"HealSP","c":"2次","e":"SP自然恢复量+30%。"},{"n":"魔力","c":"1次","e":"MATK+20，变动咏唱时间-10%。"},{"n":"攻击速度","c":"1次","e":"ATK+20，攻速增加(攻击后延迟-10%)。"},{"n":"致命","c":"1次","e":"CRI+10，暴击伤害+10%。"},{"n":"名弓","c":"1次","e":"HIT+10，远程物理伤害+10%。"}]},{"tier":"独特附魔","items":[{"n":"Soul","c":"1次","e":"物理攻击时，以1%概率吸收受到的伤害2%的SP。"},{"n":"SP治愈","c":"1次","e":"魔法攻击时，以1%概率每0.4秒SP恢复120，共23次。"},{"n":"全部力量","c":"1次","e":"近距离物理伤害+5%，远程物理伤害+5%，所有属性魔法伤害+5%。"}]}]},{"id":490216,"name":"全自动战斗晶片R(印记)","pos":"饰品(右)","level":160,"slot":1,"desc":"以霸肋门德大宅的尖端技术改良而成的战斗强化晶片。据说安装各种模组还能提升能力。MATK+5%，MHP+5%。防御:0。","groups":[{"tier":"一般附魔","items":[{"n":"VIT","c":"2次","e":"VIT+3，MHP+1%。"},{"n":"LUK","c":"2次","e":"LUK+3，暴击伤害+1%。"},{"n":"STR","c":"2次","e":"STR+3，ATK+2%。"},{"n":"AGI","c":"2次","e":"AGI+3，攻速增加(攻击后延迟-2%)。"}]},{"tier":"稀有附魔","items":[{"n":"HealHP","c":"2次","e":"HP自然恢复量+30%。"},{"n":"魔力","c":"1次","e":"MATK+20，变动咏唱时间-10%。"},{"n":"攻击速度","c":"1次","e":"ATK+20，攻速增加(攻击后延迟-10%)。"},{"n":"致命","c":"1次","e":"CRI+10，暴击伤害+10%。"},{"n":"名弓","c":"1次","e":"HIT+10，远程物理伤害+10%。"}]},{"tier":"独特附魔","items":[{"n":"Life","c":"1次","e":"物理攻击时，以2%概率吸收受到的伤害3%的HP。"},{"n":"HP治愈","c":"1次","e":"魔法攻击时，以2%概率每0.4秒HP恢复500，共23次。"},{"n":"全部力量","c":"1次","e":"近距离物理伤害+5%，远程物理伤害+5%，所有属性魔法伤害+5%。"}]}]}],"totalMods":64},"snow":{"version":"EP19","title":"雪花之地 · 雪花防具","items":[{"id":450206,"name":"雪花铠甲","pos":"盔甲","level":210,"slot":1,"weight":80,"def":150,"desc":"由伊斯加尔特雪花的花叶制成的铠甲。搭配特别的冰花魔石可额外增加能力。ATK+130。精炼每+2时，ATK+15。精炼+7时，攻击速度增加(攻击后延迟-15%)。精炼+9时，P.ATK+2。搭配雪花斗篷时，ATK+50。搭配雪花围巾时，技能后延迟-10%。防御:150。","slots":{"4":[{"n":"冰花魔石(DEF)","e":"DEF+250，RES+50。精炼+7时，DEF+75，RES再+10。精炼+9时，DEF+100，RES再+10。精炼+11时，DEF+100，RES再+10。","id":1000717},{"n":"冰花魔石(MDEF)","e":"MDEF+25，MRES+25。精炼+7时，MDEF+7，MRES再+5。精炼+9时，MDEF+10，MRES再+5。精炼+11时，MDEF+10，MRES再+5。","id":1000718}],"3":[{"n":"冰花魔石(RAN)","e":"ATK+6%，ATK+100。精炼+7时，远距离物理伤害再+5%。精炼+9时，远距离物理伤害再+5%。精炼+11时，远距离物理伤害再+5%。","id":1000719},{"n":"冰花魔石(WAR)","e":"ATK+6%，ATK+100。精炼+7时，近距离物理伤害再+5%。精炼+9时，近距离物理伤害再+5%。精炼+11时，近距离物理伤害再+5%。","id":1000720},{"n":"冰花魔石(MAG)","e":"MATK+6%，MATK+100。精炼+7时，全属性魔法伤害再+5%。精炼+9时，全属性魔法伤害再+5%。精炼+11时，全属性魔法伤害再+5%。","id":1000721},{"n":"冰花魔石(反射伤害)","e":"所受反射伤害-4%。精炼+7时，所受反射伤害再-4%。精炼+9时，所受反射伤害再-4%。精炼+11时，所受反射伤害再-4%。","id":1000722},{"n":"冰花魔石(洪荒之力)","e":"ATK+2%，MATK+2%。精炼+7时，ATK+2%，MATK再+2%。精炼+9时，ATK+2%，MATK再+2%。精炼+11时，ATK+4%，MATK再+4%。","id":1000723},{"n":"冰花魔石(Delay)","e":"技能后延迟-4%。精炼+7时，技能后延迟再-4%。精炼+9时，技能后延迟再-4%。精炼+11时，技能后延迟再-4%。","id":1000724}],"2":[{"n":"冰花魔石(龙之气息)","e":"龙之气息/龙之气息-水伤害+15%。精炼+7时，龙之气息/龙之气息-水伤害再+15%。精炼+9时，龙之气息/龙之气息-水伤害再+15%。精炼+11时，龙之气息/龙之气息-水伤害再+15%，横挥斩/天龙气息伤害+15%。","id":1000757},{"n":"冰花魔石(飞刃爆裂)","e":"风压飞刃/致命爆裂伤害+15%。精炼+7时，风压飞刃/致命爆裂伤害再+15%。精炼+9时，风压飞刃/致命爆裂伤害再+15%。精炼+11时，风压飞刃伤害再+15%，致命爆裂技能冷却时间-0.5秒，风暴斩击伤害+15%。","id":1000758},{"n":"冰花魔石(飞刃爆裂)","e":"风压飞刃/致命爆裂伤害+15%。精炼+7时，风压飞刃/致命爆裂伤害再+15%。精炼+9时，风压飞刃/致命爆裂伤害再+15%。精炼+11时，风压飞刃伤害再+15%，致命爆裂技能冷却时间-0.5秒，风暴斩击伤害+15%。","id":1000758},{"n":"冰花魔石(百矛冲击波)","e":"音速冲击波/百矛穿刺伤害+15%。精炼+7时，音速冲击波/百矛穿刺伤害再+15%。精炼+9时，音速冲击波/百矛穿刺伤害再+15%。精炼+11时，音速冲击波伤害再+15%，百矛穿刺技能冷却时间-0.5秒，狂暴粉碎伤害+15%。","id":1000759},{"n":"冰花魔石(烙印星光)","e":"支配烙印/黄昏星之光伤害+15%。精炼+7时，支配烙印/黄昏星之光伤害再+15%。精炼+9时，支配烙印/黄昏星之光伤害再+15%。精炼+11时，支配烙印/黄昏星之光伤害再+15%，破空斩伤害+15%。","id":1000760},{"n":"冰花魔石(放逐加农炮)","e":"放逐攻击/加农炮攻击伤害+15%。精炼+7时，放逐攻击/加农炮攻击伤害再+15%。精炼+9时，放逐攻击/加农炮攻击伤害再+15%。精炼+11时，放逐攻击/加农炮攻击伤害再+15%，盾牌投掷伤害+15%。","id":1000761},{"n":"冰花魔石(创世威压)","e":"神之威压/创世之光伤害+15%。精炼+7时，神之威压/创世之光伤害再+15%。精炼+9时，神之威压/创世之光伤害再+15%。精炼+11时，神之威压/创世之光伤害再+15%，圣十字雨伤害+15%。","id":1000762},{"n":"冰花魔石(喷射加农炮)","e":"喷射飞拳/加农炮伤害+15%。精炼+7时，喷射飞拳/加农炮伤害再+15%。精炼+9时，喷射飞拳/加农炮伤害再+15%。精炼+11时，喷射飞拳/加农炮伤害再+15%，火花四溅伤害+15%。","id":1000763},{"n":"冰花魔石(火神回旋斧)","e":"火神炮/回旋斧伤害+15%。精炼+7时，火神炮/回旋斧再+15%。精炼+9时，火神炮/回旋斧再+15%。精炼+11时，火神炮/回旋斧伤害再+15%/回旋斧技能冷却时间-2秒，三重激光伤害+15%。","id":1000764},{"n":"冰花魔石(飓风挥斧)","e":"战斧飓风/挥斧重击伤害+15%。精炼+7时，战斧飓风/挥斧重击伤害再+15%。精炼+9时，战斧飓风/挥斧重击伤害再+15%。精炼+11时，战斧飓风/挥斧重击伤害再+15%，战斧践踏/强力粉碎伤害+15%。","id":1000765},{"n":"冰花魔石(地狱龙卷风)","e":"手推车龙卷风/地狱植物伤害+15%。精炼+7时，手推车龙卷风/地狱植物伤害+15%。精炼+9时，手推车龙卷风/地狱植物伤害再+15%。精炼+11时，手推车龙卷风/地狱植物伤害再+15%，强酸领域(水)/强酸领域(风)/爆破粉末伤害+15%。","id":1000766},{"n":"冰花魔石(疯狂加农炮)","e":"疯狂野草/手推车加农炮伤害+15%。精炼+7时，疯狂野草/手推车加农炮伤害再+15%。精炼+9时，疯狂野草/手推车加农炮伤害再+15%。精炼+11时，疯狂野草/手推车加农炮伤害再+15%，疯狂野草技能冷却时间-1.5秒。","id":1000767},{"n":"冰花魔石(强酸爆炸)","e":"强酸火烟瓶投掷/爆炸孢子伤害+15%。精炼+7时，强酸火烟瓶投掷/爆炸孢子伤害再+25%。精炼+9时，爆炸孢子技能冷却时间-2秒。精炼+11时，强酸火烟瓶投掷/爆炸孢子伤害再+20%，强酸领域(火)/强酸领域(地)/荆棘混沌伤害+15%。","id":1000768},{"n":"冰花魔石(音速十字斩)","e":"音速投掷/十字斩伤害+15%。精炼+7时，音速投掷/十字斩伤害再+15%。精炼+9时，音速投掷/十字斩伤害再+15%。精炼+11时，音速投掷/十字斩伤害再+15%，野蛮冲撞伤害+15%。","id":1000769},{"n":"冰花魔石(十字斩刀刃)","e":"回旋十字斩/回旋刀刃伤害+15%。精炼+7时，回旋十字斩/回旋刀刃伤害再+15%。精炼+9时，回旋十字斩/回旋刀刃伤害再+15%。精炼+11时，回旋十字斩/回旋刀刃伤害再+15%，神力撞击伤害+15%。","id":1000770},{"n":"冰花魔石(震波反击斩)","e":"心灵震波/反击斩伤害+15%。精炼+7时，心灵震波/反击斩伤害再+15%。精炼+9时，心灵震波/反击斩伤害再+15%。精炼+11时，心灵震波/反击斩伤害再+15%，永恒之斩伤害+15%。","id":1000771},{"n":"冰花魔石(致命潜击)","e":"致命威胁/潜击伤害+15%。精炼+7时，致命威胁/潜击伤害再+15%。精炼+9时，致命威胁/潜击伤害再+15%。精炼+11时，致命威胁/潜击伤害再+15%，深渊匕首伤害+15%。","id":1000772},{"n":"冰花魔石(魅影念咒)","e":"全属性魔法伤害+15%。精炼+7时，全属性魔法伤害再+15%。精炼+9时，全属性魔法伤害再+15%。精炼+11时，全属性魔法伤害再+15%，深渊领域伤害+15%。","id":1000773},{"n":"冰花魔石(三角射击)","e":"三角射击伤害+15%，远距离物理伤害+5%。精炼+7时，三角射击伤害再+15%，远距离物理伤害再+10%。精炼+9时，三角射击伤害再+15%，远距离物理伤害再+10%。精炼+11时，三角射击伤害再+15%，远距离物理伤害再+15%，狂暴射击伤害+15%。","id":1000774},{"n":"冰花魔石(碧血翻身)","e":"碧血陨石/地牛翻身伤害+15%。精炼+7时，碧血陨石/地牛翻身伤害再+15%。精炼+9时，碧血陨石/地牛翻身伤害再+15%。精炼+11时，碧血陨石/地牛翻身伤害再+15%，巨石降临/深红魔矢伤害+15%。","id":1000775},{"n":"冰花魔石(冻僵电击)","e":"冻僵术/连锁电击伤害+15%。精炼+7时，冻僵术/连锁电击伤害再+15%。精炼+9时，冻僵术/连锁电击伤害再+15%。精炼+9时，冻僵术/连锁电击伤害再+15%。","id":1000776},{"n":"冰花魔石(彗星灵魂)","e":"毁灭彗星/灵魂爆炸伤害+15%。精炼+7时，毁灭彗星/灵魂爆炸伤害再+15%。精炼+9时，毁灭彗星/灵魂爆炸伤害再+15%，终极念力技能冷却时间-30秒。精炼+11时，毁灭彗星/灵魂爆炸伤害再+15%，灵魂连击/秘法幻象伤害+15%。","id":1000777},{"n":"冰花魔石(云杀剧毒)","e":"云杀/剧毒猛击伤害+15%。精炼+7时，云杀/剧毒猛击伤害再+15%。精炼+9时，云杀/剧毒猛击伤害再+15%，剧毒猛击技能冷却时间-0.5秒。精炼+11时，云杀/剧毒猛击伤害再+15%，剧毒沼泽伤害+15%。","id":1000778},{"n":"冰花魔石(自然波刺击)","e":"超自然波/圣枪刺击伤害+15%。精炼+7时，超自然波/圣枪刺击伤害再+15%。精炼+9时，超自然波/圣枪刺击伤害再+15%。精炼+11时，超自然波/圣枪刺击伤害再+15%，熊熊烈火/雷霆阵地伤害+15%。","id":1000779},{"n":"冰花魔石(钻石坟场)","e":"钻石星尘/大地坟场伤害+15%。精炼+7时，钻石星尘/大地坟场伤害再+15%。精炼+9时，钻石星尘/大地坟场伤害再+15%。精炼+11时，钻石星尘/大地坟场伤害再+15%，钻石风暴/大地崛起伤害+15%。","id":1000780},{"n":"冰花魔石(驱魔讴歌)","e":"十字驱魔攻击/讴歌伤害+15%。精炼+7时，十字驱魔攻击/讴歌伤害再+15%。精炼+9时，十字驱魔攻击/讴歌伤害再+15%。精炼+11时，十字驱魔攻击/讴歌伤害再+15%，圣裁天谴伤害+15%。","id":1000781},{"n":"冰花魔石(神圣审判)","e":"审判伤害+15%，圣属性魔法伤害+5%。精炼+7时，审判伤害再+15%，圣属性魔法伤害再+10%。精炼+9时，审判伤害再+15%，圣属性魔法伤害再+10%。精炼+11时，审判伤害再+15%，圣属性魔法伤害再+15%，圣灵镇魂伤害+15%。","id":1000782},{"n":"冰花魔石(二道圣光)","e":"二道圣光伤害+15%，近/远距离物理伤害+5%。精炼+7时，二道圣光伤害再+15%，近/远距离物理伤害再+10%。精炼+9时，二道圣光伤害再+15%，近/远距离物理伤害再+10%。精炼+11时，二道圣光伤害再+15%，近/远距离物理伤害再+15%，圣光之击伤害+15%。","id":1000783},{"n":"冰花魔石(虎炮崩坠)","e":"虎炮/大缠崩坠伤害+15%。精炼+7时，虎炮/大缠崩坠伤害再+15%。精炼+9时，虎炮/大缠崩坠伤害再+15%。精炼+11时，虎炮/大缠崩坠伤害再+15%，第三击：火焰轰击伤害+15%。","id":1000784},{"n":"冰花魔石(雷光散弹)","e":"爆气散弹/雷光弹伤害+15%。精炼+7时，爆气散弹/雷光弹伤害再+15%。精炼+9时，爆气散弹/雷光弹伤害再+15%。精炼+11时，雷光弹伤害再+15%，爆气散弹技能冷却时间-0.5秒，爆破散弹伤害+15%。","id":1000785},{"n":"冰花魔石(破凰身弹)","e":"罗刹破凰击/修罗身弹伤害+15%。精炼+7时，罗刹破凰击/修罗身弹伤害再+15%。精炼+9时，罗刹破凰击/修罗身弹伤害再+15%。精炼+11时，罗刹破凰击/修罗身弹伤害再+15%，第三击：惩戒伤害+15%。","id":1000786},{"n":"冰花魔石(瞄准标靶)","e":"瞄准标靶伤害+15%。精炼+7时，瞄准标靶伤害再+15%。精炼+9时，瞄准标靶伤害再+15%。精炼+11时，瞄准标靶伤害再+15%，猎鹰强袭伤害+15%。","id":1000787},{"n":"冰花魔石(锐利射击)","e":"锐利射击伤害+15%，暴击伤害+10%。精炼+7时，锐利射击伤害再+15%，暴击伤害再+10%。精炼+9时，锐利射击伤害再+15%，暴击伤害再+15%。精炼+11时，锐利射击伤害再+15%，暴击伤害再+15%，渐进射击伤害+15%。","id":1000788},{"n":"冰花魔石(箭雨风暴)","e":"箭雨风暴伤害+15%。精炼+7时，箭雨风暴伤害再+15%。精炼+9时，箭雨风暴伤害再+15%。精炼+11时，箭雨风暴伤害再+15%，狂风箭雨伤害+15%。","id":1000789},{"n":"冰花魔石(重金属音乐)","e":"重金属音乐、残响伤害+15%。精炼+7时，重金属音乐、残响伤害再+10%。精炼+9时，重金属音乐、残响伤害再+10%。精炼+11时，重金属音乐、残响伤害再+15%，金属狂怒伤害+15%。","id":1000790},{"n":"冰花魔石(大暴雨)","e":"大暴雨伤害+15%。精炼+7时，大暴雨伤害再+15%。精炼+9时，大暴雨伤害再+15%。精炼+11时，大暴雨伤害再+15%，玫瑰绽放伤害+15%。","id":1000791},{"n":"冰花魔石(乱舞射击)","e":"奥义箭乱舞伤害+20%。精炼+7时，奥义箭乱舞伤害再+20%。精炼+9时，奥义箭乱舞伤害再+20%。精炼+11时，奥义箭乱舞伤害再+20%，节奏射击伤害+15%。","id":1000792},{"n":"冰花魔石(红焰爆炸)","e":"红焰脚/太阳爆炸伤害+15%。精炼+7时，红焰脚/太阳爆炸伤害再+15%。精炼+9时，红焰脚/太阳爆炸伤害再+15%。精炼+11时，红焰脚/太阳爆炸伤害再+15%，天阳伤害+15%。","id":1000793},{"n":"冰花魔石(朔月满月)","e":"朔月脚/满月脚伤害+15%。精炼+7时，朔月脚/满月脚伤害再+15%。精炼+9时，朔月脚/满月脚伤害再+15%。精炼+11时，朔月脚/满月脚伤害再+15%，天月伤害+15%。","id":1000794},{"n":"冰花魔石(闪光陨落)","e":"闪光脚/流星陨落伤害+15%。精炼+7时，闪光脚/流星陨落伤害再+15%。精炼+9时，闪光脚/流星陨落伤害再+15%。精炼+11时，闪光脚/流星陨落伤害再+15%，天星伤害+15%。","id":1000795},{"n":"冰花魔石(艾斯核)","e":"艾斯麻/艾斯核伤害+15%。精炼+7时，艾斯麻/艾斯核伤害再+15%。精炼+9时，艾斯麻/艾斯核伤害再+15%。精炼+11时，艾斯麻/艾斯核伤害再+15%，朱雀符/玄武符伤害+15%。","id":1000796},{"n":"冰花魔石(艾斯帕)","e":"艾斯帕+15%。精炼+7时，艾斯帕伤害再+15%。精炼+9时，艾斯帕伤害再+15%。精炼+11时，艾斯帕伤害再+15%，青龙符/白虎符伤害+15%。","id":1000797},{"n":"冰花魔石(邪灵爆炸)","e":"邪灵爆炸伤害+15%，暗属性魔法伤害+5%。精炼+7时，邪灵爆炸伤害再+15%，暗属性魔法伤害再+10%。精炼+9时，邪灵爆炸伤害再+15%，暗属性魔法伤害再+10%。精炼+11时，邪灵爆炸伤害再+15%，暗属性魔法伤害再+15%，死灵净化伤害+15%。","id":1000798},{"n":"冰花魔石(亡命天神暗舞)","e":"亡命之徒/杀戮暗舞/天神愤怒伤害+15%。精炼+7时，亡命之徒/杀戮暗舞/天神愤怒伤害再+15%。精炼+9时，亡命之徒/杀戮暗舞/天神愤怒伤害再+15%。精炼+11时，亡命之徒/杀戮暗舞/天神愤怒伤害再+15%，独一枪弹伤害+15%。","id":1000799},{"n":"冰花魔石(火焰怒吼摆尾)","e":"火焰暴雨/破坏怒吼/魔兽摆尾伤害+15%。精炼+7时，火焰暴雨/破坏怒吼/魔兽摆尾伤害再+15%。精炼+9时，火焰暴雨/破坏怒吼/魔兽摆尾伤害再+15%。精炼+11时，火焰暴雨/破坏怒吼/魔兽摆尾伤害再+15%，旷野之火伤害+15%。","id":1000800},{"n":"冰花魔石(粉碎驱逐舞蹈)","e":"粉碎风暴/强制驱逐/圆桌舞蹈伤害+15%。精炼+7时，粉碎风暴/强制驱逐/圆桌舞蹈伤害再+15%。精炼+9时，粉碎风暴/强制驱逐/圆桌舞蹈伤害再+15%。精炼+11时，粉碎风暴/强制驱逐/圆桌舞蹈伤害再+15%，夜里的警惕伤害+15%。","id":1000801},{"n":"冰花魔石(忍术)","e":"火炎花/冰闪枪/风刃伤害+15%。精炼+7时，火炎花/冰闪枪/风刃伤害再+15%。精炼+9时，火炎花/冰闪枪/风刃伤害再+15%。精炼+11时，火炎花/冰闪枪/风刃伤害再+15%，火焰炮/冷焰炮/雷电炮伤害+15%。","id":1000802},{"n":"冰花魔石(十字飞舞)","e":"幽冥十字斩/风魔飞镖之飞舞伤害+15%。精炼+7时，幽冥十字斩/风魔飞镖之飞舞伤害再+15%。精炼+9时，幽冥十字斩/风魔飞镖之飞舞伤害再+15%。精炼+11时，幽冥十字斩/风魔飞镖之飞舞伤害再+15%，诡影闪光/风魔飞镖-构筑伤害+15%。","id":1000803},{"n":"冰花魔石(禁术)","e":"爆炎龙/冰晶落/朔风伤害+15%。精炼+7时，爆炎龙/冰晶落/朔风伤害再+15%。精炼+9时，爆炎龙/冰晶落/朔风伤害再+15%。精炼+11时，爆炎龙/冰晶落/朔风伤害再+15%，金龙炮/暗战炮伤害+15%。","id":1000804},{"n":"冰花魔石(生命力量)","e":"小鸡啄击/疯兔胡萝卜重击伤害+15%。精炼+7时，小鸡啄击/疯兔胡萝卜重击伤害再+15%。精炼+9时，小鸡啄击/疯兔胡萝卜重击伤害再+15%。精炼+11时，小鸡啄击/疯兔胡萝卜重击伤害再+15%，铁虎空心爪伤害+15%。","id":1000805},{"n":"冰花魔石(大地力量)","e":"猕猴桃梗枪/猫薄荷陨石伤害+15%。精炼+7时，猕猴桃梗枪/猫薄荷陨石伤害再+15%。精炼+9时，猕猴桃梗枪/猫薄荷陨石伤害再+15%。精炼+11时，猕猴桃梗枪/猫薄荷陨石伤害再+15%，玄鹿炮伤害+15%。","id":1000806},{"n":"冰花魔石(小野猪力量)","e":"野猪之魂伤害+15%。精炼+7时，野猪之魂伤害再+15%。精炼+9时，野猪之魂伤害再+15%。精炼+11时，野猪之魂伤害再+15%，虎高空乱打伤害+15%。","id":1000807},{"n":"冰花魔石(超音速攻击)","e":"圣十字攻击/背刺伤害+15%。精炼+7时，圣十字攻击/背刺伤害再+15%。精炼+9时，圣十字攻击/背刺伤害再+15%。精炼+11时，圣十字攻击/背刺伤害再+15%，双重怪物互击/巨型音速投掷伤害+15%。","id":1000808},{"n":"冰花魔石(超音速盾击)","e":"回旋盾击伤害+15%。精炼+7时，回旋盾击伤害再+15%。精炼+9时，回旋盾击伤害再+15%。精炼+11时，回旋盾击伤害再+15%，连续盾击冲撞/螺旋击刺Max伤害+15%。","id":1000809},{"n":"冰花魔石(超音速魔法)","e":"陨石术/雷鸣术伤害+15%。精炼+7时，陨石术/雷鸣术伤害再+15%。精炼+9时，陨石术/雷鸣术伤害再+15%。精炼+11时，陨石术/雷鸣术伤害再+15%，陨石术猛击/雷鸣术风暴伤害+15%。","id":1000810}]}},{"id":450207,"name":"雪花外袍","pos":"盔甲","level":210,"slot":1,"weight":80,"def":150,"desc":"由伊斯加尔特雪花的花叶制成的外袍。搭配特别的冰花魔石可额外增加能力。MATK+130。精炼每+2时，MATK+15。精炼+7时，变动咏唱-15%。精炼+9时，S.MATK+2。搭配雪花斗篷时，攻击速度增加(攻击后延迟-10%)。搭配雪花围巾时，MATK+50。防御:150。","slots":{"4":[{"n":"冰花魔石(DEF)","e":"DEF+250，RES+50。精炼+7时，DEF+75，RES再+10。精炼+9时，DEF+100，RES再+10。精炼+11时，DEF+100，RES再+10。","id":1000717},{"n":"冰花魔石(MDEF)","e":"MDEF+25，MRES+25。精炼+7时，MDEF+7，MRES再+5。精炼+9时，MDEF+10，MRES再+5。精炼+11时，MDEF+10，MRES再+5。","id":1000718}],"3":[{"n":"冰花魔石(RAN)","e":"ATK+6%，ATK+100。精炼+7时，远距离物理伤害再+5%。精炼+9时，远距离物理伤害再+5%。精炼+11时，远距离物理伤害再+5%。","id":1000719},{"n":"冰花魔石(WAR)","e":"ATK+6%，ATK+100。精炼+7时，近距离物理伤害再+5%。精炼+9时，近距离物理伤害再+5%。精炼+11时，近距离物理伤害再+5%。","id":1000720},{"n":"冰花魔石(MAG)","e":"MATK+6%，MATK+100。精炼+7时，全属性魔法伤害再+5%。精炼+9时，全属性魔法伤害再+5%。精炼+11时，全属性魔法伤害再+5%。","id":1000721},{"n":"冰花魔石(反射伤害)","e":"所受反射伤害-4%。精炼+7时，所受反射伤害再-4%。精炼+9时，所受反射伤害再-4%。精炼+11时，所受反射伤害再-4%。","id":1000722},{"n":"冰花魔石(洪荒之力)","e":"ATK+2%，MATK+2%。精炼+7时，ATK+2%，MATK再+2%。精炼+9时，ATK+2%，MATK再+2%。精炼+11时，ATK+4%，MATK再+4%。","id":1000723},{"n":"冰花魔石(Delay)","e":"技能后延迟-4%。精炼+7时，技能后延迟再-4%。精炼+9时，技能后延迟再-4%。精炼+11时，技能后延迟再-4%。","id":1000724}],"2":[{"n":"冰花魔石(龙之气息)","e":"龙之气息/龙之气息-水伤害+15%。精炼+7时，龙之气息/龙之气息-水伤害再+15%。精炼+9时，龙之气息/龙之气息-水伤害再+15%。精炼+11时，龙之气息/龙之气息-水伤害再+15%，横挥斩/天龙气息伤害+15%。","id":1000757},{"n":"冰花魔石(百矛冲击波)","e":"音速冲击波/百矛穿刺伤害+15%。精炼+7时，音速冲击波/百矛穿刺伤害再+15%。精炼+9时，音速冲击波/百矛穿刺伤害再+15%。精炼+11时，音速冲击波伤害再+15%，百矛穿刺技能冷却时间-0.5秒，狂暴粉碎伤害+15%。","id":1000759},{"n":"冰花魔石(烙印星光)","e":"支配烙印/黄昏星之光伤害+15%。精炼+7时，支配烙印/黄昏星之光伤害再+15%。精炼+9时，支配烙印/黄昏星之光伤害再+15%。精炼+11时，支配烙印/黄昏星之光伤害再+15%，破空斩伤害+15%。","id":1000760},{"n":"冰花魔石(放逐加农炮)","e":"放逐攻击/加农炮攻击伤害+15%。精炼+7时，放逐攻击/加农炮攻击伤害再+15%。精炼+9时，放逐攻击/加农炮攻击伤害再+15%。精炼+11时，放逐攻击/加农炮攻击伤害再+15%，盾牌投掷伤害+15%。","id":1000761},{"n":"冰花魔石(创世威压)","e":"神之威压/创世之光伤害+15%。精炼+7时，神之威压/创世之光伤害再+15%。精炼+9时，神之威压/创世之光伤害再+15%。精炼+11时，神之威压/创世之光伤害再+15%，圣十字雨伤害+15%。","id":1000762},{"n":"冰花魔石(喷射加农炮)","e":"喷射飞拳/加农炮伤害+15%。精炼+7时，喷射飞拳/加农炮伤害再+15%。精炼+9时，喷射飞拳/加农炮伤害再+15%。精炼+11时，喷射飞拳/加农炮伤害再+15%，火花四溅伤害+15%。","id":1000763},{"n":"冰花魔石(火神回旋斧)","e":"火神炮/回旋斧伤害+15%。精炼+7时，火神炮/回旋斧再+15%。精炼+9时，火神炮/回旋斧再+15%。精炼+11时，火神炮/回旋斧伤害再+15%/回旋斧技能冷却时间-2秒，三重激光伤害+15%。","id":1000764},{"n":"冰花魔石(飓风挥斧)","e":"战斧飓风/挥斧重击伤害+15%。精炼+7时，战斧飓风/挥斧重击伤害再+15%。精炼+9时，战斧飓风/挥斧重击伤害再+15%。精炼+11时，战斧飓风/挥斧重击伤害再+15%，战斧践踏/强力粉碎伤害+15%。","id":1000765},{"n":"冰花魔石(地狱龙卷风)","e":"手推车龙卷风/地狱植物伤害+15%。精炼+7时，手推车龙卷风/地狱植物伤害+15%。精炼+9时，手推车龙卷风/地狱植物伤害再+15%。精炼+11时，手推车龙卷风/地狱植物伤害再+15%，强酸领域(水)/强酸领域(风)/爆破粉末伤害+15%。","id":1000766},{"n":"冰花魔石(疯狂加农炮)","e":"疯狂野草/手推车加农炮伤害+15%。精炼+7时，疯狂野草/手推车加农炮伤害再+15%。精炼+9时，疯狂野草/手推车加农炮伤害再+15%。精炼+11时，疯狂野草/手推车加农炮伤害再+15%，疯狂野草技能冷却时间-1.5秒。","id":1000767},{"n":"冰花魔石(强酸爆炸)","e":"强酸火烟瓶投掷/爆炸孢子伤害+15%。精炼+7时，强酸火烟瓶投掷/爆炸孢子伤害再+25%。精炼+9时，爆炸孢子技能冷却时间-2秒。精炼+11时，强酸火烟瓶投掷/爆炸孢子伤害再+20%，强酸领域(火)/强酸领域(地)/荆棘混沌伤害+15%。","id":1000768},{"n":"冰花魔石(音速十字斩)","e":"音速投掷/十字斩伤害+15%。精炼+7时，音速投掷/十字斩伤害再+15%。精炼+9时，音速投掷/十字斩伤害再+15%。精炼+11时，音速投掷/十字斩伤害再+15%，野蛮冲撞伤害+15%。","id":1000769},{"n":"冰花魔石(十字斩刀刃)","e":"回旋十字斩/回旋刀刃伤害+15%。精炼+7时，回旋十字斩/回旋刀刃伤害再+15%。精炼+9时，回旋十字斩/回旋刀刃伤害再+15%。精炼+11时，回旋十字斩/回旋刀刃伤害再+15%，神力撞击伤害+15%。","id":1000770},{"n":"冰花魔石(震波反击斩)","e":"心灵震波/反击斩伤害+15%。精炼+7时，心灵震波/反击斩伤害再+15%。精炼+9时，心灵震波/反击斩伤害再+15%。精炼+11时，心灵震波/反击斩伤害再+15%，永恒之斩伤害+15%。","id":1000771},{"n":"冰花魔石(致命潜击)","e":"致命威胁/潜击伤害+15%。精炼+7时，致命威胁/潜击伤害再+15%。精炼+9时，致命威胁/潜击伤害再+15%。精炼+11时，致命威胁/潜击伤害再+15%，深渊匕首伤害+15%。","id":1000772},{"n":"冰花魔石(魅影念咒)","e":"全属性魔法伤害+15%。精炼+7时，全属性魔法伤害再+15%。精炼+9时，全属性魔法伤害再+15%。精炼+11时，全属性魔法伤害再+15%，深渊领域伤害+15%。","id":1000773},{"n":"冰花魔石(三角射击)","e":"三角射击伤害+15%，远距离物理伤害+5%。精炼+7时，三角射击伤害再+15%，远距离物理伤害再+10%。精炼+9时，三角射击伤害再+15%，远距离物理伤害再+10%。精炼+11时，三角射击伤害再+15%，远距离物理伤害再+15%，狂暴射击伤害+15%。","id":1000774},{"n":"冰花魔石(碧血翻身)","e":"碧血陨石/地牛翻身伤害+15%。精炼+7时，碧血陨石/地牛翻身伤害再+15%。精炼+9时，碧血陨石/地牛翻身伤害再+15%。精炼+11时，碧血陨石/地牛翻身伤害再+15%，巨石降临/深红魔矢伤害+15%。","id":1000775},{"n":"冰花魔石(冻僵电击)","e":"冻僵术/连锁电击伤害+15%。精炼+7时，冻僵术/连锁电击伤害再+15%。精炼+9时，冻僵术/连锁电击伤害再+15%。精炼+9时，冻僵术/连锁电击伤害再+15%。","id":1000776},{"n":"冰花魔石(彗星灵魂)","e":"毁灭彗星/灵魂爆炸伤害+15%。精炼+7时，毁灭彗星/灵魂爆炸伤害再+15%。精炼+9时，毁灭彗星/灵魂爆炸伤害再+15%，终极念力技能冷却时间-30秒。精炼+11时，毁灭彗星/灵魂爆炸伤害再+15%，灵魂连击/秘法幻象伤害+15%。","id":1000777},{"n":"冰花魔石(云杀剧毒)","e":"云杀/剧毒猛击伤害+15%。精炼+7时，云杀/剧毒猛击伤害再+15%。精炼+9时，云杀/剧毒猛击伤害再+15%，剧毒猛击技能冷却时间-0.5秒。精炼+11时，云杀/剧毒猛击伤害再+15%，剧毒沼泽伤害+15%。","id":1000778},{"n":"冰花魔石(自然波刺击)","e":"超自然波/圣枪刺击伤害+15%。精炼+7时，超自然波/圣枪刺击伤害再+15%。精炼+9时，超自然波/圣枪刺击伤害再+15%。精炼+11时，超自然波/圣枪刺击伤害再+15%，熊熊烈火/雷霆阵地伤害+15%。","id":1000779},{"n":"冰花魔石(钻石坟场)","e":"钻石星尘/大地坟场伤害+15%。精炼+7时，钻石星尘/大地坟场伤害再+15%。精炼+9时，钻石星尘/大地坟场伤害再+15%。精炼+11时，钻石星尘/大地坟场伤害再+15%，钻石风暴/大地崛起伤害+15%。","id":1000780},{"n":"冰花魔石(驱魔讴歌)","e":"十字驱魔攻击/讴歌伤害+15%。精炼+7时，十字驱魔攻击/讴歌伤害再+15%。精炼+9时，十字驱魔攻击/讴歌伤害再+15%。精炼+11时，十字驱魔攻击/讴歌伤害再+15%，圣裁天谴伤害+15%。","id":1000781},{"n":"冰花魔石(神圣审判)","e":"审判伤害+15%，圣属性魔法伤害+5%。精炼+7时，审判伤害再+15%，圣属性魔法伤害再+10%。精炼+9时，审判伤害再+15%，圣属性魔法伤害再+10%。精炼+11时，审判伤害再+15%，圣属性魔法伤害再+15%，圣灵镇魂伤害+15%。","id":1000782},{"n":"冰花魔石(二道圣光)","e":"二道圣光伤害+15%，近/远距离物理伤害+5%。精炼+7时，二道圣光伤害再+15%，近/远距离物理伤害再+10%。精炼+9时，二道圣光伤害再+15%，近/远距离物理伤害再+10%。精炼+11时，二道圣光伤害再+15%，近/远距离物理伤害再+15%，圣光之击伤害+15%。","id":1000783},{"n":"冰花魔石(虎炮崩坠)","e":"虎炮/大缠崩坠伤害+15%。精炼+7时，虎炮/大缠崩坠伤害再+15%。精炼+9时，虎炮/大缠崩坠伤害再+15%。精炼+11时，虎炮/大缠崩坠伤害再+15%，第三击：火焰轰击伤害+15%。","id":1000784},{"n":"冰花魔石(雷光散弹)","e":"爆气散弹/雷光弹伤害+15%。精炼+7时，爆气散弹/雷光弹伤害再+15%。精炼+9时，爆气散弹/雷光弹伤害再+15%。精炼+11时，雷光弹伤害再+15%，爆气散弹技能冷却时间-0.5秒，爆破散弹伤害+15%。","id":1000785},{"n":"冰花魔石(破凰身弹)","e":"罗刹破凰击/修罗身弹伤害+15%。精炼+7时，罗刹破凰击/修罗身弹伤害再+15%。精炼+9时，罗刹破凰击/修罗身弹伤害再+15%。精炼+11时，罗刹破凰击/修罗身弹伤害再+15%，第三击：惩戒伤害+15%。","id":1000786},{"n":"冰花魔石(瞄准标靶)","e":"瞄准标靶伤害+15%。精炼+7时，瞄准标靶伤害再+15%。精炼+9时，瞄准标靶伤害再+15%。精炼+11时，瞄准标靶伤害再+15%，猎鹰强袭伤害+15%。","id":1000787},{"n":"冰花魔石(锐利射击)","e":"锐利射击伤害+15%，暴击伤害+10%。精炼+7时，锐利射击伤害再+15%，暴击伤害再+10%。精炼+9时，锐利射击伤害再+15%，暴击伤害再+15%。精炼+11时，锐利射击伤害再+15%，暴击伤害再+15%，渐进射击伤害+15%。","id":1000788},{"n":"冰花魔石(箭雨风暴)","e":"箭雨风暴伤害+15%。精炼+7时，箭雨风暴伤害再+15%。精炼+9时，箭雨风暴伤害再+15%。精炼+11时，箭雨风暴伤害再+15%，狂风箭雨伤害+15%。","id":1000789},{"n":"冰花魔石(重金属音乐)","e":"重金属音乐、残响伤害+15%。精炼+7时，重金属音乐、残响伤害再+10%。精炼+9时，重金属音乐、残响伤害再+10%。精炼+11时，重金属音乐、残响伤害再+15%，金属狂怒伤害+15%。","id":1000790},{"n":"冰花魔石(大暴雨)","e":"大暴雨伤害+15%。精炼+7时，大暴雨伤害再+15%。精炼+9时，大暴雨伤害再+15%。精炼+11时，大暴雨伤害再+15%，玫瑰绽放伤害+15%。","id":1000791},{"n":"冰花魔石(乱舞射击)","e":"奥义箭乱舞伤害+20%。精炼+7时，奥义箭乱舞伤害再+20%。精炼+9时，奥义箭乱舞伤害再+20%。精炼+11时，奥义箭乱舞伤害再+20%，节奏射击伤害+15%。","id":1000792},{"n":"冰花魔石(红焰爆炸)","e":"红焰脚/太阳爆炸伤害+15%。精炼+7时，红焰脚/太阳爆炸伤害再+15%。精炼+9时，红焰脚/太阳爆炸伤害再+15%。精炼+11时，红焰脚/太阳爆炸伤害再+15%，天阳伤害+15%。","id":1000793},{"n":"冰花魔石(朔月满月)","e":"朔月脚/满月脚伤害+15%。精炼+7时，朔月脚/满月脚伤害再+15%。精炼+9时，朔月脚/满月脚伤害再+15%。精炼+11时，朔月脚/满月脚伤害再+15%，天月伤害+15%。","id":1000794},{"n":"冰花魔石(闪光陨落)","e":"闪光脚/流星陨落伤害+15%。精炼+7时，闪光脚/流星陨落伤害再+15%。精炼+9时，闪光脚/流星陨落伤害再+15%。精炼+11时，闪光脚/流星陨落伤害再+15%，天星伤害+15%。","id":1000795},{"n":"冰花魔石(艾斯核)","e":"艾斯麻/艾斯核伤害+15%。精炼+7时，艾斯麻/艾斯核伤害再+15%。精炼+9时，艾斯麻/艾斯核伤害再+15%。精炼+11时，艾斯麻/艾斯核伤害再+15%，朱雀符/玄武符伤害+15%。","id":1000796},{"n":"冰花魔石(艾斯帕)","e":"艾斯帕+15%。精炼+7时，艾斯帕伤害再+15%。精炼+9时，艾斯帕伤害再+15%。精炼+11时，艾斯帕伤害再+15%，青龙符/白虎符伤害+15%。","id":1000797},{"n":"冰花魔石(邪灵爆炸)","e":"邪灵爆炸伤害+15%，暗属性魔法伤害+5%。精炼+7时，邪灵爆炸伤害再+15%，暗属性魔法伤害再+10%。精炼+9时，邪灵爆炸伤害再+15%，暗属性魔法伤害再+10%。精炼+11时，邪灵爆炸伤害再+15%，暗属性魔法伤害再+15%，死灵净化伤害+15%。","id":1000798},{"n":"冰花魔石(亡命天神暗舞)","e":"亡命之徒/杀戮暗舞/天神愤怒伤害+15%。精炼+7时，亡命之徒/杀戮暗舞/天神愤怒伤害再+15%。精炼+9时，亡命之徒/杀戮暗舞/天神愤怒伤害再+15%。精炼+11时，亡命之徒/杀戮暗舞/天神愤怒伤害再+15%，独一枪弹伤害+15%。","id":1000799},{"n":"冰花魔石(火焰怒吼摆尾)","e":"火焰暴雨/破坏怒吼/魔兽摆尾伤害+15%。精炼+7时，火焰暴雨/破坏怒吼/魔兽摆尾伤害再+15%。精炼+9时，火焰暴雨/破坏怒吼/魔兽摆尾伤害再+15%。精炼+11时，火焰暴雨/破坏怒吼/魔兽摆尾伤害再+15%，旷野之火伤害+15%。","id":1000800},{"n":"冰花魔石(粉碎驱逐舞蹈)","e":"粉碎风暴/强制驱逐/圆桌舞蹈伤害+15%。精炼+7时，粉碎风暴/强制驱逐/圆桌舞蹈伤害再+15%。精炼+9时，粉碎风暴/强制驱逐/圆桌舞蹈伤害再+15%。精炼+11时，粉碎风暴/强制驱逐/圆桌舞蹈伤害再+15%，夜里的警惕伤害+15%。","id":1000801},{"n":"冰花魔石(忍术)","e":"火炎花/冰闪枪/风刃伤害+15%。精炼+7时，火炎花/冰闪枪/风刃伤害再+15%。精炼+9时，火炎花/冰闪枪/风刃伤害再+15%。精炼+11时，火炎花/冰闪枪/风刃伤害再+15%，火焰炮/冷焰炮/雷电炮伤害+15%。","id":1000802},{"n":"冰花魔石(十字飞舞)","e":"幽冥十字斩/风魔飞镖之飞舞伤害+15%。精炼+7时，幽冥十字斩/风魔飞镖之飞舞伤害再+15%。精炼+9时，幽冥十字斩/风魔飞镖之飞舞伤害再+15%。精炼+11时，幽冥十字斩/风魔飞镖之飞舞伤害再+15%，诡影闪光/风魔飞镖-构筑伤害+15%。","id":1000803},{"n":"冰花魔石(禁术)","e":"爆炎龙/冰晶落/朔风伤害+15%。精炼+7时，爆炎龙/冰晶落/朔风伤害再+15%。精炼+9时，爆炎龙/冰晶落/朔风伤害再+15%。精炼+11时，爆炎龙/冰晶落/朔风伤害再+15%，金龙炮/暗战炮伤害+15%。","id":1000804},{"n":"冰花魔石(生命力量)","e":"小鸡啄击/疯兔胡萝卜重击伤害+15%。精炼+7时，小鸡啄击/疯兔胡萝卜重击伤害再+15%。精炼+9时，小鸡啄击/疯兔胡萝卜重击伤害再+15%。精炼+11时，小鸡啄击/疯兔胡萝卜重击伤害再+15%，铁虎空心爪伤害+15%。","id":1000805},{"n":"冰花魔石(大地力量)","e":"猕猴桃梗枪/猫薄荷陨石伤害+15%。精炼+7时，猕猴桃梗枪/猫薄荷陨石伤害再+15%。精炼+9时，猕猴桃梗枪/猫薄荷陨石伤害再+15%。精炼+11时，猕猴桃梗枪/猫薄荷陨石伤害再+15%，玄鹿炮伤害+15%。","id":1000806},{"n":"冰花魔石(小野猪力量)","e":"野猪之魂伤害+15%。精炼+7时，野猪之魂伤害再+15%。精炼+9时，野猪之魂伤害再+15%。精炼+11时，野猪之魂伤害再+15%，虎高空乱打伤害+15%。","id":1000807},{"n":"冰花魔石(超音速攻击)","e":"圣十字攻击/背刺伤害+15%。精炼+7时，圣十字攻击/背刺伤害再+15%。精炼+9时，圣十字攻击/背刺伤害再+15%。精炼+11时，圣十字攻击/背刺伤害再+15%，双重怪物互击/巨型音速投掷伤害+15%。","id":1000808},{"n":"冰花魔石(超音速盾击)","e":"回旋盾击伤害+15%。精炼+7时，回旋盾击伤害再+15%。精炼+9时，回旋盾击伤害再+15%。精炼+11时，回旋盾击伤害再+15%，连续盾击冲撞/螺旋击刺Max伤害+15%。","id":1000809},{"n":"冰花魔石(超音速魔法)","e":"陨石术/雷鸣术伤害+15%。精炼+7时，陨石术/雷鸣术伤害再+15%。精炼+9时，陨石术/雷鸣术伤害再+15%。精炼+11时，陨石术/雷鸣术伤害再+15%，陨石术猛击/雷鸣术风暴伤害+15%。","id":1000810}]}},{"id":470115,"name":"雪花战靴","pos":"鞋子","level":210,"slot":1,"weight":50,"def":70,"desc":"由伊斯加尔特雪花的花叶制成的战靴。搭配特别的冰花魔石可额外增加能力。MHP+8%，MSP+4%。精炼每+2时，MSP+1%。精炼+7时，近/远距离物理伤害+7%。精炼+9时，P.ATK+2。搭配雪花铠甲时，ATK+7%。搭配雪花外袍时，攻击速度增加(攻击后延迟-7%)。防御:70。","slots":{"4":[{"n":"冰花魔石(DEF)","e":"DEF+250，RES+50。精炼+7时，DEF+75，RES再+10。精炼+9时，DEF+100，RES再+10。精炼+11时，DEF+100，RES再+10。","id":1000717},{"n":"冰花魔石(MDEF)","e":"MDEF+25，MRES+25。精炼+7时，MDEF+7，MRES再+5。精炼+9时，MDEF+10，MRES再+5。精炼+11时，MDEF+10，MRES再+5。","id":1000718},{"n":"冰花魔石(MHP)","e":"MHP+5%，MHP+2500。精炼+7时，MHP再+5%。精炼+9时，MHP再+5%。精炼+11时，MHP再+5%。","id":1000732},{"n":"冰花魔石(MSP)","e":"MSP+5%，MSP+450。精炼+7时，MSP再+5%。精炼+9时，MSP再+5%。精炼+11时，MSP再+5%。","id":1000733},{"n":"冰花魔石(Heal)","e":"治愈量+5%。精炼+7时，治愈量再+5%。精炼+9时，治愈量再+7%。精炼+11时，治愈量再+7%。","id":1000734},{"n":"冰花魔石(精力旺盛)","e":"MHP+5%，MSP+5%，MHP+2000，MSP+350。精炼+7时，MHP+3%，MSP再+3%。精炼+9时，MHP+4%，MSP再+4%。精炼+11时，MHP+5%，MSP再+5%。","id":1000735}],"3":[{"n":"冰花魔石(Fix)","e":"固定咏唱-1秒。","id":1000736},{"n":"冰花魔石(魔法力量)","e":"对全体型对象的魔法伤害+4%。精炼+7时，对全体型对象的魔法伤害再+4%。精炼+9时，对全体型对象的魔法伤害再+4%。精炼+11时，对全体型对象的魔法伤害再+4%。","id":1000737},{"n":"冰花魔石(物理力量)","e":"对全体型对象的物理伤害+4%。精炼+7时，对全体型对象的物理伤害再+4%。精炼+9时，对全体型对象的物理伤害再+4%。精炼+11时，对全体型对象的物理伤害再+4%。","id":1000738}],"2":[{"n":"冰花魔石(L VIT)","e":"物理攻击时，有几率(3%)10秒内VIT+50、ATK+25%。","id":1000739},{"n":"冰花魔石(L INT)","e":"魔法攻击时，有几率(3%)10秒内INT+50、MATK+25%。","id":1000740},{"n":"冰花魔石(L DEX)","e":"物理攻击时，有几率(3%)10秒内DEX+50、远距离物理伤害+15%。","id":1000741},{"n":"冰花魔石(L DEX)","e":"物理攻击时，有几率(3%)10秒内DEX+50、远距离物理伤害+15%。","id":1000741},{"n":"冰花魔石(L STR)","e":"物理攻击时，有几率(3%)10秒内STR+50、近距离物理伤害+15%。","id":1000742},{"n":"冰花魔石(L AGI)","e":"物理攻击时，有几率(3%)10秒内AGI+50、暴击伤害+25%。","id":1000743},{"n":"冰花魔石(L LUK)","e":"魔法攻击时，有几率(3%)10秒内LUK+50、全属性魔法伤害+15%。","id":1000744}]}},{"id":470116,"name":"雪花长靴","pos":"鞋子","level":210,"slot":1,"weight":50,"def":70,"desc":"由伊斯加尔特雪花的花叶制成的鞋子。搭配特别的冰花魔石可额外增加能力。MHP+6%，MSP+6%。精炼每+2时，MSP+1%。精炼+7时，全属性魔法伤害+7%。精炼+9时，S.MATK+2。搭配雪花铠甲时，变动咏唱-7%。搭配雪花外袍时，MATK+7%。防御:70。","slots":{"4":[{"n":"冰花魔石(DEF)","e":"DEF+250，RES+50。精炼+7时，DEF+75，RES再+10。精炼+9时，DEF+100，RES再+10。精炼+11时，DEF+100，RES再+10。","id":1000717},{"n":"冰花魔石(MDEF)","e":"MDEF+25，MRES+25。精炼+7时，MDEF+7，MRES再+5。精炼+9时，MDEF+10，MRES再+5。精炼+11时，MDEF+10，MRES再+5。","id":1000718},{"n":"冰花魔石(MHP)","e":"MHP+5%，MHP+2500。精炼+7时，MHP再+5%。精炼+9时，MHP再+5%。精炼+11时，MHP再+5%。","id":1000732},{"n":"冰花魔石(MSP)","e":"MSP+5%，MSP+450。精炼+7时，MSP再+5%。精炼+9时，MSP再+5%。精炼+11时，MSP再+5%。","id":1000733},{"n":"冰花魔石(Heal)","e":"治愈量+5%。精炼+7时，治愈量再+5%。精炼+9时，治愈量再+7%。精炼+11时，治愈量再+7%。","id":1000734},{"n":"冰花魔石(精力旺盛)","e":"MHP+5%，MSP+5%，MHP+2000，MSP+350。精炼+7时，MHP+3%，MSP再+3%。精炼+9时，MHP+4%，MSP再+4%。精炼+11时，MHP+5%，MSP再+5%。","id":1000735}],"3":[{"n":"冰花魔石(Fix)","e":"固定咏唱-1秒。","id":1000736},{"n":"冰花魔石(魔法力量)","e":"对全体型对象的魔法伤害+4%。精炼+7时，对全体型对象的魔法伤害再+4%。精炼+9时，对全体型对象的魔法伤害再+4%。精炼+11时，对全体型对象的魔法伤害再+4%。","id":1000737},{"n":"冰花魔石(物理力量)","e":"对全体型对象的物理伤害+4%。精炼+7时，对全体型对象的物理伤害再+4%。精炼+9时，对全体型对象的物理伤害再+4%。精炼+11时，对全体型对象的物理伤害再+4%。","id":1000738}],"2":[{"n":"冰花魔石(L VIT)","e":"物理攻击时，有几率(3%)10秒内VIT+50、ATK+25%。","id":1000739},{"n":"冰花魔石(L INT)","e":"魔法攻击时，有几率(3%)10秒内INT+50、MATK+25%。","id":1000740},{"n":"冰花魔石(L STR)","e":"物理攻击时，有几率(3%)10秒内STR+50、近距离物理伤害+15%。","id":1000742},{"n":"冰花魔石(L AGI)","e":"物理攻击时，有几率(3%)10秒内AGI+50、暴击伤害+25%。","id":1000743},{"n":"冰花魔石(L LUK)","e":"魔法攻击时，有几率(3%)10秒内LUK+50、全属性魔法伤害+15%。","id":1000744}]}},{"id":480159,"name":"雪花斗篷","pos":"披肩","level":210,"slot":1,"weight":90,"def":70,"desc":"由伊斯加尔特雪花的花叶制成的斗篷。搭配特别的冰花魔石可额外增加能力。MHP+2500，MSP+500。精炼每+2时，MHP+200，MSP+50。精炼+7时，攻击速度增加(攻击后延迟-7%)。精炼+9时，POW+3。搭配雪花战靴时，暴击伤害+15%。搭配雪花长靴时，变动咏唱-15%。防御:70。","slots":{"4":[{"n":"冰花魔石(STR)","e":"STR+3。精炼+7时，STR再+1。精炼+9时，STR再+1。精炼+11时，POW+1，近距离物理伤害+3%。","id":1000711},{"n":"冰花魔石(DEX)","e":"DEX+3。精炼+7时，DEX再+1。精炼+9时，DEX再+1。精炼+11时，CON+1，远距离物理伤害+3%。","id":1000712},{"n":"冰花魔石(AGI)","e":"AGI+3。精炼+7时，AGI再+1。精炼+9时，AGI再+1。精炼+11时，WIS+1，诱导攻击几率+3%。","id":1000713},{"n":"冰花魔石(INT)","e":"INT+3。精炼+7时，INT再+1。精炼+9时，INT再+1。精炼+11时，SPL+1，全属性魔法伤害+3%。","id":1000714},{"n":"冰花魔石(VIT)","e":"VIT+3。精炼+7时，VIT再+1。精炼+9时，VIT再+1。精炼+11时，STA+1，技能后延迟-3%。","id":1000715},{"n":"冰花魔石(LUK)","e":"LUK+3。精炼+7时，LUK再+1。精炼+9时，LUK再+1。精炼+11时，CRT+1，暴击伤害+3%。","id":1000716},{"n":"冰花魔石(DEF)","e":"DEF+250，RES+50。精炼+7时，DEF+75，RES再+10。精炼+9时，DEF+100，RES再+10。精炼+11时，DEF+100，RES再+10。","id":1000717},{"n":"冰花魔石(MDEF)","e":"MDEF+25，MRES+25。精炼+7时，MDEF+7，MRES再+5。精炼+9时，MDEF+10，MRES再+5。精炼+11时，MDEF+10，MRES再+5。","id":1000718}],"3":[{"n":"冰花魔石(ASPD)","e":"FLEE+30。精炼+7时，攻击速度增加(攻击后延迟-8%)。精炼+9时，攻击速度增加(攻击后延迟再-8%)。精炼+11时，攻击速度增加(攻击后延迟再-8%)。","id":1000725},{"n":"冰花魔石(Cast)","e":"MATK+30，变动咏唱-8%。精炼+7时，变动咏唱再-8%。精炼+9时，变动咏唱再-8%。精炼+11时，变动咏唱再-8%。","id":1000726},{"n":"冰花魔石(CRI)","e":"CRI+15。精炼+7时，暴击伤害+8%。精炼+9时，暴击伤害再+8%。精炼+11时，暴击伤害再+8%。","id":1000727},{"n":"冰花魔石(GUI)","e":"HIT+30。精炼+7时，诱导攻击几率+8%。精炼+9时，诱导攻击几率+8%。精炼+11时，诱导攻击几率+8%。","id":1000728}],"2":[{"n":"冰花魔石(Above)","e":"受到一般及BOSS敌人的物理/魔法伤害-7%。精炼+7时，受到全属性敌人的物理/魔法伤害-7%。精炼+9时，受到全体型敌人的物理/魔法伤害-7%。精炼+11时，受到全种族魔物的物理/魔法伤害-7%(玩家型除外)。","id":1000729},{"n":"冰花魔石(魄力)","e":"近/远距离物理伤害+3%，全属性魔法伤害+3%。精炼+7时，近/远距离物理伤害再+3%，全属性魔法伤害再+3%。精炼+9时，近/远距离物理伤害再+3%，全属性魔法伤害再+3%。精炼+11时，近/远距离物理伤害再+3%，全属性魔法伤害再+3%。","id":1000730},{"n":"冰花魔石(反射机甲)","e":"所受反射伤害-4%。精炼+7时，所受反射伤害再-4%。精炼+9时，所受反射伤害再-5%。精炼+11时，所受反射伤害再-5%。","id":1000731}]}},{"id":480160,"name":"雪花围巾","pos":"披肩","level":210,"slot":1,"weight":90,"def":70,"desc":"由伊斯加尔特雪花的花叶制成的围巾。搭配特别的冰花魔石可额外增加能力。MHP+2000，MSP+1000。精炼每+2时，MHP+150，MSP+100。精炼+7时，变动咏唱-7%。精炼+9时，SPL+3。搭配雪花战靴时，远距离物理伤害+7%。搭配雪花长靴时，全属性魔法伤害+15%。防御:70。","slots":{"4":[{"n":"冰花魔石(STR)","e":"STR+3。精炼+7时，STR再+1。精炼+9时，STR再+1。精炼+11时，POW+1，近距离物理伤害+3%。","id":1000711},{"n":"冰花魔石(DEX)","e":"DEX+3。精炼+7时，DEX再+1。精炼+9时，DEX再+1。精炼+11时，CON+1，远距离物理伤害+3%。","id":1000712},{"n":"冰花魔石(AGI)","e":"AGI+3。精炼+7时，AGI再+1。精炼+9时，AGI再+1。精炼+11时，WIS+1，诱导攻击几率+3%。","id":1000713},{"n":"冰花魔石(INT)","e":"INT+3。精炼+7时，INT再+1。精炼+9时，INT再+1。精炼+11时，SPL+1，全属性魔法伤害+3%。","id":1000714},{"n":"冰花魔石(VIT)","e":"VIT+3。精炼+7时，VIT再+1。精炼+9时，VIT再+1。精炼+11时，STA+1，技能后延迟-3%。","id":1000715},{"n":"冰花魔石(LUK)","e":"LUK+3。精炼+7时，LUK再+1。精炼+9时，LUK再+1。精炼+11时，CRT+1，暴击伤害+3%。","id":1000716},{"n":"冰花魔石(DEF)","e":"DEF+250，RES+50。精炼+7时，DEF+75，RES再+10。精炼+9时，DEF+100，RES再+10。精炼+11时，DEF+100，RES再+10。","id":1000717},{"n":"冰花魔石(MDEF)","e":"MDEF+25，MRES+25。精炼+7时，MDEF+7，MRES再+5。精炼+9时，MDEF+10，MRES再+5。精炼+11时，MDEF+10，MRES再+5。","id":1000718}],"3":[{"n":"冰花魔石(ASPD)","e":"FLEE+30。精炼+7时，攻击速度增加(攻击后延迟-8%)。精炼+9时，攻击速度增加(攻击后延迟再-8%)。精炼+11时，攻击速度增加(攻击后延迟再-8%)。","id":1000725},{"n":"冰花魔石(Cast)","e":"MATK+30，变动咏唱-8%。精炼+7时，变动咏唱再-8%。精炼+9时，变动咏唱再-8%。精炼+11时，变动咏唱再-8%。","id":1000726},{"n":"冰花魔石(CRI)","e":"CRI+15。精炼+7时，暴击伤害+8%。精炼+9时，暴击伤害再+8%。精炼+11时，暴击伤害再+8%。","id":1000727},{"n":"冰花魔石(GUI)","e":"HIT+30。精炼+7时，诱导攻击几率+8%。精炼+9时，诱导攻击几率+8%。精炼+11时，诱导攻击几率+8%。","id":1000728}],"2":[{"n":"冰花魔石(Above)","e":"受到一般及BOSS敌人的物理/魔法伤害-7%。精炼+7时，受到全属性敌人的物理/魔法伤害-7%。精炼+9时，受到全体型敌人的物理/魔法伤害-7%。精炼+11时，受到全种族魔物的物理/魔法伤害-7%(玩家型除外)。","id":1000729},{"n":"冰花魔石(魄力)","e":"近/远距离物理伤害+3%，全属性魔法伤害+3%。精炼+7时，近/远距离物理伤害再+3%，全属性魔法伤害再+3%。精炼+9时，近/远距离物理伤害再+3%，全属性魔法伤害再+3%。精炼+11时，近/远距离物理伤害再+3%，全属性魔法伤害再+3%。","id":1000730},{"n":"冰花魔石(反射机甲)","e":"所受反射伤害-4%。精炼+7时，所受反射伤害再-4%。精炼+9时，所受反射伤害再-5%。精炼+11时，所受反射伤害再-5%。","id":1000731}]}},{"id":490176,"name":"雪花坠子","pos":"饰品(右)","level":210,"slot":1,"weight":10,"def":0,"desc":"由伊斯加尔特雪花的花叶制成的坠子。搭配特别的冰花魔石可额外增加能力。ATK+7%，MHP+7%。防御:0。","slots":{"4":[{"n":"冰花魔石(STR)","e":"STR+3。精炼+7时，STR再+1。精炼+9时，STR再+1。精炼+11时，POW+1，近距离物理伤害+3%。","id":1000711},{"n":"冰花魔石(DEX)","e":"DEX+3。精炼+7时，DEX再+1。精炼+9时，DEX再+1。精炼+11时，CON+1，远距离物理伤害+3%。","id":1000712},{"n":"冰花魔石(INT)","e":"INT+3。精炼+7时，INT再+1。精炼+9时，INT再+1。精炼+11时，SPL+1，全属性魔法伤害+3%。","id":1000714}],"3":[{"n":"冰花魔石(HealHP)","e":"可用于雪花防具。","id":1000750},{"n":"冰花魔石(Life)","e":"物理攻击时，以2%几率把伤害的4%吸收为HP。","id":1000752},{"n":"冰花魔石(M Heal)","e":"魔法攻击时，以4%几率每0.5秒HP恢复700，共19次。","id":1000754},{"n":"冰花魔石(全部力量)","e":"近距离物理伤害+7%，远距离物理伤害+7%，全属性魔法伤害+7%。","id":1000756}],"2":[{"n":"冰花魔石(攻击后延迟)","e":"ATK+30，攻击速度增加(攻击后延迟-10%)。","id":1000745},{"n":"冰花魔石(名弓)","e":"HIT+20，远距离物理伤害+10%。","id":1000746},{"n":"冰花魔石(致命)","e":"CRI+15，暴击伤害+12%。","id":1000747},{"n":"冰花魔石(斗志)","e":"诱导攻击几率+5%，近距离物理伤害+10%。","id":1000748},{"n":"冰花魔石(魔力)","e":"MATK+30，变动咏唱时间-10%。","id":1000749}]}},{"id":490178,"name":"雪花项链","pos":"饰品(右)","level":210,"slot":1,"weight":10,"def":0,"desc":"由伊斯加尔特雪花的花叶制成的项链。搭配特别的冰花魔石可额外增加能力。MATK+7%，MHP+7%。防御:0。","slots":{"4":[{"n":"冰花魔石(STR)","e":"STR+3。精炼+7时，STR再+1。精炼+9时，STR再+1。精炼+11时，POW+1，近距离物理伤害+3%。","id":1000711},{"n":"冰花魔石(DEX)","e":"DEX+3。精炼+7时，DEX再+1。精炼+9时，DEX再+1。精炼+11时，CON+1，远距离物理伤害+3%。","id":1000712},{"n":"冰花魔石(INT)","e":"INT+3。精炼+7时，INT再+1。精炼+9时，INT再+1。精炼+11时，SPL+1，全属性魔法伤害+3%。","id":1000714}],"3":[{"n":"冰花魔石(HealHP)","e":"可用于雪花防具。","id":1000750},{"n":"冰花魔石(Life)","e":"物理攻击时，以2%几率把伤害的4%吸收为HP。","id":1000752},{"n":"冰花魔石(M Heal)","e":"魔法攻击时，以4%几率每0.5秒HP恢复700，共19次。","id":1000754},{"n":"冰花魔石(全部力量)","e":"近距离物理伤害+7%，远距离物理伤害+7%，全属性魔法伤害+7%。","id":1000756}],"2":[{"n":"冰花魔石(攻击后延迟)","e":"ATK+30，攻击速度增加(攻击后延迟-10%)。","id":1000745},{"n":"冰花魔石(名弓)","e":"HIT+20，远距离物理伤害+10%。","id":1000746},{"n":"冰花魔石(致命)","e":"CRI+15，暴击伤害+12%。","id":1000747},{"n":"冰花魔石(斗志)","e":"诱导攻击几率+5%，近距离物理伤害+10%。","id":1000748},{"n":"冰花魔石(魔力)","e":"MATK+30，变动咏唱时间-10%。","id":1000749}]}},{"id":490177,"name":"雪花戒指","pos":"饰品(左)","level":210,"slot":1,"weight":10,"def":0,"desc":"由伊斯加尔特雪花的花叶制成的戒指。搭配特别的冰花魔石可额外增加能力。ATK+7%，MSP+7%。防御:0。","slots":{"4":[{"n":"冰花魔石(AGI)","e":"AGI+3。精炼+7时，AGI再+1。精炼+9时，AGI再+1。精炼+11时，WIS+1，诱导攻击几率+3%。","id":1000713},{"n":"冰花魔石(VIT)","e":"VIT+3。精炼+7时，VIT再+1。精炼+9时，VIT再+1。精炼+11时，STA+1，技能后延迟-3%。","id":1000715},{"n":"冰花魔石(LUK)","e":"LUK+3。精炼+7时，LUK再+1。精炼+9时，LUK再+1。精炼+11时，CRT+1，暴击伤害+3%。","id":1000716}],"3":[{"n":"冰花魔石(HealSP)","e":"SP自然恢复量+50%。","id":1000751},{"n":"冰花魔石(Soul)","e":"物理攻击时，以1%几率把伤害的3%吸收为SP。","id":1000753},{"n":"冰花魔石(M Soul)","e":"魔法攻击时，以2%几率每0.5秒SP恢复100，共19次。","id":1000755},{"n":"冰花魔石(全部力量)","e":"近距离物理伤害+7%，远距离物理伤害+7%，全属性魔法伤害+7%。","id":1000756}],"2":[{"n":"冰花魔石(攻击后延迟)","e":"ATK+30，攻击速度增加(攻击后延迟-10%)。","id":1000745},{"n":"冰花魔石(名弓)","e":"HIT+20，远距离物理伤害+10%。","id":1000746},{"n":"冰花魔石(致命)","e":"CRI+15，暴击伤害+12%。","id":1000747},{"n":"冰花魔石(斗志)","e":"诱导攻击几率+5%，近距离物理伤害+10%。","id":1000748},{"n":"冰花魔石(魔力)","e":"MATK+30，变动咏唱时间-10%。","id":1000749}]}},{"id":490179,"name":"雪花耳环","pos":"饰品(左)","level":210,"slot":1,"weight":10,"def":0,"desc":"由伊斯加尔特雪花的花叶制成的耳环。搭配特别的冰花魔石可额外增加能力。MATK+7%，MSP+7%。防御:0。","slots":{"4":[{"n":"冰花魔石(AGI)","e":"AGI+3。精炼+7时，AGI再+1。精炼+9时，AGI再+1。精炼+11时，WIS+1，诱导攻击几率+3%。","id":1000713},{"n":"冰花魔石(VIT)","e":"VIT+3。精炼+7时，VIT再+1。精炼+9时，VIT再+1。精炼+11时，STA+1，技能后延迟-3%。","id":1000715},{"n":"冰花魔石(LUK)","e":"LUK+3。精炼+7时，LUK再+1。精炼+9时，LUK再+1。精炼+11时，CRT+1，暴击伤害+3%。","id":1000716}],"3":[{"n":"冰花魔石(HealSP)","e":"SP自然恢复量+50%。","id":1000751},{"n":"冰花魔石(Soul)","e":"物理攻击时，以1%几率把伤害的3%吸收为SP。","id":1000753},{"n":"冰花魔石(M Soul)","e":"魔法攻击时，以2%几率每0.5秒SP恢复100，共19次。","id":1000755},{"n":"冰花魔石(全部力量)","e":"近距离物理伤害+7%，远距离物理伤害+7%，全属性魔法伤害+7%。","id":1000756}],"2":[{"n":"冰花魔石(攻击后延迟)","e":"ATK+30，攻击速度增加(攻击后延迟-10%)。","id":1000745},{"n":"冰花魔石(名弓)","e":"HIT+20，远距离物理伤害+10%。","id":1000746},{"n":"冰花魔石(致命)","e":"CRI+15，暴击伤害+12%。","id":1000747},{"n":"冰花魔石(斗志)","e":"诱导攻击几率+5%，近距离物理伤害+10%。","id":1000748},{"n":"冰花魔石(魔力)","e":"MATK+30，变动咏唱时间-10%。","id":1000749}]}}],"stoneTotal":100}};
