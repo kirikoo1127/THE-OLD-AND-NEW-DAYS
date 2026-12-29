@@ -1505,8 +1505,8 @@ table.mt tr.mapgrp td{background:#f4f6f9;padding:6px 10px;font-size:12px;color:#
 
 <div class="page" id="v-pet">
   <div class="wrap2 petpage">
-    <h1>宠物图鉴 <span class="badge g">国服资料 · 按图鉴分区</span></h1>
-    <p class="sub">抓宠 → 喂食时机 → 认养 NPC → 非进化 / 商城 / 活动 / 进化 / MVP；全部 140 只国服宠物可搜索。</p>
+    <h1>宠物图鉴 <span class="badge g">140 只 · 按图鉴分区</span></h1>
+    <p class="sub">抓宠 → 喂食时机 → 认养 NPC → 非进化 / 商城 / 活动 / 进化 / MVP；全部 140 只宠物可搜索。</p>
 
     <div class="petelv" id="petElv">
       <b>快速电梯</b>
@@ -1554,8 +1554,8 @@ table.mt tr.mapgrp td{background:#f4f6f9;padding:6px 10px;font-size:12px;color:#
       <div class="petautobox">
         <h3>自动喂食怎么判定</h3>
         <ul class="petlist">
-          <li>国服图鉴里标有 <b>「可自动喂食」</b> 的宠物才会自动吃；没有标就手动喂。</li>
-          <li>自动喂食主要集中在<b>进化宠</b>（如波利之王、重金属蝗虫、天使波利等 27 只）、<b>MVP 宠</b>（月夜猫）和部分<b>活动宠</b>（咖波、红肉食人火龙果、好想兔等 9 只）；可波只有「可捕获、可进化」，没有自动喂食。</li>
+          <li>图鉴里标有 <b>「可自动喂食」</b> 的宠物才会自动吃；没有标就手动喂。</li>
+          <li>自动喂食主要集中在<b>进化宠</b>（27 只）、<b>MVP 宠</b>（月夜猫）和部分<b>活动宠</b>（9 只）；其余宠物需要手动喂。</li>
           <li>饲料要放在<b>背包</b>；手推车、仓库不算。饲料吃完后宠物照样会饿。</li>
         </ul>
       </div>
@@ -1575,10 +1575,10 @@ table.mt tr.mapgrp td{background:#f4f6f9;padding:6px 10px;font-size:12px;color:#
     </section>
 
     <section class="petguide" id="pet-list">
-      <h2>宠物分类图鉴 <span class="badge">140 只 · 国服数据</span></h2>
-      <p class="petlead">按国服图鉴的分区来放：非进化 / 商城 / 活动 / 进化 / MVP。宠物名、道具名与亲密度效果以国服客户端宠物蛋说明为准；支持直接搜宠物名、饲料、捕获道具、进化材料或效果。</p>
+      <h2>宠物分类图鉴 <span class="badge">140 只</span></h2>
+      <p class="petlead">按图鉴分区：非进化 / 商城 / 活动 / 进化 / MVP。宠物名、道具名与亲密度效果以客户端宠物蛋说明为准；支持直接搜宠物名、饲料、捕获道具、进化材料或效果。</p>
       <div class="petfilter">
-        <input id="petSearch" type="search" placeholder="搜：波利 / 宠物饲料 / 可波 / 青苹果 / ATK …" autocomplete="off">
+        <input id="petSearch" type="search" placeholder="搜：波利 / 宠物饲料 / 青苹果 / ATK …" autocomplete="off">
         <div class="pettabs" id="petTabs"></div>
         <label class="petcheck"><input id="petAutoOnly" type="checkbox"> 只看可自动喂食</label>
       </div>
@@ -1586,33 +1586,9 @@ table.mt tr.mapgrp td{background:#f4f6f9;padding:6px 10px;font-size:12px;color:#
       <div class="petresult" id="petResult"></div>
     </section>
 
-    <section class="petguide" id="pet-kebo">
-      <h2>已养宠物速查：可波</h2>
-      <div class="petexample">
-        <div class="petcard">
-          <h3>可波 <span class="badge">宠物蛋 #9145 · 非进化</span></h3>
-          <ul class="petlist">
-            <li><b>捕获道具：</b>圆滚滚的冰锋球（可用神圣猫咪胡须×10 兑换）</li>
-            <li><b>饲料：</b>宠物饲料</li>
-            <li><b>专属装备：</b>无专属装备</li>
-            <li><b>自动喂食：</b><span class="petpill no">无</span> 国服图鉴只标「可捕获、可进化」，必须手动喂</li>
-            <li><b>进化：</b>非常亲密后，可进化为暗灰冰风鹰 / 冰风鹰</li>
-          </ul>
-        </div>
-        <div class="petcard">
-          <h3>亲密度效果（国服）</h3>
-          <div class="tblwrap"><table class="mt pettbl">
-            <thead><tr><th>亲密度</th><th>效果</th></tr></thead>
-            <tbody>
-              <tr><td>有点亲密</td><td>ATK+1%，MATK+1%</td></tr>
-              <tr><td>非常亲密</td><td>ATK+2%，MATK+2%</td></tr>
-            </tbody>
-          </table></div>
-        </div>
-      </div>
-    </section>
+    
 
-    <p class="src">来源：RO百宝箱国服《RO 宠物图鉴》（rocalc.cn/blog/pets）；宠物名、道具名与加成以国服客户端宠物蛋说明为准，国服说明未列出的加成为台服资料。抓宠/喂食基础规则参考国服宠物系统说明，实际以游戏内为准。</p>
+    <p class="src">来源：RO百宝箱《RO 宠物图鉴》（rocalc.cn/blog/pets）；宠物名、道具名与加成以客户端宠物蛋说明为准，实际以游戏内为准。</p>
   </div>
 </div>
 
@@ -4623,7 +4599,7 @@ const PETS=[{"id":"9001","cat":"non","name":"波利","auto":false,"evolvable":tr
       +(r.evolvable?'<span class="petpill mid">可进化</span>':'')
       +'</div>';
     let body='<div class="petkv">'+rows+'</div>'
-      +'<div class="peteffect"><span>亲密度效果（国服）</span><p>'+tiersHtml(r)+'</p></div>';
+      +'<div class="peteffect"><span>亲密度效果</span><p>'+tiersHtml(r)+'</p></div>';
     if(evo) body+='<div class="peteffect"><span>进化</span><p>'+evo+'</p></div>';
     return '<article class="petitem" data-cat="'+r.cat+'" data-auto="'+(r.auto?'1':'0')+'" data-search="'+esc(search)+'">'+head+body+'</article>';
   }
