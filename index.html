@@ -1005,6 +1005,11 @@ table.mt tr.mapgrp td{background:#f4f6f9;padding:6px 10px;font-size:12px;color:#
 .tmbtn{height:24px;padding:0 8px;border:1px solid #cfd8e3;border-radius:5px;background:#fff;font-family:inherit;font-size:11px;color:#365b86;cursor:pointer;white-space:nowrap}
 .tmbtn:hover{border-color:#9db6d2;background:#f4f8fc}
 .tmbtn.on{border-color:#e19a55;background:#fff5eb;color:#a34e00;font-weight:600}
+.tmbts{display:flex;align-items:center;gap:3px;justify-content:flex-end;flex-wrap:nowrap}
+.tmbtn.tmpsbtn{padding:0 6px;color:#4d5d70;border-color:#d6dde6;background:#f7f9fb}
+.tmbtn.tmpsbtn.on{border-color:#7ea6d8;background:#eef5fd;color:#255b9a;font-weight:600}
+.tmpsbtn[hidden]{display:none!important}
+.tmbtn.paused{opacity:.78}
 .tmavg{font-size:10px;color:#9aa1a9;white-space:nowrap}
 .tmbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 12px;padding:8px 12px;background:#f7fafd;border:1px solid var(--line);border-radius:6px}
 .tmbar .bldclr{height:28px;padding:0 10px;font-size:12px}
@@ -1505,7 +1510,7 @@ table.mt tr.mapgrp td{background:#f4f6f9;padding:6px 10px;font-size:12px;color:#
 <h2 class="sec2">今日总览</h2>
 <div id="planOut"></div>
 <h2 class="sec2">任务计时记录 <span class="badge g">本地保存</span></h2>
-<p class="sub">每个任务右侧点「计时」开始、再点一次停止；已有任务在计时时再点另一个，会询问「停止上一个」还是「同时计时」。结果自动保存在本机浏览器，可导出 JSON。下面按任务统计次数与平均用时，单条可修改或删除，也可勾选多条批量删除。</p>
+<p class="sub">每个任务右侧点「计时」开始，计时中可点「暂停」暂停、点「继续」接着计时；再点「停止」保存本次用时，并询问任务是否已完成（选已完成会自动勾上）。已有任务在计时时再点另一个，会询问「停止上一个」还是「同时计时」。结果自动保存在本机浏览器，可导出 JSON。下面按任务统计次数与平均用时，单条可修改或删除，也可勾选多条批量删除。</p>
 <div id="timerPanel"></div>
 </div>
 </section>
@@ -4419,7 +4424,7 @@ const DAILY=[
         +'</span></label>'
         +'<div class="pkact">'
         +'<label class="pkd" title="完成后打勾，整条灰显"><input type="checkbox" class="pkdchk" data-d="'+it.k+'"'+(doneSet[it.k]?' checked':'')+'><span>已完成</span></label>'
-        +'<button type="button" class="tmbtn" data-k="'+it.k+'" data-name="'+esc(it.name)+'" data-map="'+esc(it.map||'')+'" title="开始或停止计时，结果保存在本机">▶ 计时</button>'
+        +'<div class="tmbts"><button type="button" class="tmbtn" data-k="'+it.k+'" data-name="'+esc(it.name)+'" data-map="'+esc(it.map||'')+'" title="开始或停止计时，结果保存在本机">▶ 计时</button><button type="button" class="tmbtn tmpsbtn" data-k="'+it.k+'" data-tm-pause="'+it.k+'" hidden>暂停</button></div>'
         +'<span class="tmavg" data-tmavg="'+it.k+'">暂无记录</span>'
         +'</div>'
         +'</div>';
@@ -4549,7 +4554,7 @@ const DAILY=[
         +'<td class="mob">'+(r.what||'—')+'</td>'
         +'<td class="rmk" style="white-space:nowrap;text-align:center;color:#8a5a00;font-weight:600">'+(r.per!=null&&!isNaN(r.per)?(fmt(Math.round(r.per/10000*10)/10)+' 万'):'—')+'</td>'
         +'<td class="pdtcell"><label class="pddl"><input type="checkbox" class="pdd" data-d="'+r.k+'"'+(dn?' checked':'')+'><span>'+(dn?'已完成':'待完成')+'</span></label>'
-        +'<div class="pdtm"><button type="button" class="tmbtn tmbtn-sm" data-k="'+r.k+'" data-name="'+esc(r.name)+'" data-map="'+esc(r.map||'')+'" title="开始计时，结果保存在本机">▶ 计时</button><span class="tmavg" data-tmavg="'+r.k+'">暂无记录</span></div>'
+        +'<div class="pdtm"><div class="tmbts"><button type="button" class="tmbtn tmbtn-sm" data-k="'+r.k+'" data-name="'+esc(r.name)+'" data-map="'+esc(r.map||'')+'" title="开始计时，结果保存在本机">▶ 计时</button><button type="button" class="tmbtn tmbtn-sm tmpsbtn" data-k="'+r.k+'" data-tm-pause="'+r.k+'" hidden>暂停</button></div><span class="tmavg" data-tmavg="'+r.k+'">暂无记录</span></div>'
         +'</td></tr>';
     });
     out.innerHTML=h+'</tbody></table></div>';
@@ -4565,6 +4570,12 @@ const DAILY=[
     const on=!!selSet[k], dn=!!doneSet[k];
     row.className='pkrow'+(on?' on':'')+(dn?' done':'');
     const lb=row.querySelector('.pk'); if(lb) lb.className='pk'+(on?' on':'')+(dn?' done':'');
+  }
+
+  window.PlanSetDone=function(k,done){
+    if(done){ doneSet[k]=1; } else { delete doneSet[k]; }
+    const top=box.querySelector('.pkdchk[data-d="'+k+'"]'); if(top) top.checked=!!done;
+    paintRow(k); save(); drawOut();
   }
 
   function bindPick(){
@@ -4674,6 +4685,13 @@ const DAILY=[
     const h=Math.floor(sec/3600), m=Math.floor(sec%3600/60), s=sec%60;
     return h?h+':'+pad(m)+':'+pad(s):pad(m)+':'+pad(s);
   }
+  function elapsedMs(r){
+    if(!r) return 0;
+    const base=Number(r.elapsed)||0;
+    if(r.paused) return Math.max(0,base);
+    const st=Number(r.start)||Date.now();
+    return Math.max(0,base+Math.max(0,Date.now()-st));
+  }
   function fmtDate(ms){
     const d=new Date(ms);
     if(isNaN(d.getTime())) return '—';
@@ -4691,10 +4709,15 @@ const DAILY=[
   }
 
   let running=load(RUN_KEY,{});
-  if(running&&running.k&&running.start){ const one=running; running={}; running[one.k]=one; }
+  if(running&&running.k&&(running.start||running.paused)){ const one=running; running={}; running[one.k]=one; }
   if(!running||typeof running!=='object'||Array.isArray(running)) running={};
   Object.keys(running).forEach(function(k){
-    if(!running[k]||!running[k].start) delete running[k];
+    const r=running[k];
+    if(!r||(!r.start&&!r.paused)){ delete running[k]; return; }
+    r.elapsed=Math.max(0,Number(r.elapsed)||0);
+    r.paused=!!r.paused;
+    r.startedAt=Number(r.startedAt)||Number(r.start)||Date.now();
+    if(!r.paused&&!r.start) r.start=Date.now();
   });
   let records=load(REC_KEY,[]);
   if(!Array.isArray(records)) records=[];
@@ -4723,18 +4746,27 @@ const DAILY=[
   function updateRunningLabels(){
     document.querySelectorAll('[data-tm-run]').forEach(function(el){
       const r=running[el.dataset.tmRun];
-      el.textContent=r?fmtDur(Math.max(0,Math.floor((Date.now()-r.start)/1000))):'';
+      el.textContent=r?((r.paused?'⏸ ':'')+fmtDur(Math.floor(elapsedMs(r)/1000))):'';
     });
   }
 
   function updateButtons(){
     const stats=getStats();
-    document.querySelectorAll('.tmbtn').forEach(function(b){
+    document.querySelectorAll('.tmbtn:not(.tmpsbtn)').forEach(function(b){
       const k=b.dataset.k, r=running[k];
       const isThis=!!r;
       b.classList.toggle('on',isThis);
-      b.textContent=isThis?('⏹ 停止 '+fmtDur(Math.max(0,Math.floor((Date.now()-r.start)/1000)))):'▶ 计时';
-      b.title=isThis?'点击停止并保存本次计时':'开始计时；若已有任务在计时会询问是否同时计时';
+      b.classList.toggle('paused',!!(r&&r.paused));
+      b.textContent=isThis?('⏹ 停止 '+fmtDur(Math.floor(elapsedMs(r)/1000))):'▶ 计时';
+      b.title=isThis?(r.paused?'已暂停；点击停止并保存本次计时':'点击停止并保存本次计时'):'开始计时；若已有任务在计时会询问是否同时计时';
+    });
+    document.querySelectorAll('.tmpsbtn[data-tm-pause]').forEach(function(b){
+      const r=running[b.dataset.tmPause];
+      b.hidden=!r;
+      if(!r) return;
+      b.textContent=r.paused?'▶ 继续':'⏸ 暂停';
+      b.title=r.paused?'继续计时':'暂停计时（不保存本次记录）';
+      b.classList.toggle('on',!r.paused);
     });
     document.querySelectorAll('.tmavg[data-tmavg]').forEach(function(el){
       const k=el.dataset.tmavg, st=stats[k];
@@ -4759,11 +4791,13 @@ const DAILY=[
 
     const runKeys=Object.keys(running);
     if(runKeys.length){
-      h+='<div class="tmrunbox"><div class="tmrun-h">正在计时 · '+runKeys.length+' 项</div>';
+      const pausedN=runKeys.filter(function(k){ return running[k].paused; }).length;
+      h+='<div class="tmrunbox"><div class="tmrun-h">正在计时 · '+runKeys.length+' 项'+(pausedN?'（'+pausedN+' 项已暂停）':'')+'</div>';
       runKeys.forEach(function(k){
         const r=running[k];
         h+='<div class="tmrunrow"><span class="tmrun-name">'+esc(r.name||k)+(r.map?' <span class="mtag">'+esc(r.map)+'</span>':'')+'</span>'
-          +'<span class="tmrun-time" data-tm-run="'+esc(k)+'">'+fmtDur(Math.max(0,Math.floor((Date.now()-r.start)/1000)))+'</span>'
+          +'<span class="tmrun-time" data-tm-run="'+esc(k)+'">'+(r.paused?'⏸ ':'')+fmtDur(Math.floor(elapsedMs(r)/1000))+'</span>'
+          +'<button type="button" class="bldclr tmpsbtn" data-tm-pause="'+esc(k)+'">'+(r.paused?'▶ 继续':'⏸ 暂停')+'</button>'
           +'<button type="button" class="bldclr" data-tm-stop="'+esc(k)+'">停止并保存</button></div>';
       });
       h+='</div>';
@@ -4820,8 +4854,8 @@ const DAILY=[
   }
 
   function refresh(){
-    updateButtons();
     renderPanel();
+    updateButtons();
   }
 
   let pending=null;
@@ -4861,7 +4895,22 @@ const DAILY=[
   }
 
   function addRunning(k,name,map){
-    running[k]={start:Date.now(),k:k,name:name||k,map:map||''};
+    const now=Date.now();
+    running[k]={start:now,startedAt:now,elapsed:0,paused:false,k:k,name:name||k,map:map||''};
+    save(RUN_KEY,running);
+    refresh();
+  }
+  function togglePause(k){
+    const r=running[k];
+    if(!r) return;
+    if(r.paused){
+      r.start=Date.now();
+      r.paused=false;
+    }else{
+      r.elapsed=elapsedMs(r);
+      r.start=null;
+      r.paused=true;
+    }
     save(RUN_KEY,running);
     refresh();
   }
@@ -4874,13 +4923,14 @@ const DAILY=[
     const r=running[k];
     if(!r) return false;
     const end=Date.now();
-    const sec=Math.max(1,Math.round((end-r.start)/1000));
+    const total=elapsedMs(r);
+    const sec=Math.max(1,Math.round(total/1000));
     records.unshift({
       id:'t'+end.toString(36)+Math.random().toString(36).slice(2,6),
       k:r.k,
       name:r.name||r.k,
       map:r.map||'',
-      start:r.start,
+      start:r.startedAt||r.start||end-total,
       end:end,
       sec:sec,
       edited:false
@@ -4890,10 +4940,23 @@ const DAILY=[
     save(REC_KEY,records);
     return true;
   }
-  function stop(k){
-    if(finish(k)) refresh();
+  function taskDone(k){
+    const cb=document.querySelector('.pkdchk[data-d="'+k+'"]');
+    return !!(cb&&cb.checked);
   }
-  function stopAll(){
+  function stop(k,askDone){
+    const r=running[k];
+    if(!r) return;
+    const name=r.name||k;
+    if(!finish(k)) return;
+    if(askDone&&!taskDone(k)){
+      if(window.confirm('已停止并保存：「'+name+'」\n任务已经完成了吗？\n\n确定 = 标记为已完成\n取消 = 保持未完成')){
+        if(window.PlanSetDone) window.PlanSetDone(k,true);
+      }
+    }
+    refresh();
+  }
+  function stopAll(askDone){
     let any=false;
     Object.keys(running).forEach(function(k){ if(finish(k)) any=true; });
     if(any) refresh();
@@ -4910,21 +4973,24 @@ const DAILY=[
       closeChoice();
       if(!p) return;
       if(c==='both'){ if(!running[p.k]) addRunning(p.k,p.name,p.map); }
-      else if(c==='stop'){ stopAll(); if(!running[p.k]) addRunning(p.k,p.name,p.map); }
+      else if(c==='stop'){ stopAll(false); if(!running[p.k]) addRunning(p.k,p.name,p.map); }
       return;
     }
+
+    const pauseBtn=t.closest('[data-tm-pause]');
+    if(pauseBtn){ e.preventDefault(); togglePause(pauseBtn.dataset.tmPause); return; }
 
     const tb=t.closest('.tmbtn');
     if(tb){
       e.preventDefault();
       const k=tb.dataset.k;
-      if(running[k]) stop(k);
+      if(running[k]) stop(k,true);
       else begin(k,tb.dataset.name,tb.dataset.map);
       return;
     }
 
     const stopBtn=t.closest('[data-tm-stop]');
-    if(stopBtn){ e.preventDefault(); stop(stopBtn.dataset.tmStop); return; }
+    if(stopBtn){ e.preventDefault(); stop(stopBtn.dataset.tmStop,true); return; }
 
     const edit=t.closest('[data-tm-edit]');
     if(edit){ editingId=edit.dataset.tmEdit; renderPanel(); return; }
