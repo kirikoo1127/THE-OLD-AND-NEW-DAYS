@@ -1073,34 +1073,78 @@ table.mt tr.mapgrp td{background:#f4f6f9;padding:6px 10px;font-size:12px;color:#
 .pdtm .tmbtn{height:22px;padding:0 6px;font-size:10.5px}
 .pdtm .tmavg{font-size:9.5px;line-height:1.3}
 
-/* ===== 宠物系统 ===== */
-.petflow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:14px 0 18px}
-.pstep{background:#fff;border:1px solid var(--line);border-radius:6px;padding:14px 15px;position:relative;overflow:hidden}
-.pstep .pnum{display:inline-block;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;font-weight:700;color:#1c7a52;background:#eef7f1;border:1px solid #cfe8d9;border-radius:99px;padding:0 7px;line-height:20px;margin-bottom:6px}
-.pstep b{display:block;font-size:14px;color:#1c2026;margin-bottom:4px}
-.pstep p{margin:0;font-size:12.5px;line-height:1.75;color:#5f6771}
-.petgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
-.petauto,.petexample{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
-.petcard{background:#fff;border:1px solid var(--line);border-radius:6px;padding:14px 16px;min-width:0}
-.petcard h3{margin:0 0 8px;font-size:14px;color:#1c2026;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.petlead{font-size:12.5px;color:#7d848d;margin:0 0 9px;line-height:1.7}
-.petlist{margin:8px 0 0;padding-left:18px;font-size:12.5px;color:#4f5866;line-height:1.8}
+/* ===== 宠物系统（台服图鉴分区） ===== */
+.petpage{max-width:1180px}
+.petelv{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-left:3px solid #1c7a52;border-radius:4px;padding:10px 12px;margin:0 0 18px}
+.petelv>b{flex:none;font-size:12px;color:#1c7a52;padding-top:4px}
+.petelv-links{display:flex;flex-wrap:wrap;gap:6px}
+.petelv-links button{border:1px solid #dde4ec;background:#f7f9fb;color:#4f5d6c;border-radius:99px;padding:3px 10px;font-family:inherit;font-size:12px;line-height:20px;cursor:pointer}
+.petelv-links button:hover{border-color:#a9c6b5;background:#f0f8f3;color:#1c7a52}
+.petguide{margin:0 0 28px;scroll-margin-top:96px}
+.petguide h2{font-size:16px;margin:0 0 12px;padding:0 0 8px 10px;border-left:3px solid #1c7a52;border-bottom:1px solid var(--line);color:#1c2026;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.petsteps{margin:0;padding:0;list-style:none;counter-reset:ps;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.petsteps li{counter-increment:ps;background:#fff;border:1px solid var(--line);border-radius:6px;padding:14px 15px 14px 44px;position:relative;font-size:12.5px;line-height:1.8;color:#4f5866}
+.petsteps li:before{content:counter(ps);position:absolute;left:13px;top:13px;width:22px;height:22px;border-radius:50%;background:#eef7f1;border:1px solid #cfe8d9;color:#1c7a52;font-weight:700;font-size:12px;display:grid;place-items:center}
+.petsteps b{color:#1c2026}
+.petcompare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 12px}
+.petopt{background:#fff;border:1px solid var(--line);border-radius:6px;padding:14px 16px}
+.petopt b{display:block;font-size:14px;margin:6px 0 4px;color:#1c2026}
+.petopt p{margin:0;font-size:12.5px;line-height:1.75;color:#5f6771}
+.petnotes{margin:0 0 12px}
+.petnotes .note{margin:8px 0}
+.petautobox{background:#fff;border:1px solid var(--line);border-radius:6px;padding:14px 16px}
+.petautobox h3{margin:0 0 6px;font-size:14px;color:#1c2026}
+.petlist{margin:6px 0 0;padding-left:18px;font-size:12.5px;color:#4f5866;line-height:1.8}
 .petlist li{margin:2px 0}
+.pettbl-wide td:first-child{white-space:nowrap;font-weight:600;color:#1c2026}
+.pettbl-wide td{vertical-align:top}
+.petfilter{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#f7fafd;border:1px solid var(--line);border-radius:6px;padding:10px 12px;margin:0 0 8px}
+.petfilter input[type=search]{flex:1;min-width:220px;height:32px;border:1px solid #d5dde7;border-radius:5px;padding:0 10px;font-family:inherit;font-size:12.5px;color:#1c2026;outline:none;background:#fff}
+.petfilter input[type=search]:focus{border-color:#1c7a52;box-shadow:0 0 0 2px rgba(28,122,82,.12)}
+.pettabs{display:flex;flex-wrap:wrap;gap:5px}
+.pettabs button{border:1px solid #dde4ec;background:#fff;color:#5f6771;border-radius:99px;padding:3px 10px;font-family:inherit;font-size:11.5px;line-height:20px;cursor:pointer;white-space:nowrap}
+.pettabs button.on{border-color:#7fb398;background:#eef7f1;color:#1c7a52;font-weight:600}
+.petcheck{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:#5f6771;cursor:pointer;white-space:nowrap}
+.petcheck input{accent-color:#1c7a52}
+.petcount{font-size:11.5px;color:#9aa1a9;margin:0 0 6px}
+.petcat{margin:18px 0 6px;scroll-margin-top:96px}
+.petcat-h{margin:0 0 10px}
+.petcat-h h3{margin:0;font-size:14px;color:#1c2026;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.petcat-h p{margin:2px 0 0;font-size:12px;color:#8b939e}
+.petcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.petitem{background:#fff;border:1px solid var(--line);border-radius:6px;padding:12px 14px;min-width:0}
+.petitem[hidden]{display:none!important}
+.petitem-h{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 7px;padding-bottom:6px;border-bottom:1px dashed #eceff3}
+.petitem-h b{font-size:14px;color:#1c2026}
+.petkv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px;font-size:12px;line-height:1.6}
+.petkv-i{min-width:0}
+.petkv-i span{display:block;color:#9aa1a9;font-size:10.5px;line-height:1.4}
+.petkv-i b{display:block;color:#3d454f;font-weight:500;word-break:break-word}
+.peteffect{margin-top:7px;padding-top:6px;border-top:1px dashed #eceff3;font-size:12px;line-height:1.7}
+.peteffect span{display:block;color:#9aa1a9;font-size:10.5px;line-height:1.4}
+.peteffect p{margin:1px 0 0;color:#4f5866}
+.petempty{padding:26px 12px;text-align:center;color:#8b939e;font-size:13px;background:#fff;border:1px dashed #dbe1e8;border-radius:6px}
 .petpill{display:inline-block;font-size:11px;line-height:18px;padding:0 6px;border-radius:99px;border:1px solid #e4e7ec;background:#fafbfc;color:#7d848d;white-space:nowrap}
 .petpill.ok{color:#1c7a52;border-color:#cfe8d9;background:#f4fbf7}
-.petpill.mid{color:#8a5a00;border-color:#f0e0bd;background:#fdf8ec}
-.petpill.no{color:#8a5a00;border-color:#f0e0bd;background:#fdf8ec}
+.petpill.mid,.petpill.no{color:#8a5a00;border-color:#f0e0bd;background:#fdf8ec}
 .petpill.danger{color:#b53a3a;border-color:#e3bdbd;background:#fff4f4}
+.petexample{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+.petcard{background:#fff;border:1px solid var(--line);border-radius:6px;padding:14px 16px;min-width:0}
+.petcard h3{margin:0 0 8px;font-size:14px;color:#1c2026;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .petcard .tblwrap{border:1px solid var(--line)}
-.petcard table.mt th{background:#f7fafd;white-space:nowrap}
-.petcard table.mt td{vertical-align:top}
+.petlead{font-size:12.5px;color:#7d848d;margin:0 0 9px;line-height:1.7}
 @media(max-width:900px){
-  .petflow{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .petsteps{grid-template-columns:1fr}
+  .petcards{grid-template-columns:1fr}
 }
 @media(max-width:680px){
-  .petflow,.petgrid,.petauto,.petexample{grid-template-columns:1fr}
-  .petcard{padding:12px 12px}
-  .pstep{padding:12px 13px}
+  .petcompare,.petexample{grid-template-columns:1fr}
+  .petfilter{gap:6px;padding:9px}
+  .petfilter input[type=search]{min-width:100%;flex:1 1 100%}
+  .petelv{flex-direction:column;gap:6px}
+  .petelv>b{padding-top:0}
+  .petkv{grid-template-columns:1fr}
+  .petstep li{padding:12px 12px 12px 40px}
 }
 </style>
 </head>
@@ -1460,101 +1504,115 @@ table.mt tr.mapgrp td{background:#f4f6f9;padding:6px 10px;font-size:12px;color:#
 </div>
 
 <div class="page" id="v-pet">
-  <div class="wrap2">
-    <h1>宠物系统 <span class="badge g">基础规则</span></h1>
-    <p class="sub">按国服口径整理：捕获 → 孵化 → 喂食与亲密度 → 进化；自动喂食是逐只宠物开放的，不是所有宠物都有。</p>
+  <div class="wrap2 petpage">
+    <h1>宠物图鉴 <span class="badge g">国服资料 · 按图鉴分区</span></h1>
+    <p class="sub">抓宠 → 喂食时机 → 认养 NPC → 非进化 / 商城 / 活动 / 进化 / MVP；全部 140 只国服宠物可搜索。</p>
 
-    <div class="petflow">
-      <div class="pstep"><span class="pnum">01</span><b>捕获</b><p>带着对应认养道具点魔物，出现拉霸机后再点一次。魔物剩余 HP 越少越容易成功；点错目标不消耗道具，拉霸途中魔物死亡道具会消失。</p></div>
-      <div class="pstep"><span class="pnum">02</span><b>孵化</b><p>用「携带用孵蛋器」唤醒宠物蛋。宠物蛋可以交易或存起来，孵化后才开始计算满足感和亲密度。</p></div>
-      <div class="pstep"><span class="pnum">03</span><b>喂食</b><p>满足感会随时间自然减少；喂对应饲料可补满足感并增加亲密度。亲密度降到 0，宠物会逃跑消失。</p></div>
-      <div class="pstep"><span class="pnum">04</span><b>进化</b><p>亲密度达到「非常亲密」后，带齐卡片和材料，在宠物菜单中选择进化。进化后变成新的宠物，部分才开放自动喂食。</p></div>
-    </div>
-
-    <div class="petgrid">
-      <section class="petcard">
-        <h3>满足感（饱食度）</h3>
-        <p class="petlead">决定「现在能不能喂」。喂太饱会掉亲密度，饿太久也会掉。</p>
-        <div class="tblwrap"><table class="mt pettbl">
-          <thead><tr><th>状态</th><th>建议</th><th>说明</th></tr></thead>
-          <tbody>
-            <tr><td><b>非常饱</b></td><td><span class="petpill no">不要喂</span></td><td>继续消耗满足感，喂了反而掉亲密度</td></tr>
-            <tr><td><b>饱</b></td><td><span class="petpill no">不要喂</span></td><td>同上，等降到「普通」或「稍微饥饿」</td></tr>
-            <tr><td><b>普通</b></td><td><span class="petpill mid">可以喂</span></td><td>亲密度涨幅只有「稍微饥饿」时的一半</td></tr>
-            <tr><td><b>稍微饥饿</b></td><td><span class="petpill ok">最佳</span></td><td>亲密度涨得最多，也是最省饲料的时机</td></tr>
-            <tr><td><b>饥饿</b></td><td><span class="petpill danger">已经晚了</span></td><td>开始掉亲密度，持续太久会离开</td></tr>
-          </tbody>
-        </table></div>
-      </section>
-
-      <section class="petcard">
-        <h3>亲密度</h3>
-        <p class="petlead">决定宠物给你什么档位的加成，也是进化的门槛。</p>
-        <div class="tblwrap"><table class="mt pettbl">
-          <thead><tr><th>阶段</th><th>定位</th><th>要点</th></tr></thead>
-          <tbody>
-            <tr><td>非常陌生 / 稍微陌生</td><td>初期档</td><td>部分进化宠、MVP 宠从这里就给效果</td></tr>
-            <tr><td><b>普通</b></td><td>过渡档</td><td>多数普通捕获宠这时还没加成</td></tr>
-            <tr><td><b>有点亲密</b></td><td>加成档</td><td>多数普通宠物从这里开始触发属性</td></tr>
-            <tr><td><b>非常亲密</b></td><td>满档</td><td>属性最强；也是进化前提</td></tr>
-          </tbody>
-        </table></div>
-        <ul class="petlist">
-          <li><b>会涨：</b>在「稍微饥饿 / 普通」时喂食。</li>
-          <li><b>会掉：</b>饥饿、喂太饱、主人死亡。</li>
-          <li><b>要进化：</b>先喂到「非常亲密」，再带齐对应卡片与材料。</li>
-        </ul>
-      </section>
-    </div>
-
-    <h2 class="sec2">自动喂食</h2>
-    <div class="petauto">
-      <div class="petcard">
-        <h3>先看标签，再看窗口</h3>
-        <ul class="petlist">
-          <li>国服图鉴里标了 <b>「可自动喂食」</b> 的宠物，才能在宠物窗口勾选自动喂食。</li>
-          <li>没有标签的不代表以后也不会有：官方会逐只开放，例如白骑士是后来才补开自动喂食。</li>
-          <li>只看「进化宠」不够，有的进化宠有、有的没有，必须逐只核图鉴。</li>
-        </ul>
-      </div>
-      <div class="petcard">
-        <h3>自动喂食会怎么工作</h3>
-        <ul class="petlist">
-          <li>满足感降到该喂的阶段时，自动从背包扣一份对应饲料喂食。</li>
-          <li>饲料要放在<b>背包</b>；手推车、仓库里的不算。</li>
-          <li>饲料吃完后不会凭空生成，宠物照样会饿；长时间不在还是建议收回蛋。</li>
-          <li>自动喂食开关按<b>角色</b>保存，换角色要重新确认。</li>
-        </ul>
-      </div>
-    </div>
-    <div class="note warn"><b>容易踩的坑：</b>「能进化」不等于「能自动喂食」；「进化后」也不等于一定会自动喂食。挂机前先在图鉴确认这只宠有「可自动喂食」标签，再检查背包饲料够不够。</div>
-
-    <h2 class="sec2">宠物速查示例：可波</h2>
-    <div class="petexample">
-      <div class="petcard">
-        <h3>可波 <span class="badge">宠物蛋 #9145</span></h3>
-        <ul class="petlist">
-          <li><b>捕获：</b>圆滚滚的冰锋球（可用神圣猫咪胡须 ×10 兑换）</li>
-          <li><b>饲料：</b>宠物饲料</li>
-          <li><b>自动喂食：</b><span class="petpill no">无</span> 国服图鉴只标「可捕获、可进化」，需要手动喂</li>
-          <li><b>进化：</b>非常亲密后，带材料进化为暗灰冰风鹰 / 冰风鹰</li>
-        </ul>
-      </div>
-      <div class="petcard">
-        <h3>可波的亲密度加成</h3>
-        <div class="tblwrap"><table class="mt pettbl">
-          <thead><tr><th>亲密度</th><th>效果</th></tr></thead>
-          <tbody>
-            <tr><td>普通</td><td>—</td></tr>
-            <tr><td>有点亲密</td><td>ATK+1%、MATK+1%</td></tr>
-            <tr><td>非常亲密</td><td>ATK+2%、MATK+2%</td></tr>
-          </tbody>
-        </table></div>
-        <p class="petlead" style="margin:8px 0 0">当前在「普通」想升到「非常亲密」：先喂到「稍微饥饿」再喂，别在「饱 / 非常饱」时硬塞。</p>
+    <div class="petelv" id="petElv">
+      <b>快速电梯</b>
+      <div class="petelv-links">
+        <button type="button" data-jump="pet-grab">关于抓宠</button>
+        <button type="button" data-jump="pet-feed">喂食时间</button>
+        <button type="button" data-jump="pet-npc">认养 NPC</button>
+        <button type="button" data-jump="pet-list">宠物分类</button>
+        <button type="button" data-jump="pet-non">非进化 66</button>
+        <button type="button" data-jump="pet-cash">商城 5</button>
+        <button type="button" data-jump="pet-event">活动 19</button>
+        <button type="button" data-jump="pet-evo">进化 39</button>
+        <button type="button" data-jump="pet-mvp">MVP 11</button>
       </div>
     </div>
 
-    <p class="src">来源：国服官方资料站《宠物系统》（rodata.zhaouc.com）、RO百宝箱国服宠物图鉴（rocalc.cn/blog/pets）；宠物耗时与逐只饲料量可参考台服官方宠物图鉴攻略（gnjoy.com.tw）。国服未公开的精确数值以游戏内实际显示为准。</p>
+    <section class="petguide" id="pet-grab">
+      <h2>关于抓宠：怎么抓？成功率看什么？</h2>
+      <ol class="petsteps">
+        <li>拿着对应的<b>捕获道具</b>点选魔物，出现拉霸机后再点一下即可尝试；失败可以重复抓。</li>
+        <li>成功率跟血量挂钩：<b>残血 ＞ 黄血 ＞ 满血</b>。</li>
+        <li>点错目标也会出拉霸机，但<b>道具不消耗</b>；点对目标后，拉霸途中魔物死亡，<b>道具会消失</b>。</li>
+      </ol>
+    </section>
+
+    <section class="petguide" id="pet-feed">
+      <h2>关于喂食时间：什么时候喂最划算？</h2>
+      <div class="petcompare">
+        <div class="petopt">
+          <span class="badge g">省饲料</span>
+          <b>等到「稍微饥饿」再喂</b>
+          <p>亲密度涨得最多，喂食次数更少；缺点是饱食度掉得快，需要多看着。</p>
+        </div>
+        <div class="petopt">
+          <span class="badge a">省时间</span>
+          <b>到「普通」就喂</b>
+          <p>亲密度只有稍微饥饿时的一半，但更省时间，适合不想频繁点喂食。</p>
+        </div>
+      </div>
+      <div class="petnotes">
+        <div class="note"><b>喂食注意</b>：喂得太饱会降低亲密度；长时间饿着宠物，它会离开。</div>
+        <div class="note"><b>加成生效</b>：多数捕获宠要到「有点亲密」才有加成，「非常亲密」时最强；进化宠与 MVP 宠从陌生开始就有效果，亲密度越高越强。</div>
+        <div class="note warn"><b>进化</b>：宠物达到「非常亲密」后，带齐卡片和材料，就能在宠物菜单中进化。进化后的宠物每次喂食只涨很少亲密度，可以直接在「普通」时喂。</div>
+      </div>
+      <div class="petautobox">
+        <h3>自动喂食怎么判定</h3>
+        <ul class="petlist">
+          <li>国服图鉴里标有 <b>「可自动喂食」</b> 的宠物才会自动吃；没有标就手动喂。</li>
+          <li>自动喂食主要集中在<b>进化宠</b>（如波利之王、重金属蝗虫、天使波利等 27 只）、<b>MVP 宠</b>（月夜猫）和部分<b>活动宠</b>（咖波、红肉食人火龙果、好想兔等 9 只）；可波只有「可捕获、可进化」，没有自动喂食。</li>
+          <li>饲料要放在<b>背包</b>；手推车、仓库不算。饲料吃完后宠物照样会饿。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="petguide" id="pet-npc">
+      <h2>宠物认养 NPC：诱饵兑换处</h2>
+      <div class="tblwrap"><table class="mt pettbl pettbl-wide">
+        <thead><tr><th>地点</th><th>位置</th><th>可兑换认养道具</th></tr></thead>
+        <tbody>
+          <tr><td><b>依斯鲁德岛</b></td><td>西北方向商店</td><td>恶魔召唤书（古魔法书×1 + 亡者牙齿×2）；魔物信件（破旧画像×1）；魔物之证（忠诚之证×1 + 蝎子尾巴×1）</td></tr>
+          <tr><td><b>艾尔贝塔</b></td><td>西侧道具店</td><td>魔物饮料（家畜血×1 + 苹果×2）；呢喃花（哀唱草×1）；野生花（花朵头饰×1 + 三叶幸运草×1）</td></tr>
+          <tr><td><b>艾尔帕兰</b></td><td>东南方向酒馆</td><td>牛角骨盔（骨制头盔×1）；宠物防毒面具（氧气罩×1）；宠物发带（紫蝶发带×1）；宠物发夹（星星发夹×1）；宠物蛋壳帽（蛋壳帽×1）；蝗虫眼镜（刹勒空结晶×2 + 紫蝶发带×1 + 400 Zeny）</td></tr>
+          <tr><td><b>克魔岛</b></td><td>僵尸婆婆（约 112,182）</td><td>心爱女人之回忆（日记本×1 + 辫子×1）</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="petguide" id="pet-list">
+      <h2>宠物分类图鉴 <span class="badge">140 只 · 国服数据</span></h2>
+      <p class="petlead">按国服图鉴的分区来放：非进化 / 商城 / 活动 / 进化 / MVP。宠物名、道具名与亲密度效果以国服客户端宠物蛋说明为准；支持直接搜宠物名、饲料、捕获道具、进化材料或效果。</p>
+      <div class="petfilter">
+        <input id="petSearch" type="search" placeholder="搜：波利 / 宠物饲料 / 可波 / 青苹果 / ATK …" autocomplete="off">
+        <div class="pettabs" id="petTabs"></div>
+        <label class="petcheck"><input id="petAutoOnly" type="checkbox"> 只看可自动喂食</label>
+      </div>
+      <div class="petcount" id="petCount"></div>
+      <div class="petresult" id="petResult"></div>
+    </section>
+
+    <section class="petguide" id="pet-kebo">
+      <h2>已养宠物速查：可波</h2>
+      <div class="petexample">
+        <div class="petcard">
+          <h3>可波 <span class="badge">宠物蛋 #9145 · 非进化</span></h3>
+          <ul class="petlist">
+            <li><b>捕获道具：</b>圆滚滚的冰锋球（可用神圣猫咪胡须×10 兑换）</li>
+            <li><b>饲料：</b>宠物饲料</li>
+            <li><b>专属装备：</b>无专属装备</li>
+            <li><b>自动喂食：</b><span class="petpill no">无</span> 国服图鉴只标「可捕获、可进化」，必须手动喂</li>
+            <li><b>进化：</b>非常亲密后，可进化为暗灰冰风鹰 / 冰风鹰</li>
+          </ul>
+        </div>
+        <div class="petcard">
+          <h3>亲密度效果（国服）</h3>
+          <div class="tblwrap"><table class="mt pettbl">
+            <thead><tr><th>亲密度</th><th>效果</th></tr></thead>
+            <tbody>
+              <tr><td>有点亲密</td><td>ATK+1%，MATK+1%</td></tr>
+              <tr><td>非常亲密</td><td>ATK+2%，MATK+2%</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+      </div>
+    </section>
+
+    <p class="src">来源：RO百宝箱国服《RO 宠物图鉴》（rocalc.cn/blog/pets）；宠物名、道具名与加成以国服客户端宠物蛋说明为准，国服说明未列出的加成为台服资料。抓宠/喂食基础规则参考国服宠物系统说明，实际以游戏内为准。</p>
   </div>
 </div>
 
@@ -4477,6 +4535,155 @@ const DAILY=[
   });
   box.innerHTML=h;
 })();
+const PET_CATS=[{"id":"non","name":"非进化宠物","desc":"可捕获 / 一般宠物（66 只）：抓宠道具、饲料、装备与亲密度效果"},{"id":"cash","name":"商城宠物","desc":"商城获取的宠物（5 只）：部分道具需在指定商店或 NPC 处兑换"},{"id":"event","name":"活动宠物","desc":"任务与限时活动获取（19 只）：其中 9 只可自动喂食"},{"id":"evo","name":"进化宠物","desc":"由非进化宠物进化而来（39 只）：其中 27 只可自动喂食"},{"id":"mvp","name":"MVP宠物","desc":"进化路线的最终阶段（11 只）：月夜猫可自动喂食"}];
+const PETS=[{"id":"9001","cat":"non","name":"波利","auto":false,"evolvable":true,"cap":["青苹果"],"capnote":"","captrade":"","feed":["苹果汁"],"equip":["宠物书包"],"equiptrade":"","tiers":[["有点亲密","LUK+2，CRI+1"],["非常亲密","LUK+3，CRI+1"]],"tiernote":"","evos":[{"type":"to","target":"波利之王","mats":[["天地树叶子","10"],["青苹果","3"]]}]},{"id":"9002","cat":"non","name":"土波利","auto":false,"evolvable":true,"cap":["浓缩柳橙汁"],"capnote":"","captrade":"","feed":["黄色药草"],"equip":["宠物书包"],"equiptrade":"","tiers":[["有点亲密","HIT+3，ATK+3"],["非常亲密","HIT+5，ATK+5"]],"tiernote":"","evos":[{"type":"to","target":"蛋黄波利","mats":[["蛋壳碎片","20"],["破旧平底锅","10"],["苹果汁","3"],["蛋黄波利卡片","1"]]},{"type":"to","target":"甜品土波利","mats":[["甜品硬币","500"],["糖果","50"],["拐杖糖","50"],["土波利卡片","1"]]}]},{"id":"9003","cat":"non","name":"波波利","auto":false,"evolvable":false,"cap":["苦味草"],"capnote":"","captrade":"","feed":["绿色药草"],"equip":["宠物书包"],"equiptrade":"","tiers":[["有点亲密","LUK+2，抗中毒+10%"],["非常亲密","LUK+3，抗中毒+15%"]],"tiernote":"","evos":[]},{"id":"9004","cat":"non","name":"疯兔","auto":false,"evolvable":true,"cap":["彩色红萝卜"],"capnote":"","captrade":"","feed":["红萝卜汁"],"equip":["宠物发带"],"equiptrade":"可在艾尔帕兰东南方向的酒馆兑换：紫蝶发带×1","tiers":[["有点亲密","CRI+2，ATK+2"],["非常亲密","CRI+3，ATK+3"]],"tiernote":"","evos":[{"type":"to","target":"群叶疯兔","mats":[["巨大叶子","100"],["三叶幸运草","250"],["四叶幸运草","30"],["群叶疯兔卡片","1"]]}]},{"id":"9005","cat":"non","name":"小鸡","auto":false,"evolvable":false,"cap":["变态蚯蚓"],"capnote":"","captrade":"","feed":["红色药草"],"equip":["宠物蛋壳帽"],"equiptrade":"可在艾尔帕兰东南方向的酒馆兑换：蛋壳帽×1","tiers":[["有点亲密","STR+1，ATK+5"],["非常亲密","STR+2，ATK+8"]],"tiernote":"","evos":[]},{"id":"9006","cat":"non","name":"苍蝇","auto":false,"evolvable":false,"cap":["腐臭之鱼"],"capnote":"","captrade":"","feed":["宠物饲料"],"equip":["宠物防毒面具"],"equiptrade":"可在艾尔帕兰东南方向的酒馆兑换：氧气罩×1","tiers":[["有点亲密","AGI+1，FLEE+2"],["非常亲密","AGI+2，FLEE+3"]],"tiernote":"","evos":[]},{"id":"9007","cat":"non","name":"绿苍蝇","auto":false,"evolvable":false,"cap":["锈铁"],"capnote":"","captrade":"","feed":["铁矿石"],"equip":["宠物防毒面具"],"equiptrade":"可在艾尔帕兰东南方向的酒馆兑换：氧气罩×1","tiers":[["有点亲密","FLEE+6"],["非常亲密","FLEE+9"]],"tiernote":"","evos":[]},{"id":"9008","cat":"non","name":"赤苍蝇","auto":false,"evolvable":false,"cap":["魔物饮料"],"capnote":"","captrade":"可在艾尔贝塔西侧的道具店兑换：家畜血×1、苹果×2","feed":["红色魔力矿石"],"equip":["宠物防毒面具"],"equiptrade":"可在艾尔帕兰东南方向的酒馆兑换：氧气罩×1","tiers":[["有点亲密","完全回避+2"],["非常亲密","完全回避+2，HIT+1"]],"tiernote":"","evos":[]},{"id":"9009","cat":"non","name":"小野猪","auto":false,"evolvable":true,"cap":["魔物牛奶"],"capnote":"","captrade":"","feed":["宠物饲料"],"equip":["宠物围兜兜"],"equiptrade":"","tiers":[["有点亲密","VIT+1，MHP+50"],["非常亲密","VIT+2，MHP+75"]],"tiernote":"","evos":[{"type":"to","target":"野猪","mats":[["宠物饲料","10"],["魔物牛奶","3"],["肉","100"],["柔毛","50"]]}]},{"id":"9010","cat":"non","name":"沙漠幼狼","auto":false,"evolvable":true,"cap":["营养大骨"],"capnote":"","captrade":"","feed":["宠物饲料"],"equip":["潜水帽子"],"equiptrade":"","tiers":[["有点亲密","INT+1，MSP+50"],["非常亲密","INT+2，MSP+75"]],"tiernote":"","evos":[{"type":"to","target":"沙漠之狼","mats":[["营养大骨","3"],["沙漠之狼卡片","1"],["沙漠之狼之指甲","300"],["动物外皮","20"]]}]},{"id":"9011","cat":"non","name":"摇滚蝗虫","auto":false,"evolvable":true,"cap":["呢喃花"],"capnote":"","captrade":"可在艾尔贝塔西侧的道具店兑换：哀唱草×1","feed":["宠物饲料"],"equip":["蝗虫眼镜"],"equiptrade":"可在艾尔帕兰东南方向的酒馆兑换：刹勒空结晶×2、紫蝶发带×1 +400 Zeny","tiers":[["有点亲密","HP自然恢复力+5%，MHP+25"],["非常亲密","HP自然恢复力+8%，MHP+38"]],"tiernote":"","evos":[{"type":"to","target":"重金属蝗虫","mats":[["哀唱草","3"],["蝗虫后腿","777"],["黄色药草","200"],["重金属蝗虫卡片","1"]]}]},{"id":"9012","cat":"non","name":"魔菇","auto":false,"evolvable":false,"cap":["青苔"],"capnote":"","captrade":"","feed":["宠物饲料"],"equip":["树皮裤"],"equiptrade":"","tiers":[["有点亲密","HIT+5"],["非常亲密","HIT+8"]],"tiernote":"","evos":[]},{"id":"9013","cat":"non","name":"毒魔菇","auto":false,"evolvable":false,"cap":["青嫩毒草"],"capnote":"","captrade":"","feed":["宠物饲料"],"equip":["树皮裤"],"equiptrade":"","tiers":[["有点亲密","STR+1，INT+1"],["非常亲密","STR+2，INT+2"]],"tiernote":"","evos":[]},{"id":"9014","cat":"non","name":"大嘴鸟","auto":false,"evolvable":true,"cap":["营养蚯蚓"],"capnote":"","captrade":"","feed":["宠物饲料"],"equip":["变形锅子"],"equiptrade":"","tiers":[["有点亲密","MHP+150"],["非常亲密","MHP+200"]],"tiernote":"","evos":[{"type":"to","target":"七彩大嘴鸟","mats":[["宠物饲料","10"],["营养蚯蚓","3"],["七彩大嘴鸟之羽","300"],["大嘴鸟卡片","1"],["玛丝黛拉果实","10"]]}]},{"id":"9015","cat":"non","name":"狸猫","auto":false,"evolvable":false,"cap":["魔物番薯"],"capnote":"","captrade":"","feed":["宠物饲料"],"equip":["红色领巾"],"equiptrade":"","tiers":[["有点亲密","AGI+1，完全回避+1"],["非常亲密","AGI+2，完全回避+1"]],"tiernote":"","evos":[]},{"id":"9016","cat":"non","name":"溜溜猴","auto":false,"evolvable":true,"cap":["魔物香蕉"],"capnote":"","captrade":"","feed":["香蕉汁"],"equip":["猴子发箍"],"equiptrade":"","tiers":[["有点亲密","CRI+3"],["非常亲密","CRI+5"]],"tiernote":"","evos":[{"type":"to","target":"巧克猴","mats":[["魔物香蕉","3"],["溜溜猴娃娃","2"],["可可","300"],["溜溜猴卡片","1"]]}]},{"id":"9017","cat":"non","name":"兽人战士","auto":false,"evolvable":true,"cap":["魔物之证"],"capnote":"","captrade":"可在依斯鲁德岛西北方向的商店兑换：忠诚之证×1、蝎子尾巴×1","feed":["宠物饲料"],"equip":["野生花"],"equiptrade":"可在艾尔贝塔西侧的道具店兑换：花朵头饰×1、三叶幸运草×1","tiers":[["有点亲密","ATK+10"],["非常亲密","ATK+15"]],"tiernote":"","evos":[{"type":"to","target":"兽人战士长","mats":[["魔物之证","3"],["兽人刀","1"],["兽人战士之证","500"],["香烟","1"],["兽人战士卡片","1"]]}]},{"id":"9018","cat":"non","name":"僵尸","auto":false,"evolvable":false,"cap":["魔物信件"],"capnote":"","captrade":"可在依斯鲁德岛西北方向的商店兑换：破旧画像×1","feed":["宠物饲料"],"equip":["体罚棒"],"equiptrade":"","tiers":[["有点亲密","DEF+1，INT+1"],["非常亲密","DEF+2，INT+2"]],"tiernote":"","evos":[]},{"id":"9019","cat":"non","name":"土人","auto":false,"evolvable":true,"cap":["魔物扫把"],"capnote":"","captrade":"","feed":["宠物饲料"],"equip":["三色假发"],"equiptrade":"","tiers":[["有点亲密","MATK+1%"],["非常亲密","MATK+2%"]],"tiernote":"","evos":[{"type":"to","target":"狂暴小土人","mats":[["魔物扫把","3"],["紫色染料","3"],["土人之角","300"],["黄金","3"]]}]},{"id":"9020","cat":"non","name":"鬼女","auto":false,"evolvable":false,"cap":["纯洁银刃"],"capnote":"","captrade":"","feed":["宠物饲料"],"equip":["宠物铃铛"],"equiptrade":"","tiers":[["有点亲密","STR+1，DEX+1"],["非常亲密","STR+2，DEX+2"]],"tiernote":"","evos":[]},{"id":"9021","cat":"non","name":"蛇女伊丝","auto":false,"evolvable":true,"cap":["驯服手镯"],"capnote":"","captrade":"","feed":["宠物饲料"],"equip":["蛇饰发箍"],"equiptrade":"","tiers":[["有点亲密","对全阶级敌人的物理伤害+1%"],["非常亲密","对全阶级敌人的物理伤害+2%"]],"tiernote":"","evos":[{"type":"to","target":"小蛇女伊丝","mats":[["驯服手镯","3"],["蛇饰发箍","1"],["发亮鳞片","300"],["3克拉钻石","6"]]}]},{"id":"9022","cat":"non","name":"毕帝特地龙","auto":false,"evolvable":true,"cap":["闪烁之石"],"capnote":"","captrade":"","feed":["宠物饲料"],"equip":["宠物发夹"],"equiptrade":"可在艾尔帕兰东南方向的酒馆兑换：星星发夹×1","tiers":[["有点亲密","攻击速度+1%"],["非常亲密","攻击速度+1%，AGI+1"]],"tiernote":"","evos":[{"type":"to","target":"七彩地龙","mats":[["闪烁之石","3"],["毕帝特龙的尾巴","100"],["芦荟汁液","150"],["七彩地龙卡片","1"]]}]},{"id":"9023","cat":"non","name":"小恶魔","auto":false,"evolvable":true,"cap":["黑暗合约书"],"capnote":"","captrade":"","feed":["芽苗"],"equip":["宠物奶嘴"],"equiptrade":"","tiers":[["有点亲密","对全阶级敌人的物理伤害+1%，MATK+1%"],["非常亲密","对全阶级敌人的物理伤害+1%，MATK+1%，MHP、MSP+1%"]],"tiernote":"","evos":[{"type":"to","target":"赤焰小恶魔","mats":[["黑暗合约书","3"],["小恶魔翅膀","250"],["神之手","30"],["小恶魔卡片","1"]]}]},{"id":"9024","cat":"non","name":"小巴风特","auto":false,"evolvable":true,"cap":["恶魔召唤书"],"capnote":"","captrade":"可在依斯鲁德岛西北方向的商店兑换：古魔法书×1、亡者牙齿×2","feed":["蜂蜜"],"equip":["牛角骨盔"],"equiptrade":"可在艾尔帕兰东南方向的酒馆兑换：骨制头盔×1","tiers":[["有点亲密","DEF、MDEF+1，抗晕眩+1%"],["非常亲密","DEF、MDEF+2，抗晕眩+2%"]],"tiernote":"","evos":[{"type":"to","target":"混沌的小巴风特","mats":[["恶魔角","300"],["布里刊","300"],["黄色药草","100"],["混沌小巴风特卡片","1"]]}]},{"id":"9025","cat":"non","name":"妖道","auto":false,"evolvable":true,"cap":["心爱女人之回忆"],"capnote":"","captrade":"可在克魔岛的僵尸婆婆（约 112, 182）兑换：日记本×1、辫子×1","feed":["宠物饲料"],"equip":["灵幻道士之剑"],"equiptrade":"","tiers":[["有点亲密","抗晕眩+1%，VIT+1"],["非常亲密","抗晕眩+2%，VIT+2"]],"tiernote":"","evos":[{"type":"to","target":"妖君","mats":[["妖君帽","1"],["僵尸娃娃","100"],["破旧画像","50"],["妖君卡片","1"]]}]},{"id":"9026","cat":"non","name":"艾斯恩魔女","auto":false,"evolvable":false,"cap":["红色蜡烛"],"capnote":"","captrade":"","feed":["不死心脏"],"equip":[],"equiptrade":"","tiers":[["有点亲密","对人型敌人(含玩家)的物理、魔法伤害+2%"],["非常亲密","对人型敌人(含玩家)的物理、魔法伤害+3%"]],"tiernote":"","evos":[],"equipnote":"无专属装备"},{"id":"9027","cat":"non","name":"爱丽丝女仆","auto":false,"evolvable":true,"cap":["摇曳的围裙"],"capnote":"","captrade":"","feed":["白色药水"],"equip":[],"equiptrade":"","tiers":[["有点亲密","MDEF+1，受到人型敌人(含玩家)的伤害-1%"],["非常亲密","MDEF+2，受到人型敌人(含玩家)的伤害-2%"]],"tiernote":"","evos":[{"type":"to","target":"爱丽哲","mats":[["爱丽丝的围裙","500"],["绿色药草","200"],["铝","30"],["爱丽丝女仆卡片","1"]]}],"equipnote":"无专属装备"},{"id":"9028","cat":"non","name":"坚硬的糕饼","auto":false,"evolvable":false,"cap":["神奇的糯米粉末"],"capnote":"","captrade":"","feed":["绿色药草"],"equip":[],"equiptrade":"","tiers":[["有点亲密","对无属性的抗性+1%"],["非常亲密","对无属性的抗性+2%"]],"tiernote":"","evos":[],"equipnote":"无专属装备"},{"id":"9029","cat":"non","name":"圣诞哥布灵","auto":false,"evolvable":false,"cap":["甜美的拐杖糖"],"capnote":"","captrade":"","feed":["雪勒结晶"],"equip":[],"equiptrade":"","tiers":[["有点亲密","MHP+30，对水属性的抗性+1%"],["非常亲密","MHP+45，对水属性的抗性+2%"]],"tiernote":"","evos":[],"equipnote":"无专属装备"},{"id":"9030","cat":"non","name":"小青","auto":false,"evolvable":false,"cap":["担担面"],"capnote":"","captrade":"","feed":["一口包子"],"equip":[],"equiptrade":"","tiers":[["有点亲密","DEF+1，对人型敌人(含玩家)的抗性+1%"],["非常亲密","DEF+2，对人型敌人(含玩家)的抗性+2%"]],"tiernote":"","evos":[],"equipnote":"无专属装备"},{"id":"9031","cat":"event","name":"玉兔","auto":false,"evolvable":false,"cap":[],"capnote":"中秋活动任务获得","captrade":"","feed":["白菜叶"],"equip":[],"equiptrade":"","tiers":[],"tiernote":"无属性加成","evos":[],"equipnote":"无专属装备"},{"id":"9032","cat":"cash","name":"刺刀哥布灵","auto":false,"evolvable":false,"cap":["刺刀哥布灵的戒指"],"capnote":"","captrade":"","feed":["浅绿色苹果"],"equip":[],"equiptrade":"","tiers":[],"tiernote":"无属性加成","evos":[],"equipnote":"无专属装备"},{"id":"9033","cat":"cash","name":"链锤哥布灵","auto":false,"evolvable":false,"cap":["链锤哥布灵的戒指"],"capnote":"","captrade":"","feed":["浅绿色苹果"],"equip":[],"equiptrade":"","tiers":[],"tiernote":"无属性加成","evos":[],"equipnote":"无专属装备"},{"id":"9034","cat":"cash","name":"榔头哥布灵","auto":false,"evolvable":false,"cap":["榔头哥布灵的戒指"],"capnote":"","captrade":"","feed":["浅绿色苹果"],"equip":[],"equiptrade":"","tiers":[],"tiernote":"无属性加成","evos":[],"equipnote":"无专属装备"},{"id":"9035","cat":"cash","name":"七彩地龙","auto":false,"evolvable":false,"cap":["火珠"],"capnote":"","captrade":"","feed":["乳猪BBQ"],"equip":[],"equiptrade":"","tiers":[],"tiernote":"无属性加成","evos":[],"equipnote":"无专属装备"},{"id":"9036","cat":"cash","name":"赤焰小恶魔","auto":false,"evolvable":false,"cap":["烧红的石头"],"capnote":"","captrade":"","feed":["蔬菜烧烤肉串"],"equip":[],"equiptrade":"","tiers":[],"tiernote":"无属性加成","evos":[],"equipnote":"无专属装备"},{"id":"9037","cat":"non","name":"邪骸浪人","auto":false,"evolvable":true,"cap":["浪人的遗骨"],"capnote":"","captrade":"","feed":["灵魂酒"],"equip":[],"equiptrade":"","tiers":[["有点亲密","AGI+3"],["非常亲密","AGI+4"]],"tiernote":"","evos":[{"type":"to","target":"污染邪骸浪人","mats":[["骷髅头","500"],["神之手","50"],["透明之布","100"],["邪骸浪人卡片","1"]]}],"equipnote":"无专属装备"},{"id":"9038","cat":"event","name":"新年娃娃","auto":false,"evolvable":false,"cap":[],"capnote":"新年活动任务获得","captrade":"","feed":["甜米糕"],"equip":[],"equiptrade":"","tiers":[],"tiernote":"无属性加成","evos":[],"equipnote":"无专属装备"},{"id":"9053","cat":"non","name":"巨石怪","auto":false,"evolvable":true,"cap":["魔力石板"],"capnote":"","captrade":"","feed":["神秘石"],"equip":["上紧发条"],"equiptrade":"","tiers":[["有点亲密","MHP+100"],["非常亲密","MHP+150"]],"tiernote":"","evos":[{"type":"to","target":"火焰巨石怪","mats":[["石心","500"],["魔力石板","3"],["火焰巨石怪卡片","1"],["火灵矿石","20"]]}]},{"id":"9043","cat":"non","name":"傀儡娃娃","auto":false,"evolvable":false,"cap":["恋夏雪花冰"],"capnote":"","captrade":"","feed":["可口雪花"],"equip":["小花发箍"],"equiptrade":"","tiers":[["任意亲密度","受到物理攻击时，有几率3秒内受到无属性伤害-20%、每秒HP恢复100"],["非常亲密","受到物理攻击时，有几率5秒内受到无属性伤害-20%、每秒HP恢复100"]],"tiernote":"","evos":[]},{"id":"9050","cat":"non","name":"米杜沙","auto":false,"evolvable":false,"cap":["美艳手镜"],"capnote":"","captrade":"","feed":["苹果布丁"],"equip":["女王的花冠"],"equiptrade":"","tiers":[["有点亲密","VIT+1，抗石化+5%"],["非常亲密","VIT+2，抗石化+8%"]],"tiernote":"","evos":[]},{"id":"9045","cat":"non","name":"白幽灵","auto":false,"evolvable":false,"cap":["橡木棺"],"capnote":"","captrade":"","feed":["阴森之黑暗"],"equip":["宠物灵环"],"equiptrade":"","tiers":[["任意亲密度","FLEE+7，可使用隐匿Lv1"],["非常亲密","FLEE+10，可使用隐匿Lv1"]],"tiernote":"","evos":[]},{"id":"9046","cat":"non","name":"哥布灵首领","auto":false,"evolvable":false,"cap":["领袖手杖"],"capnote":"","captrade":"","feed":["巨大雪勒结晶"],"equip":["帅气徽章"],"equiptrade":"","tiers":[["有点亲密","对人型敌人(含玩家)的物理伤害+3%"],["非常亲密","对人型敌人(含玩家)的物理伤害+5%"]],"tiernote":"","evos":[]},{"id":"9055","cat":"non","name":"恶魔女仆","auto":false,"evolvable":false,"cap":["少年的纯情"],"capnote":"","captrade":"","feed":["灵气之花"],"equip":["黑蝴蝶假面"],"equiptrade":"","tiers":[["有点亲密","有几率将对敌人伤害的5%吸收为自己的HP"],["非常亲密","有几率将对敌人伤害的5%吸收为自己的HP，MHP+1%"]],"tiernote":"","evos":[]},{"id":"9052","cat":"non","name":"恶魔侍者","auto":false,"evolvable":false,"cap":["少女的纯情"],"capnote":"","captrade":"","feed":["灵气花朵"],"equip":["舞会假面具"],"equiptrade":"","tiers":[["任意亲密度","MSP+3%，有较低几率将对敌人伤害的1%吸收为自己的SP"],["非常亲密","MSP+5%，有较低几率将对敌人伤害的1%吸收为自己的SP"]],"tiernote":"","evos":[]},{"id":"9054","cat":"non","name":"七彩梦魇","auto":false,"evolvable":true,"cap":["地域契约"],"capnote":"","captrade":"","feed":["新鲜植物"],"equip":["地狱之角"],"equiptrade":"","tiers":[["有点亲密","不会被催眠"],["非常亲密","不会被催眠，INT+1"]],"tiernote":"","evos":[{"type":"to","target":"坚硬七彩梦魇","mats":[["燃烧的马蹄铁","500"],["蓝色药草","100"],["坚硬外壳","100"],["七彩梦魇卡片","1"]]}]},{"id":"9044","cat":"non","name":"火忍西怒毕","auto":false,"evolvable":false,"cap":["黑梦魔剑"],"capnote":"","captrade":"","feed":["烤糯米糕"],"equip":["长袍穗子"],"equiptrade":"","tiers":[["有点亲密","AGI+2"],["非常亲密","AGI+3"]],"tiernote":"","evos":[]},{"id":"9048","cat":"non","name":"米雅毕","auto":false,"evolvable":false,"cap":["恐怖女娃娃"],"capnote":"","captrade":"","feed":["成熟草莓"],"equip":["夏季团扇"],"equiptrade":"","tiers":[["有点亲密","INT+1，变动咏唱时间-3%"],["非常亲密","INT+2，变动咏唱时间-5%"]],"tiernote":"","evos":[]},{"id":"9047","cat":"non","name":"妖仙女","auto":false,"evolvable":true,"cap":["赏心悦目的莲花"],"capnote":"","captrade":"","feed":["晨露"],"equip":["玉腰佩"],"equiptrade":"","tiers":[["有点亲密","MSP+30，SP恢复力+5%"],["非常亲密","MSP+45，SP恢复力+8%"]],"tiernote":"","evos":[{"type":"to","target":"白素贞","mats":[["强烈灵魂精髓","30"],["狐仙卡片","10"],["豹皮怪卡片","10"],["舞狮卡片","10"]]}]},{"id":"9051","cat":"non","name":"石炮火树","auto":false,"evolvable":false,"cap":["油棕椰子"],"capnote":"","captrade":"","feed":["植物营养素"],"equip":["黑人爆炸头"],"equiptrade":"","tiers":[["有点亲密","对火属性的抗性+3%"],["非常亲密","对火属性的抗性+5%"]],"tiernote":"","evos":[]},{"id":"9049","cat":"non","name":"无颅武士","auto":false,"evolvable":false,"cap":["高级洋酒瓶"],"capnote":"","captrade":"","feed":["日落鸡尾酒"],"equip":["死亡之扣环"],"equiptrade":"","tiers":[["有点亲密","暴击伤害+5%"],["非常亲密","暴击伤害+8%"]],"tiernote":"","evos":[]},{"id":"9042","cat":"non","name":"银月魔女","auto":false,"evolvable":true,"cap":["红色果汁"],"capnote":"","captrade":"","feed":["甜蜜的南瓜派"],"equip":["时尚眼镜"],"equiptrade":"","tiers":[["有点亲密","MHP+3%，受到近距离物理攻击时有几率对自身施展治愈术Lv1"],["非常亲密","MHP+3%，受到近距离物理攻击时有几率对自身施展治愈术Lv2"]],"tiernote":"","evos":[{"type":"to","target":"蓝月魔女","mats":[["蝙蝠笼子","500"],["蓝色药草","50"],["傲慢之像","1"],["银月魔女卡片","10"]]}]},{"id":"9040","cat":"non","name":"狐仙","auto":false,"evolvable":false,"cap":["徐风魔扇"],"capnote":"","captrade":"","feed":["花香美酒"],"equip":["镀金项链"],"equiptrade":"","tiers":[["有点亲密","MSP+10"],["非常亲密","MSP+15"]],"tiernote":"","evos":[]},{"id":"9041","cat":"non","name":"群叶猫","auto":false,"evolvable":true,"cap":["光滑柔软草"],"capnote":"","captrade":"","feed":["青背鱼"],"equip":["绿色福袋"],"equiptrade":"","tiers":[["有点亲密","受到动物型敌人(含喵族)的伤害-3%"],["非常亲密","受到动物型敌人(含喵族)的伤害-5%"]],"tiernote":"","evos":[{"type":"to","target":"狂暴野猫","mats":[["巨大叶子","500"],["黑猫娃娃","200"],["鱼尾","200"],["群叶猫卡片","10"]]}]},{"id":"9056","cat":"non","name":"熔岩魔","auto":false,"evolvable":false,"cap":["火焰冰"],"capnote":"","captrade":"","feed":["火焰魔力矿石"],"equip":["护角"],"equiptrade":"","tiers":[["有点亲密","对火属性的抗性+2%，对火属性敌人的物理伤害+1%"],["非常亲密","对火属性的抗性+3%，对火属性敌人的物理伤害+2%"]],"tiernote":"","evos":[]},{"id":"6221","cat":"non","name":"变异海葵球","auto":false,"evolvable":false,"cap":["海葵球"],"capnote":"","captrade":"","feed":[],"equip":[],"equiptrade":"","tiers":[],"tiernote":"无属性加成","evos":[],"equipnote":"无专属装备"},{"id":"9057","cat":"event","name":"泰尼","auto":false,"evolvable":false,"cap":[],"capnote":"无法捕获","captrade":"","feed":["苹果"],"equip":[],"equiptrade":"","tiers":[],"tiernote":"无属性加成","evos":[],"equipnote":"无专属装备"},{"id":"9058","cat":"event","name":"圣诞节白兔","auto":false,"evolvable":false,"cap":[],"capnote":"圣诞活动任务获得","captrade":"","feed":["糖果"],"equip":[],"equiptrade":"","tiers":[["","在活动期间和白兔一起打怪时，经验值增加5%"]],"tiernote":"","evos":[],"equipnote":"无专属装备"},{"id":"9059","cat":"non","name":"邪魔马","auto":false,"evolvable":false,"cap":["邪魔马的皮带"],"capnote":"","captrade":"","feed":["魔物饲料"],"equip":[],"equiptrade":"","tiers":[["任意亲密度","对巴库暴龙、噩梦死神、宝箱巨鳄的物理伤害+10%，MDEF+3"],["非常亲密","对巴库暴龙、噩梦死神、宝箱巨鳄的物理伤害+10%，MDEF+5"]],"tiernote":"","evos":[],"equipnote":"无专属装备"},{"id":"9061","cat":"non","name":"冰波利","auto":false,"evolvable":false,"cap":["水果拼盘"],"capnote":"","captrade":"","feed":["水果圣代"],"equip":["冰波利背包"],"equiptrade":"","tiers":[],"tiernote":"无属性加成","evos":[]},{"id":"9062","cat":"non","name":"宝贝波利","auto":false,"evolvable":false,"cap":["新手场青苹果"],"capnote":"","captrade":"","feed":["苹果汁"],"equip":[],"equiptrade":"","tiers":[["有点亲密","HP自然恢复力+50%"],["非常亲密","HP自然恢复力+75%"]],"tiernote":"","evos":[],"equipnote":"无专属装备"},{"id":"9095","cat":"non","name":"九尾狐","auto":false,"evolvable":true,"cap":["树液果冻"],"capnote":"","captrade":"","feed":["神秘瓷瓶"],"equip":[],"equiptrade":"","tiers":[["有点亲密","CRI+2，HIT+2"],["非常亲密","CRI+3，HIT+3"]],"tiernote":"","evos":[{"type":"to","target":"狂暴月夜猫","mats":[["树液果冻","3"],["狐狸尾巴","999"],["体罚棒","1"],["九尾狐卡片","1"]]}],"equipnote":"无专属装备"},{"id":"9100","cat":"non","name":"小妖精","auto":false,"evolvable":true,"cap":["飞空艇零件"],"capnote":"","captrade":"","feed":["廉价润滑油"],"equip":[],"equiptrade":"","tiers":[["有点亲密","DEX+1，HIT+1"],["非常亲密","DEX+2，HIT+1"]],"tiernote":"","evos":[{"type":"to","target":"异型","mats":[["飞空艇零件","3"],["阴森之黑暗","50"],["黑暗的意志","200"],["邪恶妖精卡片","1"]]}],"equipnote":"无专属装备"},{"id":"9102","cat":"non","name":"木乃伊","auto":false,"evolvable":true,"cap":["灵验绷带"],"capnote":"","captrade":"","feed":["亡者遗物"],"equip":[],"equiptrade":"","tiers":[["有点亲密","HIT+4"],["非常亲密","HIT+5"]],"tiernote":"","evos":[{"type":"to","target":"狂暴木乃伊","mats":[["灵验绷带","3"],["黑暗的轮","200"],["黄金","30"],["狂暴木乃伊卡片","1"]]}],"equipnote":"无专属装备"},{"id":"9099","cat":"non","name":"玩偶熊","auto":false,"evolvable":true,"cap":["小型娃娃针"],"capnote":"","captrade":"","feed":["棉花球"],"equip":[],"equiptrade":"","tiers":[["有点亲密","MSP+50"],["非常亲密","MSP+100"]],"tiernote":"","evos":[{"type":"to","target":"遗弃玩偶熊","mats":[["小型娃娃针","3"],["被诅咒的印","300"],["诅咒红宝石","50"],["玩偶熊卡片","1"]]},{"type":"to","target":"爱丽俄","mats":[["生锈的螺丝","500"],["蜂蜜","100"],["白宝石","10"],["玩偶熊卡片","1"]]},{"type":"to","target":"爱丽削","mats":[["生锈的螺丝","500"],["蜂蜜","100"],["染血的书页","50"],["玩偶熊卡片","1"]]}],"equipnote":"无专属装备"},{"id":"9069","cat":"evo","name":"波利之王","auto":true,"evolvable":true,"cap":[],"capnote":"通过进化获得","captrade":"","feed":["宠物饲料"],"equip":[],"equiptrade":"","tiers":[["非常陌生或稍微陌生","LUK+2，CRI+1"],["普通","LUK+3，CRI+1"],["有点亲密","LUK+3，CRI+2"],["非常亲密","LUK+3，CRI+3"]],"tiernote":"","evos":[{"type":"from","target":"波利","mats":[]},{"type":"to","target":"天使波利","mats":[["黄色药水","20"],["光环","1"],["白色药草","50"],["杰勒比结晶","200"]]}],"equipnote":"无专属装备"},{"id":"9106","cat":"evo","name":"重金属蝗虫","auto":true,"evolvable":false,"cap":[],"capnote":"通过进化获得","captrade":"","feed":["宠物饲料"],"equip":[],"equiptrade":"","tiers":[["非常陌生或稍微陌生","HP自然恢复力+5%，MHP+25"],["普通","HP自然恢复力+10%，MHP+38"],["有点亲密","HP自然恢复力+15%，MHP+55，对植物系魔物的物理/魔法伤害+3%"],["非常亲密","HP自然恢复力+20%，MHP+70，对植物系魔物的物理/魔法伤害+6%"]],"tiernote":"","evos":[{"type":"from","target":"摇滚蝗虫","mats":[]}],"equipnote":"无专属装备"},{"id":"9088","cat":"evo","name":"天使波利","auto":true,"evolvable":false,"cap":[],"capnote":"通过进化获得","captrade":"","feed":["宠物饲料"],"equip":[],"equiptrade":"","tiers":[["非常陌生或稍微陌生","MHP+1%，治愈量+2%"],["普通","MHP+1%，治愈量+4%"],["有点亲密","MHP+2%，治愈量+6%"],["非常亲密","MHP+2%，治愈量+8%"]],"tiernote":"","evos":[{"type":"from","target":"波利之王","mats":[]}],"equipnote":"无专属装备"},{"id":"9112","cat":"mvp","name":"月夜猫","auto":true,"evolvable":false,"cap":[],"capnote":"通过进化获得","captrade":"","feed":["高级宠物饲料"],"equip":[],"equiptrade":"","tiers":[["非常陌生或稍微陌生","CRI+3，HIT+3"],["普通","CRI+4，HIT+4，物理攻击时以较低的概率5秒内每秒恢复HP300"],["有点亲密","CRI+5，HIT+5，物理攻击时以较低的概率5秒内每秒恢复HP400、SP10"],["非常亲密","CRI+6，HIT+6，物理攻击时以一定概率5秒内每秒恢复HP500、SP20"]],"tiernote":"","evos":[{"type":"from","target":"狂暴月夜猫","mats":[]}],"equipnote":"无专属装备"},{"id":"9070","cat":"evo","name":"野猪","auto":true,"evolvable":false,"cap":[],"capnote":"通过进化获得","captrade":"","feed":["宠物饲料"],"equip":[],"equiptrade":"","tiers":[["非常陌生或稍微陌生","VIT+1，MHP+50"],["普通","VIT+2，MHP+50"],["有点亲密","VIT+2，MHP+100"],["非常亲密","VIT+2，MHP+200"]],"tiernote":"","evos":[{"type":"from","target":"小野猪","mats":[]}],"equipnote":"无专属装备"},{"id":"9087","cat":"evo","name":"兽人战士长","auto":true,"evolvable":true,"cap":[],"capnote":"通过进化获得","captrade":"","feed":["宠物饲料"],"equip":[],"equiptrade":"","tiers":[["非常陌生或稍微陌生","ATK+10"],["普通","ATK+15"],["有点亲密","ATK+20"],["非常亲密","ATK+25"]],"tiernote":"","evos":[{"type":"from","target":"兽人战士","mats":[]},{"type":"to","target":"兽人英雄","mats":[["强烈灵魂精髓","30"],["兽人战士卡片","10"],["兽人婴儿卡片","10"],["兽人英雄之证","10"]]}],"equipnote":"无专属装备"},{"id":"9091","cat":"evo","name":"巧克猴","auto":true,"evolvable":false,"cap":[],"capnote":"通过进化获得","captrade":"","feed":["宠物饲料"],"equip":[],"equiptrade":"","tiers":[["非常陌生或稍微陌生","CRI+3"],["普通","CRI+5，远程物理攻击力+1%"],["有点亲密","CRI+7，远程物理攻击力+2%"],["非常亲密","CRI+9，远程物理攻击力+3%"]],"tiernote":"","evos":[{"type":"from","target":"溜溜猴","mats":[]}],"equipnote":"无专属装备"},{"id":"9107","cat":"evo","name":"狂暴木乃伊","auto":true,"evolvable":false,"cap":[],"capnote":"通过进化获得","captrade":"","feed":["宠物饲料"],"equip":[],"equiptrade":"","tiers":[["非常陌生或稍微陌生","HIT+4"],["普通","HIT+5"],["有点亲密","HIT+6，对龙族魔物的物理/魔法伤害+3%"],["非常亲密","HIT+6，对龙族魔物的物理/魔法伤害+6%"]],"tiernote":"","evos":[{"type":"from","target":"木乃伊","mats":[]}],"equipnote":"无专属装备"},{"id":"9089","cat":"evo","name":"狂暴小土人","auto":true,"evolvable":false,"cap":[],"capnote":"通过进化获得","captrade":"","feed":["宠物饲料"],"equip":[],"equiptrade":"","tiers":[["非常陌生或稍微陌生","MATK+1%"],["普通","MATK+2%"],["有点亲密","MATK+3%"],["非常亲密","MATK+4%"]],"tiernote":"","evos":[{"type":"from","target":"土人","mats":[]}],"equipnote":"无专属装备"},{"id":"9096","cat":"evo","name":"狂暴月夜猫","auto":true,"evolvable":true,"cap":[],"capnote":"通过进化获得","captrade":"","feed":["宠物饲料"],"equip":[],"equiptrade":"","tiers":[["非常陌生或稍微陌生","CRI+2，HIT+2"],["普通","CRI+3，HIT+3"],["有点亲密","CRI+4，HIT+4，物理攻击时以较低的概率5秒内每秒HP恢复300"],["非常亲密","CRI+5，HIT+5，物理攻击时以较低的概率5秒内每秒HP恢复400"]],"tiernote":"","evos":[{"type":"from","target":"九尾狐","mats":[]},{"type":"to","target":"月夜猫","mats":[["强烈灵魂精髓","30"],["九尾狐卡片","10"],["鬼女卡片","10"],["僵尸卡片","10"]]}],"equipnote":"无专属装备"},{"id":"9071","cat":"evo","name":"七彩大嘴鸟","auto":true,"evolvable":false,"cap":[],"capnote":"通过进化获得","captrade":"","feed":["宠物饲料"],"equip":[],"equiptrade":"","tiers":[["非常陌生或稍微陌生","MHP+150"],["普通","MHP+200"],["有点亲密","MHP+300"],["非常亲密","MHP+400"]],"tiernote":"","evos":[{"type":"from","target":"大嘴鸟","mats":[]}],"equipnote":"无专属装备"},{"id":"9093","cat":"evo","name":"妖君","auto":true,"evolvable":false,"cap":[],"capnote":"通过进化获得","captrade":"","feed":["宠物饲料"],"equip":[],"equiptrade":"","tiers":[["非常陌生或稍微陌生","VIT+1，抗晕眩+1%"],["普通","VIT+2，抗晕眩+2%"],["有点亲密","VIT+3，抗晕眩+3%，物理攻击时以较低的概率将对敌人伤害的1%吸收为自身的SP"],["非常亲密","VIT+4，抗晕眩+4%，物理攻击时以较低的概率将对敌人伤害的1%吸收为自身的SP"]],"tiernote":"","evos":[{"type":"from","target":"妖道","mats":[]}],"equipnote":"无专属装备"},{"id":"9105","cat":"evo","name":"异型","auto":true,"evolvable":true,"cap":[],"capnote":"通过进化获得","captrade":"","feed":["宠物饲料"],"equip":[],"equiptrade":"","tiers":[["非常陌生或稍微陌生","DEX+1，HIT+1"],["普通","DEX+2，HIT+1"],["有点亲密","DEX+2，HIT+2，暴击伤害+7%"],["非常亲密","DEX+2，HIT+2，暴击伤害+9%"]],"tiernote":"","evos":[{"type":"from","target":"小妖精","mats":[]},{"type":"to","target":"影魔","mats":[["强烈灵魂精髓","30"],["邪恶妖精卡片","10"],["伊西拉卡片","10"],["阿卡布卡片","10"]]}],"equipnote":"无专属装备"},{"id":"9108","cat":"evo","name":"遗弃玩偶熊","auto":true,"evolvable":false,"cap":[],"capnote":"通过进化获得","captrade":"","feed":["宠物饲料"],"equip":[],"equiptrade":"","tiers":[["非常陌生或稍微陌生","MSP+50"],["普通","MSP+100"],["有点亲密","MSP+150，魔法攻击时以较低的概率5秒内每秒SP恢复30"],["非常亲密","MSP+150，魔法攻击时以较低的概率5秒内每秒SP恢复40"]],"tiernote":"","evos":[{"type":"from","target":"玩偶熊","mats":[]}],"equipnote":"无专属装备"},{"id":"9092","cat":"evo","name":"蛋黄波利","auto":true,"evolvable":false,"cap":[],"capnote":"通过进化获得","captrade":"","feed":["宠物饲料"],"equip":[],"equiptrade":"","tiers":[["非常陌生或稍微陌生","HIT+3，ATK+3"],["普通","HIT+5，ATK+5"],["有点亲密","HIT+7，ATK+7"],["非常亲密","HIT+9，ATK+9"]],"tiernote":"","evos":[{"type":"from","target":"土波利","mats":[]}],"equipnote":"无专属装备"},{"id":"9094","cat":"evo","name":"群叶疯兔","auto":true,"evolvable":false,"cap":[],"capnote":"通过进化获得","captrade":"","feed":["宠物饲料"],"equip":[],"equiptrade":"","tiers":[["非常陌生或稍微陌生","CRI+2，ATK+2"],["普通","CRI+3，ATK+3"],["有点亲密","CRI+4，ATK+4，对无形系魔物的物理/魔法伤害+3%"],["非常亲密","CRI+5，ATK+5，对无形系魔物的物理/魔法伤害+6%"]],"tiernote":"","evos":[{"type":"from","target":"疯兔","mats":[]}],"equipnote":"无专属装备"},{"id":"9090","cat":"evo","name":"小蛇女伊丝","auto":true,"evolvable":false,"cap":[],"capnote":"通过进化获得","captrade":"","feed":["宠物饲料"],"equip":[],"equiptrade":"","tiers":[["非常陌生或稍微陌生","对全阶级敌人的物理伤害+1%"],["普通","对全阶级敌人的物理伤害+2%"],["有点亲密","对全阶级敌人的物理伤害+3%"],["非常亲密","对全阶级敌人的物理伤害+4%"]],"tiernote":"","evos":[{"type":"from","target":"蛇女伊丝","mats":[]}],"equipnote":"无专属装备"},{"id":"9097","cat":"evo","name":"赤焰小恶魔","auto":true,"evolvable":false,"cap":["烧红的石头"],"capnote":"","captrade":"","feed":["宠物饲料"],"equip":[],"equiptrade":"","tiers":[["非常陌生或稍微陌生","对全阶级敌人的物理伤害+1%，MATK+1%"],["普通","对全阶级敌人的物理伤害+1%，MATK+1%，MaxHP+1%，MaxSP+1%"],["有点亲密","对全阶级敌人的物理伤害+2%，MATK+2%，MaxHP+1%，MaxSP+1%，近距离物理攻击时以一定概率触发火箭术Lv3"],["非常亲密","对全阶级敌人的物理伤害+2%，MATK+2%，MaxHP+2%，MaxSP+2%，近距离物理攻击时，以一定概率触发火箭术Lv3"]],"tiernote":"","evos":[{"type":"from","target":"小恶魔","mats":[]}],"equipnote":"无专属装备"},{"id":"9098","cat":"evo","name":"七彩地龙","auto":true,"evolvable":false,"cap":[],"capnote":"通过进化获得","captrade":"","feed":["宠物饲料"],"equip":[],"equiptrade":"","tiers":[["非常陌生或稍微陌生","攻速增加(攻击后延迟-1%)"],["普通","攻速增加(攻击后延迟-1%)，AGI+1"],["有点亲密","攻速增加(攻击后延迟-2%)，AGI+2"],["非常亲密","攻速增加(攻击后延迟-3%)，AGI+3"]],"tiernote":"","evos":[{"type":"from","target":"毕帝特地龙","mats":[]}],"equipnote":"无专属装备"},{"id":"9109","cat":"evo","name":"甜品土波利","auto":true,"evolvable":false,"cap":[],"capnote":"通过进化获得","captrade":"","feed":["糖果"],"equip":[],"equiptrade":"","tiers":[["非常亲密","从魔物处获得的经验值+1%"]],"tiernote":"","evos":[{"type":"from","target":"土波利","mats":[]}],"equipnote":"无专属装备"},{"id":"9116","cat":"evo","name":"坚硬七彩梦魇","auto":true,"evolvable":false,"cap":[],"capnote":"通过进化获得","captrade":"","feed":["宠物饲料"],"equip":[],"equiptrade":"","tiers":[["非常陌生或稍微陌生","INT+1"],["普通","INT+2"],["有点亲密","INT+3，MSP+1%，绝对不会陷入睡眠"],["非常亲密","INT+4，MSP+3%，绝对不会陷入睡眠"]],"tiernote":"","evos":[{"type":"from","target":"七彩梦魇","mats":[]}],"equipnote":"无专属装备"},{"id":"9117","cat":"evo","name":"污染邪骸浪人","auto":true,"evolvable":false,"cap":[],"capnote":"通过进化获得","captrade":"","feed":["宠物饲料"],"equip":[],"equiptrade":"","tiers":[["非常陌生或稍微陌生","AGI+4"],["普通","AGI+4，CRI+1"],["有点亲密","AGI+4，CRI+2，暴击伤害+5%"],["非常亲密","AGI+4，CRI+3，暴击伤害+7%"]],"tiernote":"","evos":[{"type":"from","target":"邪骸浪人","mats":[]}],"equipnote":"无专属装备"},{"id":"9118","cat":"evo","name":"爱丽俄","auto":true,"evolvable":true,"cap":[],"capnote":"通过进化获得","captrade":"","feed":["宠物饲料"],"equip":[],"equiptrade":"","tiers":[["非常陌生或稍微陌生","攻击速度增加(攻击后延迟-2%)"],["普通","攻击速度增加(攻击后延迟-3%)，HIT+6"],["有点亲密","攻击速度增加(攻击后延迟-4%)，HIT+9"],["非常亲密","攻击速度增加(攻击后延迟-5%)，HIT+12"]],"tiernote":"","evos":[{"type":"from","target":"玩偶熊","mats":[]},{"type":"to","target":"基尔-D-01","mats":[["强烈灵魂精髓","30"],["爱丽削卡片","10"],["爱丽哲卡片","10"],["爱丽俄卡片","10"]]}],"equipnote":"无专属装备"},{"id":"9119","cat":"evo","name":"爱丽削","auto":true,"evolvable":false,"cap":[],"capnote":"通过进化获得","captrade":"","feed":["宠物饲料"],"equip":[],"equiptrade":"","tiers":[["非常陌生或稍微陌生","变动咏唱-2%"],["普通","变动咏唱-3%"],["有点亲密","变动咏唱-4%，无属性魔法伤害+3%"],["非常亲密","变动咏唱-5%，无属性魔法伤害+5%"]],"tiernote":"","evos":[{"type":"from","target":"玩偶熊","mats":[]}],"equipnote":"无专属装备"},{"id":"9120","cat":"evo","name":"爱丽哲","auto":true,"evolvable":false,"cap":[],"capnote":"通过进化获得","captrade":"","feed":["宠物饲料"],"equip":[],"equiptrade":"","tiers":[["非常陌生或稍微陌生","MDEF+4"],["普通","MDEF+5，治愈量+2%"],["有点亲密","MDEF+6，治愈量+4%"],["非常亲密","MDEF+7，治愈量+6%"]],"tiernote":"","evos":[{"type":"from","target":"爱丽丝女仆","mats":[]}],"equipnote":"无专属装备"},{"id":"9123","cat":"event","name":"小不点管理员β","auto":false,"evolvable":true,"cap":[],"capnote":"用霸肋门德餐券×30 兑换","captrade":"","feed":["云朵棉花"],"equip":["迷你天线β"],"equiptrade":"","tiers":[["普通","对失落的山谷饲养场野外、污水处理厂野外魔物的物理/魔法伤害+3%"],["有点亲密","对失落的山谷饲养场野外、污水处理厂野外魔物的物理/魔法伤害+6%"],["非常亲密","对失落的山谷饲养场野外、污水处理厂野外魔物的物理/魔法伤害+10%"]],"tiernote":"","evos":[{"type":"to","target":"小不点管理员α","mats":[["霸肋门德餐券","500"],["金属破片","50"],["未知的碎片","10"]]}]},{"id":"9124","cat":"evo","name":"小不点管理员α","auto":true,"evolvable":false,"cap":[],"capnote":"通过进化获得","captrade":"","feed":["宠物饲料"],"equip":["迷你天线α"],"equiptrade":"","tiers":[["普通","对魔力发电厂野外、塔尔塔罗斯储藏室内魔物的物理/魔法伤害+4%"],["有点亲密","对魔力发电厂野外、塔尔塔罗斯储藏室内魔物的物理/魔法伤害+8%"],["非常亲密","对魔力发电厂野外、塔尔塔罗斯储藏室内魔物的物理/魔法伤害+15%"]],"tiernote":"","evos":[{"type":"from","target":"小不点管理员β","mats":[]}]},{"id":"9103","cat":"non","name":"树精","auto":false,"evolvable":false,"cap":["枯木露珠"],"capnote":"","captrade":"","feed":["天地树枝"],"equip":[],"equiptrade":"","tiers":[["有点亲密","INT+2"],["非常亲密","INT+3"]],"tiernote":"","evos":[],"equipnote":"无专属装备"},{"id":"9104","cat":"non","name":"土狼","auto":false,"evolvable":false,"cap":["馊臭之肉"],"capnote":"","captrade":"","feed":["腐臭之肉"],"equip":[],"equiptrade":"","tiers":[["有点亲密","风属性魔法伤害+2%"],["非常亲密","风属性魔法伤害+3%"]],"tiernote":"","evos":[],"equipnote":"无专属装备"},{"id":"9128","cat":"non","name":"暗黑祭司","auto":false,"evolvable":true,"cap":["暗黑圣经"],"capnote":"","captrade":"","feed":["紫光邪恶暗水"],"equip":[],"equiptrade":"","tiers":[["有点亲密","INT+1，对圣属性敌人的魔法伤害+3%"],["非常亲密","INT+2，对圣属性敌人的魔法伤害+5%"]],"tiernote":"","evos":[{"type":"to","target":"迷幻之王","mats":[["骷髅头","500"],["幸运珠链","1"],["神之手","5"],["暗黑祭司卡片","10"]]}],"equipnote":"无专属装备"},{"id":"9129","cat":"evo","name":"沙漠之狼","auto":true,"evolvable":false,"cap":[],"capnote":"通过进化获得","captrade":"","feed":["宠物饲料"],"equip":[],"equiptrade":"","tiers":[["非常陌生或稍微陌生","INT+1，MaxSP+50"],["普通","INT+2，MaxSP+75"],["有点亲密","INT+3，MaxSP+105，地属性魔法伤害+3%"],["非常亲密","INT+4，MaxSP+130，地属性魔法伤害+5%"]],"tiernote":"","evos":[{"type":"from","target":"沙漠幼狼","mats":[]}],"equipnote":"无专属装备"},{"id":"9131","cat":"evo","name":"火焰巨石怪","auto":true,"evolvable":false,"cap":[],"capnote":"通过进化获得","captrade":"","feed":["宠物饲料"],"equip":[],"equiptrade":"","tiers":[["非常陌生或稍微陌生","MaxHP+200"],["普通","MaxHP+300"],["有点亲密","MaxHP+400，火属性魔法伤害+3%"],["非常亲密","MaxHP+500，火属性魔法伤害+5%"]],"tiernote":"","evos":[{"type":"from","target":"巨石怪","mats":[]}],"equipnote":"无专属装备"},{"id":"9138","cat":"non","name":"吸血蝙蝠","auto":false,"evolvable":false,"cap":["综合水果陷阱"],"capnote":"","captrade":"","feed":["综合鲜果汁"],"equip":[],"equiptrade":"","tiers":[["有点亲密","INT+3，对诅咒的抗性+10%"],["非常亲密","INT+5，对诅咒的抗性+20%"]],"tiernote":"","evos":[],"equipnote":"无专属装备"},{"id":"9155","cat":"non","name":"蜂兵","auto":false,"evolvable":true,"cap":[],"capnote":"蜂箱","captrade":"","feed":["苹果布丁"],"equip":[],"equiptrade":"","tiers":[["有点亲密","变动咏唱-1%，风属性魔法伤害+1%"],["非常亲密","变动咏唱-2%，风属性魔法伤害+2%"]],"tiernote":"","evos":[{"type":"to","target":"狂暴蜂兵","mats":[["蜂蜜","80"],["蜂胶","50"],["蜂蜜罐","200"],["锐利的触角","300"],["蜂兵卡片","10"]]}],"equipnote":"无专属装备"},{"id":"9187","cat":"non","name":"褐方体恶魔","auto":false,"evolvable":true,"cap":["天使福音"],"capnote":"","captrade":"","feed":["晨露"],"equip":[],"equiptrade":"","tiers":[["有点亲密","变动咏唱时间-1%，圣属性魔法伤害+1%"],["非常亲密","变动咏唱时间-2%，圣属性魔法伤害+2%"]],"tiernote":"","evos":[{"type":"to","target":"天使方体恶魔","mats":[["天使的梦想","50"],["柔软的羽毛","100"],["黑暗的轮","100"],["褐方体恶魔卡片","10"]]}],"equipnote":"无专属装备"},{"id":"9190","cat":"non","name":"古钟魔","auto":false,"evolvable":true,"cap":["钟表润滑油"],"capnote":"","captrade":"","feed":["神秘石"],"equip":[],"equiptrade":"","tiers":[["有点亲密","攻击速度提升(攻击后延迟-1%)"],["非常亲密","攻击速度提升(攻击后延迟-1%)，FLEE+3"]],"tiernote":"","evos":[{"type":"to","target":"钟塔守护者","mats":[["烧焦的部品碎片","100"],["指针","200"],["生锈的螺丝","300"],["古钟魔卡片","10"]]}],"equipnote":"无专属装备"},{"id":"9101","cat":"event","name":"思凯乐顿","auto":false,"evolvable":true,"cap":[],"capnote":"万圣节活动任务获得","captrade":"","feed":["美味的鱼"],"equip":["红色铃铛项圈"],"equiptrade":"","tiers":[["非常亲密","ATK+10，MATK+10"]],"tiernote":"","evos":[{"type":"to","target":"斯凯莉","mats":[["鬼之记忆","2"],["好吃的肉","100"],["棒棒饼干","100"]]}]},{"id":"9110","cat":"event","name":"小鸭玩偶","auto":false,"evolvable":false,"cap":[],"capnote":"任务获得","captrade":"","feed":["树木心脏"],"equip":[],"equiptrade":"","tiers":[["非常亲密","MSP+15，HIT+7"]],"tiernote":"","evos":[]},{"id":"9133","cat":"event","name":"变异白骑士","auto":false,"evolvable":true,"cap":[],"capnote":"活动抽奖获得","captrade":"","feed":["宠物饲料"],"equip":[],"equiptrade":"","tiers":[["有点亲密","ATK、MATK+1%"],["非常亲密","ATK、MATK+2%"]],"tiernote":"","evos":[{"type":"to","target":"白骑士","mats":[["亮晶晶圆壳","100"],["闪亮海带茎","100"],["善行雕塑","200"],["变异白色骑士卡片","2"]]},{"type":"to","target":"深渊骑士","mats":[["神秘黑珠","100"],["黑暗的轮","100"],["罪恶雕塑","200"],["深渊骑士卡片","5"]]}],"equipnote":"无专属装备"},{"id":"9145","cat":"non","name":"可波","auto":false,"evolvable":true,"cap":["圆滚滚的冰锋球"],"capnote":"可用神圣猫咪胡须×10 兑换","captrade":"","feed":["宠物饲料"],"equip":[],"equiptrade":"","tiers":[["有点亲密","ATK+1%，MATK+1%"],["非常亲密","ATK+2%，MATK+2%"]],"tiernote":"","evos":[{"type":"to","target":"暗灰冰风鹰","mats":[["巨大的暗灰羽毛","200"],["可波的蛋壳碎片","150"],["可波的冠毛","150"],["冰风灰鹰卡片","1"]]},{"type":"to","target":"冰风鹰","mats":[["巨大的雪白羽毛","200"],["可波的蛋壳碎片","150"],["可波的冠毛","150"],["冰风白鹰卡片","1"]]}],"equipnote":"无专属装备"},{"id":"9157","cat":"non","name":"冰海马","auto":false,"evolvable":false,"cap":["胖嘟嘟露那佛玛虾"],"capnote":"EP21 声望商店出售","captrade":"","feed":["宠物饲料"],"equip":[],"equiptrade":"","tiers":[["有点亲密","RES+5，MRES+5"],["非常亲密","RES+10，MRES+10"]],"tiernote":"","evos":[],"equipnote":"无专属装备"},{"id":"9063","cat":"event","name":"小树椿","auto":false,"evolvable":false,"cap":[],"capnote":"活动获得","captrade":"","feed":["翡翠绿叶"],"equip":[],"equiptrade":"","tiers":[["任意亲密度","MHP+150，LUK+2"],["非常亲密","MHP+200，LUK+3"]],"tiernote":"","evos":[],"equipnote":"无专属装备"},{"id":"9127","cat":"event","name":"咖波","auto":true,"evolvable":false,"cap":[],"capnote":"联名活动中用谢礼道具×20 兑换","captrade":"","feed":["肉"],"equip":[],"equiptrade":"","tiers":[["非常亲密","MHP+3%"]],"tiernote":"","evos":[]},{"id":"9143","cat":"event","name":"红肉食人火龙果","auto":true,"evolvable":false,"cap":[],"capnote":"活动抽奖获得","captrade":"","feed":["宠物饲料"],"equip":[],"equiptrade":"","tiers":[["非常亲密","MATK+20、火属性魔法伤害+5%"]],"tiernote":"","evos":[]},{"id":"9125","cat":"non","name":"彷徨的小鸭玩具","auto":false,"evolvable":false,"cap":["闪耀的玩具纽扣"],"capnote":"","captrade":"","feed":["棉花球"],"equip":["小鸭玩具的星星纽扣"],"equiptrade":"","tiers":[["亲密","5%的概率触发诱导攻击"],["非常亲密","10%的概率触发诱导攻击"]],"tiernote":"","evos":[]},{"id":"9149","cat":"event","name":"蓝肉食人火龙果","auto":true,"evolvable":false,"cap":[],"capnote":"联名活动抽奖获得","captrade":"","feed":["宠物饲料"],"equip":[],"equiptrade":"","tiers":[["非常亲密","MATK+20，水属性魔法伤害+5%"]],"tiernote":"","evos":[]},{"id":"9150","cat":"event","name":"好想兔","auto":true,"evolvable":false,"cap":[],"capnote":"联名活动中用友谊的证明×10 兑换","captrade":"","feed":["红萝卜"],"equip":[],"equiptrade":"","tiers":[["非常亲密","MDEF+5，受到玩家人类型、喵族的伤害-2%，当与「爱丽丝女仆抱枕」搭配时，受到玩家人类型、人类型的伤害+2%"]],"tiernote":"","evos":[]},{"id":"9151","cat":"event","name":"粉红兔兔","auto":true,"evolvable":false,"cap":[],"capnote":"联名活动获得","captrade":"","feed":["宠物饲料"],"equip":[],"equiptrade":"","tiers":[["非常亲密","完全回避+10"]],"tiernote":"","evos":[]},{"id":"9152","cat":"event","name":"P助","auto":true,"evolvable":false,"cap":[],"capnote":"联名活动获得","captrade":"","feed":["宠物饲料"],"equip":[],"equiptrade":"","tiers":[["非常亲密","诱导攻击机率+10%"]],"tiernote":"","evos":[]},{"id":"9156","cat":"event","name":"巧欧","auto":false,"evolvable":false,"cap":[],"capnote":"联名活动获得","captrade":"","feed":["绿色药草"],"equip":[],"equiptrade":"","tiers":[["有点亲密","MHP+200，MSP+20"],["非常亲密","MHP+300，MSP+30"]],"tiernote":"","evos":[],"equipnote":"无专属装备"},{"id":"9183","cat":"event","name":"废柴","auto":true,"evolvable":false,"cap":[],"capnote":"联名活动获得","captrade":"","feed":["宠物饲料"],"equip":[],"equiptrade":"","tiers":[["非常陌生或稍微陌生","CRI+3"],["普通","CRI+5、近距离物理伤害+1%"],["有点亲密","CRI+7、近距离物理伤害+2%"],["非常亲密","CRI+9、近距离物理伤害+3%"]],"tiernote":"","evos":[],"equipnote":"无专属装备"},{"id":"9184","cat":"event","name":"太子","auto":true,"evolvable":false,"cap":[],"capnote":"联名活动获得","captrade":"","feed":["宠物饲料"],"equip":[],"equiptrade":"","tiers":[["非常陌生或稍微陌生","变动咏唱-2%"],["普通","变动咏唱-3%、全属性魔法伤害+1%"],["有点亲密","变动咏唱-4%、全属性魔法伤害+2%"],["非常亲密","变动咏唱-5%、全属性魔法伤害+3%"]],"tiernote":"","evos":[],"equipnote":"无专属装备"},{"id":"9194","cat":"event","name":"黄肉食人火龙果","auto":true,"evolvable":false,"cap":[],"capnote":"周年活动兑换","captrade":"","feed":["宠物饲料"],"equip":[],"equiptrade":"","tiers":[["非常亲密","MATK+20，风属性魔法伤害+5%"]],"tiernote":"","evos":[]},{"id":"9113","cat":"evo","name":"斯凯莉","auto":false,"evolvable":false,"cap":[],"capnote":"通过进化获得","captrade":"","feed":["好吃的肉"],"equip":[],"equiptrade":"","tiers":[["非常亲密","ATK+20，MATK+20"]],"tiernote":"","evos":[{"type":"from","target":"思凯乐顿","mats":[]}],"equipnote":"暗黑鬃毛"},{"id":"9130","cat":"evo","name":"混沌的小巴风特","auto":false,"evolvable":true,"cap":[],"capnote":"通过进化获得","captrade":"","feed":["宠物饲料"],"equip":[],"equiptrade":"","tiers":[["非常陌生或稍微陌生","FLEE+6"],["普通","FLEE+9，MSP+1%"],["有点亲密","FLEE+12，MSP+2%"],["非常亲密","FLEE+15，MSP+3%"]],"tiernote":"","evos":[{"type":"from","target":"小巴风特","mats":[]},{"type":"to","target":"巴风特","mats":[["强烈灵魂精髓","30"],["小巴风特卡片","15"],["混沌小巴风特卡片","15"]]}],"equipnote":"无专属装备"},{"id":"9139","cat":"evo","name":"迷幻之王","auto":false,"evolvable":true,"cap":[],"capnote":"通过进化获得","captrade":"","feed":["宠物饲料"],"equip":[],"equiptrade":"","tiers":[["非常陌生或稍微陌生","变动咏唱-2%"],["普通","变动咏唱-3%"],["有点亲密","变动咏唱-4%，暗属性魔法伤害+3%"],["非常亲密","变动咏唱-5%，暗属性魔法伤害+5%"]],"tiernote":"","evos":[{"type":"from","target":"暗黑祭司","mats":[]},{"type":"to","target":"黑暗之王","mats":[["强烈灵魂精髓","30"],["迷幻之王卡片","10"],["闇神官卡片","10"],["暗黑祭司卡片","10"]]}],"equipnote":"无专属装备"},{"id":"9140","cat":"evo","name":"蓝月魔女","auto":false,"evolvable":false,"cap":[],"capnote":"通过进化获得","captrade":"","feed":["宠物饲料"],"equip":[],"equiptrade":"","tiers":[["非常陌生或稍微陌生","VIT+1，MHP+1%"],["普通","VIT+2，MHP+2%"],["有点亲密","VIT+3，MHP+3%，受到物理攻击时，以较低几率对自己触发霸邪之阵Lv.2(习得更高等级时以习得等级触发)"],["非常亲密","VIT+4，MHP+5%，受到物理攻击时，以较低几率对自己触发霸邪之阵Lv.2(习得更高等级时以习得等级触发)"]],"tiernote":"","evos":[{"type":"from","target":"银月魔女","mats":[]}],"equipnote":"无专属装备"},{"id":"9141","cat":"evo","name":"狂暴野猫","auto":false,"evolvable":true,"cap":[],"capnote":"通过进化获得","captrade":"","feed":["宠物饲料"],"equip":[],"equiptrade":"","tiers":[["非常陌生或稍微陌生","CRI+2"],["普通","CRI+3"],["有点亲密","CRI+5，攻击速度增加(攻击后延迟-3%)"],["非常亲密","CRI+7，攻击速度增加(攻击后延迟-5%)"]],"tiernote":"","evos":[{"type":"from","target":"群叶猫","mats":[]},{"type":"to","target":"虎王","mats":[["强烈灵魂精髓","30"],["群叶猫卡片","10"],["狂暴野猫卡片","10"],["美洲虎卡片","10"]]}],"equipnote":"无专属装备"},{"id":"9134","cat":"evo","name":"白骑士","auto":false,"evolvable":false,"cap":[],"capnote":"通过进化获得","captrade":"","feed":["宠物饲料"],"equip":[],"equiptrade":"","tiers":[["非常陌生或稍微陌生","MATK+2%"],["普通","MATK+3%"],["有点亲密","MATK+4%，S.MATK+1，对首领阶级的魔法伤害+3%"],["非常亲密","MATK+5%，S.MATK+2，对首领阶级的魔法伤害+5%"]],"tiernote":"","evos":[{"type":"from","target":"变异白骑士","mats":[]}],"equipnote":"无专属装备"},{"id":"9132","cat":"evo","name":"深渊骑士","auto":false,"evolvable":false,"cap":[],"capnote":"通过进化获得","captrade":"","feed":["宠物饲料"],"equip":[],"equiptrade":"","tiers":[["非常陌生或稍微陌生","ATK+2%"],["普通","ATK+3%"],["有点亲密","ATK+4%，P.ATK+1，对首领阶级的物理伤害+3%"],["非常亲密","ATK+5%，P.ATK+2，对首领阶级的物理伤害+5%"]],"tiernote":"","evos":[{"type":"from","target":"变异白骑士","mats":[]}],"equipnote":"无专属装备"},{"id":"9146","cat":"evo","name":"暗灰冰风鹰","auto":false,"evolvable":false,"cap":[],"capnote":"通过进化获得","captrade":"","feed":["宠物饲料"],"equip":[],"equiptrade":"","tiers":[["非常陌生或稍微陌生","ATK+1%"],["普通","ATK+2%"],["有点亲密","ATK+2%，POW+1"],["非常亲密","ATK+3%，POW+2"]],"tiernote":"","evos":[{"type":"from","target":"可波","mats":[]}],"equipnote":"无专属装备"},{"id":"9147","cat":"evo","name":"冰风鹰","auto":false,"evolvable":false,"cap":[],"capnote":"通过进化获得","captrade":"","feed":["宠物饲料"],"equip":[],"equiptrade":"","tiers":[["非常陌生或稍微陌生","MATK+1%"],["普通","MATK+2%"],["有点亲密","MATK+2%，SPL+1"],["非常亲密","MATK+3%，SPL+2"]],"tiernote":"","evos":[{"type":"from","target":"可波","mats":[]}],"equipnote":"无专属装备"},{"id":"9192","cat":"evo","name":"狂暴蜂兵","auto":false,"evolvable":true,"cap":[],"capnote":"通过进化获得","captrade":"","feed":["宠物饲料"],"equip":[],"equiptrade":"","tiers":[["非常陌生或稍微陌生","变动咏唱-2%"],["普通","变动咏唱-3%"],["有点亲密","变动咏唱-4%，风属性魔法伤害+3%"],["非常亲密","变动咏唱-5%，风属性魔法伤害+5%"]],"tiernote":"","evos":[{"type":"from","target":"蜂兵","mats":[]},{"type":"to","target":"蜂后","mats":[["强烈灵魂精髓","30"],["爆钻伞蜥卡片","10"],["螳螂卡片","10"],["黑蛇卡片","10"]]}],"equipnote":"无专属装备"},{"id":"9170","cat":"evo","name":"天使方体恶魔","auto":false,"evolvable":false,"cap":[],"capnote":"通过进化获得","captrade":"","feed":["宠物饲料"],"equip":[],"equiptrade":"","tiers":[["非常陌生或稍微陌生","变动咏唱时间-2%"],["普通","变动咏唱时间-3%"],["有点亲密","变动咏唱时间-4%，圣属性魔法伤害+3%"],["非常亲密","变动咏唱时间-5%，圣属性魔法伤害+5%"]],"tiernote":"","evos":[{"type":"from","target":"褐方体恶魔","mats":[]}],"equipnote":"无专属装备"},{"id":"9169","cat":"evo","name":"钟塔守护者","auto":false,"evolvable":true,"cap":[],"capnote":"通过进化获得","captrade":"","feed":["宠物饲料"],"equip":[],"equiptrade":"","tiers":[["非常陌生或稍微陌生","攻击速度提升(攻击后延迟-1%)"],["普通","攻击速度提升(攻击后延迟-2%)，FLEE+3"],["有点亲密","攻击速度提升(攻击后延迟-3%)，FLEE+6"],["非常亲密","攻击速度提升(攻击后延迟-3%)，FLEE+10"]],"tiernote":"","evos":[{"type":"from","target":"古钟魔","mats":[]},{"type":"to","target":"时间支配者","mats":[["强烈灵魂精髓","30"],["大笨钟卡片","10"],["大钟怪卡片","10"],["恶灵朽魔卡片","10"]]}],"equipnote":"无专属装备"},{"id":"9111","cat":"mvp","name":"皮里恩","auto":false,"evolvable":false,"cap":[],"capnote":"活动兑换获得","captrade":"","feed":["高级宠物饲料"],"equip":[],"equiptrade":"","tiers":[["非常陌生或稍微陌生","HIT+6"],["普通","HIT+10，5%概率触发诱导攻击"],["有点亲密","HIT+14，10%概率触发诱导攻击"],["非常亲密","HIT+18，15%概率触发诱导攻击"]],"tiernote":"","evos":[],"equipnote":"无专属装备"},{"id":"9115","cat":"mvp","name":"白素贞","auto":false,"evolvable":false,"cap":[],"capnote":"通过进化获得","captrade":"","feed":["高级宠物饲料"],"equip":[],"equiptrade":"","tiers":[["非常陌生或稍微陌生","MSP+2%"],["普通","MSP+3%，技能后延迟-1%"],["有点亲密","MSP+4%，技能后延迟-2%"],["非常亲密","MSP+5%，技能后延迟-3%"]],"tiernote":"","evos":[{"type":"from","target":"妖仙女","mats":[]}],"equipnote":"无专属装备"},{"id":"9121","cat":"mvp","name":"兽人英雄","auto":false,"evolvable":false,"cap":[],"capnote":"通过进化获得","captrade":"","feed":["高级宠物饲料"],"equip":[],"equiptrade":"","tiers":[["非常陌生或稍微陌生","ATK+1%"],["普通","ATK+2%"],["有点亲密","ATK+4%，暴击伤害+1%"],["非常亲密","ATK+7%，暴击伤害+3%"]],"tiernote":"","evos":[{"type":"from","target":"兽人战士长","mats":[]}],"equipnote":"无专属装备"},{"id":"9122","cat":"mvp","name":"影魔","auto":false,"evolvable":false,"cap":[],"capnote":"通过进化获得","captrade":"","feed":["高级宠物饲料"],"equip":[],"equiptrade":"","tiers":[["非常陌生或稍微陌生","MATK+10"],["普通","MATK+20"],["有点亲密","MATK+30，念/火属性魔法伤害+5%"],["非常亲密","MATK+40，念/火属性魔法伤害+7%"]],"tiernote":"","evos":[{"type":"from","target":"异型","mats":[]}],"equipnote":"无专属装备"},{"id":"9126","cat":"mvp","name":"基尔-D-01","auto":false,"evolvable":false,"cap":[],"capnote":"通过进化获得","captrade":"","feed":["高级宠物饲料"],"equip":[],"equiptrade":"","tiers":[["非常陌生或稍微陌生","攻击速度增加(攻击后延迟-4%)，HIT+9"],["普通","攻击速度增加(攻击后延迟-5%)，HIT+12，近距离物理伤害+1%"],["有点亲密","攻击速度增加(攻击后延迟-6%)，HIT+15，近距离物理伤害+3%"],["非常亲密","攻击速度增加(攻击后延迟-7%)，HIT+18，近距离物理伤害+5%"]],"tiernote":"","evos":[{"type":"from","target":"爱丽俄","mats":[]}],"equipnote":"无专属装备"},{"id":"9137","cat":"mvp","name":"巴风特","auto":false,"evolvable":false,"cap":[],"capnote":"通过进化获得","captrade":"","feed":["高级宠物饲料"],"equip":[],"equiptrade":"","tiers":[["非常陌生或稍微陌生","FLEE+8，MSP+1%"],["普通","FLEE+12，MSP+3%，远距离物理伤害+1%"],["有点亲密","FLEE+16，MSP+5%，远距离物理伤害+3%"],["非常亲密","FLEE+20，MSP+7%，远距离物理伤害+5%"]],"tiernote":"","evos":[{"type":"from","target":"混沌的小巴风特","mats":[]}],"equipnote":"无专属装备"},{"id":"9142","cat":"mvp","name":"虎王","auto":false,"evolvable":false,"cap":[],"capnote":"通过进化获得","captrade":"","feed":["高级宠物饲料"],"equip":[],"equiptrade":"","tiers":[["非常陌生或稍微陌生","CRI+5"],["普通","CRI+6"],["有点亲密","CRI+7，C.Rate+1"],["非常亲密","CRI+8，C.Rate+3"]],"tiernote":"","evos":[{"type":"from","target":"狂暴野猫","mats":[]}],"equipnote":"无专属装备"},{"id":"9148","cat":"mvp","name":"黑暗之王","auto":false,"evolvable":false,"cap":[],"capnote":"通过进化获得","captrade":"","feed":["高级宠物饲料"],"equip":[],"equiptrade":"","tiers":[["非常陌生或稍微陌生","暗属性魔法伤害+3%"],["普通","暗属性魔法伤害+5%"],["有点亲密","暗属性魔法伤害+7%"],["非常亲密","暗属性魔法伤害+7%，移动速度提升"]],"tiernote":"","evos":[{"type":"from","target":"迷幻之王","mats":[]}],"equipnote":"无专属装备"},{"id":"9193","cat":"mvp","name":"蜂后","auto":false,"evolvable":false,"cap":[],"capnote":"通过进化获得","captrade":"","feed":["高级宠物饲料"],"equip":[],"equiptrade":"","tiers":[["非常陌生或稍微陌生","对一般阶级敌人的物理伤害+1%"],["普通","对一般阶级敌人的物理伤害+3%"],["有点亲密","对一般阶级敌人的物理伤害+5%"],["非常亲密","对一般阶级敌人的物理伤害+7%，取消武器大小惩罚"]],"tiernote":"","evos":[{"type":"from","target":"狂暴蜂兵","mats":[]}],"equipnote":"无专属装备"},{"id":"9171","cat":"mvp","name":"时间支配者","auto":false,"evolvable":false,"cap":[],"capnote":"通过进化获得","captrade":"","feed":["高级宠物饲料"],"equip":[],"equiptrade":"","tiers":[["非常陌生或稍微陌生","MATK+3%"],["普通","MATK+4%"],["有点亲密","MATK+5%，无、圣属性魔法伤害+5%"],["非常亲密","MATK+6%，无、圣属性魔法伤害+7%"]],"tiernote":"","evos":[{"type":"from","target":"钟塔守护者","mats":[]}],"equipnote":"无专属装备"}];
+
+/* ===== 宠物图鉴：国服数据 · 按图鉴分区渲染 ===== */
+(function(){
+  const host=document.getElementById('petResult');
+  const tabsEl=document.getElementById('petTabs');
+  const searchEl=document.getElementById('petSearch');
+  const autoEl=document.getElementById('petAutoOnly');
+  const countEl=document.getElementById('petCount');
+  if(!host || typeof PETS==='undefined') return;
+
+  const CATMAP={}; PET_CATS.forEach(c=>CATMAP[c.id]=c);
+  const countBy={}; PETS.forEach(r=>{countBy[r.cat]=(countBy[r.cat]||0)+1;});
+
+  function esc(s){
+    return String(s==null?'':s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  }
+  function kv(label,val){
+    if(!val) return '';
+    return '<div class="petkv-i"><span>'+esc(label)+'</span><b>'+val+'</b></div>';
+  }
+  function joinMats(mats){
+    return (mats||[]).map(m=>esc(m[0])+'×'+esc(m[1])).join('、');
+  }
+  function capHtml(r){
+    let val='';
+    if(r.cap && r.cap.length){
+      val=esc(r.cap.join('、'));
+      if(r.capnote) val+='（'+esc(r.capnote)+'）';
+      if(r.captrade) val+='<br><small>'+esc(r.captrade)+'</small>';
+    }else{
+      if(r.capnote) val=esc(r.capnote);
+      else if(r.captrade) val=esc(r.captrade);
+      else if((r.evos||[]).some(e=>e.type==='from')) val='通过进化获得';
+    }
+    return val;
+  }
+  function equipHtml(r){
+    if(r.equip && r.equip.length){
+      let val=esc(r.equip.join('、'));
+      if(r.equiptrade) val+='<br><small>'+esc(r.equiptrade)+'</small>';
+      return val;
+    }
+    return r.equipnote?esc(r.equipnote):'—';
+  }
+  function tiersHtml(r){
+    if(r.tiers && r.tiers.length){
+      return r.tiers.map(t=>'<b>'+esc(t[0])+'</b>：'+esc(t[1])).join('<br>');
+    }
+    return esc(r.tiernote||'—');
+  }
+  function evoHtml(r){
+    const evos=r.evos||[];
+    if(!evos.length) return '';
+    let arr=[];
+    evos.forEach(ev=>{
+      if(ev.type==='from'){
+        arr.push('由 <b>'+esc(ev.target)+'</b> 进化而来');
+      }else if(ev.type==='to'){
+        let s='进化为 <b>'+esc(ev.target)+'</b>';
+        if(ev.mats && ev.mats.length) s+='（'+joinMats(ev.mats)+'）';
+        arr.push(s);
+      }else if(ev.target){
+        arr.push(esc(ev.target));
+      }
+    });
+    return arr.join('<br>');
+  }
+  function card(r){
+    const isEvoCat=(r.cat==='evo'||r.cat==='mvp');
+    let rows='';
+    if(isEvoCat){
+      const from=(r.evos||[]).find(e=>e.type==='from');
+      rows+=kv('进化来源',from?esc(from.target):'—');
+    }else{
+      rows+=kv(r.cat==='non'?'抓宠道具':'获得方式',capHtml(r));
+    }
+    rows+=kv('饲料',esc((r.feed||[]).join('、')));
+    rows+=kv('专属装备',equipHtml(r));
+    if(r.capnote && isEvoCat) rows+=kv('获得方式',esc(r.capnote));
+    const evo=evoHtml(r);
+    const search=[r.name,r.id,r.cap,r.capnote,r.captrade,r.feed,r.equip,r.equipnote,r.equiptrade,r.tiers,r.tiernote,r.evos.map(e=>e.target),CATMAP[r.cat]?CATMAP[r.cat].name:''].flat(9).join(' ').toLowerCase();
+    let head='<div class="petitem-h"><b>'+esc(r.name)+'</b><span class="petpill">#'+esc(r.id)+'</span>'
+      +(r.auto?'<span class="petpill ok">可自动喂食</span>':'')
+      +(r.evolvable?'<span class="petpill mid">可进化</span>':'')
+      +'</div>';
+    let body='<div class="petkv">'+rows+'</div>'
+      +'<div class="peteffect"><span>亲密度效果（国服）</span><p>'+tiersHtml(r)+'</p></div>';
+    if(evo) body+='<div class="peteffect"><span>进化</span><p>'+evo+'</p></div>';
+    return '<article class="petitem" data-cat="'+r.cat+'" data-auto="'+(r.auto?'1':'0')+'" data-search="'+esc(search)+'">'+head+body+'</article>';
+  }
+
+  let html='';
+  PET_CATS.forEach(c=>{
+    const list=PETS.filter(r=>r.cat===c.id).map(card).join('');
+    html+='<section class="petcat" id="pet-'+c.id+'" data-cat="'+c.id+'">'
+      +'<div class="petcat-h"><h3>'+esc(c.name)+' <span class="badge">'+countBy[c.id]+' 只</span></h3><p>'+esc(c.desc)+'</p></div>'
+      +'<div class="petcards">'+list+'</div>'
+      +'</section>';
+  });
+  host.innerHTML=html+'<div class="petempty" id="petEmpty" hidden>没有匹配的宠物，换个关键词或取消筛选。</div>';
+
+  let tabHtml='<button type="button" class="on" data-cat="all">全部 '+PETS.length+'</button>';
+  PET_CATS.forEach(c=>{tabHtml+='<button type="button" data-cat="'+c.id+'">'+esc(c.name.replace('宠物',''))+' '+countBy[c.id]+'</button>';});
+  tabsEl.innerHTML=tabHtml;
+
+  const state={cat:'all',q:'',auto:false};
+  const cards=[...host.querySelectorAll('.petitem')];
+  const sections=[...host.querySelectorAll('.petcat')];
+
+  function apply(){
+    const q=state.q.trim().toLowerCase();
+    let shown=0;
+    const visibleByCat={};
+    cards.forEach(el=>{
+      const okCat=state.cat==='all'||el.dataset.cat===state.cat;
+      const okAuto=!state.auto||el.dataset.auto==='1';
+      const okQ=!q||el.dataset.search.indexOf(q)!==-1;
+      const ok=okCat&&okAuto&&okQ;
+      el.hidden=!ok;
+      if(ok){shown++; visibleByCat[el.dataset.cat]=(visibleByCat[el.dataset.cat]||0)+1;}
+    });
+    sections.forEach(sec=>{sec.hidden=!visibleByCat[sec.dataset.cat];});
+    host.querySelector('#petEmpty').hidden=shown>0;
+    if(countEl) countEl.textContent='当前显示 '+shown+' / '+PETS.length+' 只'+(state.auto?'（只看可自动喂食）':'');
+    tabsEl.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.cat===state.cat));
+  }
+
+  tabsEl.addEventListener('click',e=>{
+    const b=e.target.closest('button[data-cat]'); if(!b) return;
+    state.cat=b.dataset.cat; apply();
+  });
+  searchEl.addEventListener('input',()=>{state.q=searchEl.value; state.cat='all'; apply();});
+  autoEl.addEventListener('change',()=>{state.auto=autoEl.checked; apply();});
+
+  document.querySelectorAll('#petElv [data-jump]').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const id=btn.dataset.jump;
+      const m=id.match(/^pet-(non|cash|event|evo|mvp)$/);
+      if(m){state.cat=m[1]; apply();}
+      const el=document.getElementById(id);
+      if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
+    });
+  });
+
+  apply();
+})();
+
 /* ===== 任务编排：乐园看板 + 幻影调查团 勾选 → 今日总览 ===== */
 (function(){
   const box=document.getElementById('planPick');
