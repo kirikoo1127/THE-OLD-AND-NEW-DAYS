@@ -4572,6 +4572,20 @@ const DAILY=[
     const lb=row.querySelector('.pk'); if(lb) lb.className='pk'+(on?' on':'')+(dn?' done':'');
   }
 
+  window.PlanTaskInfo=function(k){
+    const it=ITEMS.filter(function(x){ return x.k===k; })[0];
+    if(!it) return null;
+    return {
+      taskContent:it.what||'',
+      taskExp:it.exp==null?null:Number(it.exp),
+      taskExpText:it.exp==null?'':fmt(Number(it.exp)),
+      unitExp:it.per==null?null:Number(it.per),
+      unitExpText:it.per==null?'':(Math.round(Number(it.per)/10000*10)/10)+' 万/只',
+      kills:it.kills||0,
+      expUnknown:!!it.expUnknown
+    };
+  };
+
   window.PlanSetDone=function(k,done){
     if(done){ doneSet[k]=1; } else { delete doneSet[k]; }
     const top=box.querySelector('.pkdchk[data-d="'+k+'"]'); if(top) top.checked=!!done;
@@ -4940,6 +4954,18 @@ const DAILY=[
     save(REC_KEY,records);
     return true;
   }
+  function taskExportMeta(k){
+    const info=(typeof window.PlanTaskInfo==='function')?window.PlanTaskInfo(k):null;
+    return {
+      taskContent:info?String(info.taskContent||''):'',
+      taskExp:info?info.taskExp:null,
+      taskExpText:info?String(info.taskExpText||''):'',
+      unitExp:info?info.unitExp:null,
+      unitExpText:info?String(info.unitExpText||''):'',
+      kills:info?info.kills:null,
+      expUnknown:!!(info&&info.expUnknown)
+    };
+  }
   function taskDone(k){
     const cb=document.querySelector('.pkdchk[data-d="'+k+'"]');
     return !!(cb&&cb.checked);
@@ -5050,14 +5076,22 @@ const DAILY=[
       const payload={
         app:'game-hub',
         type:'ro-plan-timer',
-        version:1,
+        version:2,
         exportedAt:new Date().toISOString(),
         records:records.slice().sort(function(a,b){ return (a.start||0)-(b.start||0); }).map(function(r){
+          const meta=taskExportMeta(r.k);
           return {
             id:r.id,
             taskKey:r.k,
             taskName:r.name,
             map:r.map||'',
+            taskContent:meta.taskContent,
+            taskExp:meta.taskExp,
+            taskExpText:meta.taskExpText,
+            unitExp:meta.unitExp,
+            unitExpText:meta.unitExpText,
+            kills:meta.kills,
+            expUnknown:meta.expUnknown,
             startedAt:new Date(r.start||0).toISOString(),
             endedAt:new Date(r.end||0).toISOString(),
             durationSeconds:r.sec,
@@ -5065,8 +5099,24 @@ const DAILY=[
           };
         }),
         summaries:Object.keys(stats).map(function(k){
-          const s=stats[k];
-          return {taskKey:k,taskName:s.name,taskCount:s.n,averageSeconds:Math.round(s.avg),minSeconds:s.min,maxSeconds:s.max,totalSeconds:s.total};
+          const s=stats[k], meta=taskExportMeta(k);
+          return {
+            taskKey:k,
+            taskName:s.name,
+            map:s.map||'',
+            taskContent:meta.taskContent,
+            taskExp:meta.taskExp,
+            taskExpText:meta.taskExpText,
+            unitExp:meta.unitExp,
+            unitExpText:meta.unitExpText,
+            kills:meta.kills,
+            expUnknown:meta.expUnknown,
+            taskCount:s.n,
+            averageSeconds:Math.round(s.avg),
+            minSeconds:s.min,
+            maxSeconds:s.max,
+            totalSeconds:s.total
+          };
         })
       };
       const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json;charset=utf-8'});
