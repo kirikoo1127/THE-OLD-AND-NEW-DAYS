@@ -1072,6 +1072,36 @@ table.mt tr.mapgrp td{background:#f4f6f9;padding:6px 10px;font-size:12px;color:#
 .pdtm{display:flex;flex-direction:column;align-items:center;gap:2px;margin-top:4px}
 .pdtm .tmbtn{height:22px;padding:0 6px;font-size:10.5px}
 .pdtm .tmavg{font-size:9.5px;line-height:1.3}
+
+/* ===== 宠物系统 ===== */
+.petflow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:14px 0 18px}
+.pstep{background:#fff;border:1px solid var(--line);border-radius:6px;padding:14px 15px;position:relative;overflow:hidden}
+.pstep .pnum{display:inline-block;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;font-weight:700;color:#1c7a52;background:#eef7f1;border:1px solid #cfe8d9;border-radius:99px;padding:0 7px;line-height:20px;margin-bottom:6px}
+.pstep b{display:block;font-size:14px;color:#1c2026;margin-bottom:4px}
+.pstep p{margin:0;font-size:12.5px;line-height:1.75;color:#5f6771}
+.petgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+.petauto,.petexample{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+.petcard{background:#fff;border:1px solid var(--line);border-radius:6px;padding:14px 16px;min-width:0}
+.petcard h3{margin:0 0 8px;font-size:14px;color:#1c2026;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.petlead{font-size:12.5px;color:#7d848d;margin:0 0 9px;line-height:1.7}
+.petlist{margin:8px 0 0;padding-left:18px;font-size:12.5px;color:#4f5866;line-height:1.8}
+.petlist li{margin:2px 0}
+.petpill{display:inline-block;font-size:11px;line-height:18px;padding:0 6px;border-radius:99px;border:1px solid #e4e7ec;background:#fafbfc;color:#7d848d;white-space:nowrap}
+.petpill.ok{color:#1c7a52;border-color:#cfe8d9;background:#f4fbf7}
+.petpill.mid{color:#8a5a00;border-color:#f0e0bd;background:#fdf8ec}
+.petpill.no{color:#8a5a00;border-color:#f0e0bd;background:#fdf8ec}
+.petpill.danger{color:#b53a3a;border-color:#e3bdbd;background:#fff4f4}
+.petcard .tblwrap{border:1px solid var(--line)}
+.petcard table.mt th{background:#f7fafd;white-space:nowrap}
+.petcard table.mt td{vertical-align:top}
+@media(max-width:900px){
+  .petflow{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:680px){
+  .petflow,.petgrid,.petauto,.petexample{grid-template-columns:1fr}
+  .petcard{padding:12px 12px}
+  .pstep{padding:12px 13px}
+}
 </style>
 </head>
 <body>
@@ -1097,6 +1127,7 @@ table.mt tr.mapgrp td{background:#f4f6f9;padding:6px 10px;font-size:12px;color:#
     <button type="button" data-m="status">素质配点</button>
     <button type="button" data-m="daidai">呆呆日常</button>
     <button type="button" data-m="level">练级</button>
+    <button type="button" data-m="pet">宠物</button>
     <button type="button" data-m="cards">卡片库 · 配装</button>
     <button type="button" data-m="dungeon">副本</button>
   </div>
@@ -1116,6 +1147,7 @@ table.mt tr.mapgrp td{background:#f4f6f9;padding:6px 10px;font-size:12px;color:#
           <div class="row"><span>素质配点</span><span class="fx">基于 BASE LV200 级基本素质加点模拟</span></div>
           <div class="row"><span>呆呆日常</span><span class="fx">快速查找呆呆经验 BUFF 领取任务涉及的怪物点位</span></div>
           <div class="row"><span>练级</span><span class="fx">1–99 / 100–200 / 200–260 路线与任务工具</span></div>
+          <div class="row"><span>宠物</span><span class="fx">捕获 · 喂食 · 亲密度 · 自动喂食 · 进化</span></div>
           <div class="row"><span>任务</span><span class="fx">EP18–EP20 主线 · EP19 支线 13 条＋日常 19 条</span></div>
           <div class="row"><span>装备</span><span class="fx">EP17.2 全自动 / EP19 雪花 / EP20 冰晶 · 属性与孔位附魔</span></div>
           <div class="row"><span>副本</span><span class="fx">待建</span></div>
@@ -1153,6 +1185,7 @@ table.mt tr.mapgrp td{background:#f4f6f9;padding:6px 10px;font-size:12px;color:#
       <div class="gcard" data-go="#/ro/status"><b>素质配点</b><div class="gsub only">基于 BASE LV200 级基本素质加点模拟</div></div>
       <div class="gcard" data-go="#/ro/daidai"><b>呆呆日常</b><div class="gsub only">快速查找呆呆经验 BUFF 领取任务涉及的怪物点位</div></div>
       <div class="gcard" data-go="#/ro/level"><b>练级</b><div class="gsub only">1–99 / 100–200 / 200–260 路线；100+ 练级任务与练级规划；1–99 朱诺讨伐表</div></div>
+      <div class="gcard" data-go="#/ro/pet"><b>宠物</b><div class="gsub only">捕获、孵化、满足感、亲密度、喂食时机、自动喂食与进化</div></div>
       <div class="gcard" data-go="#/ro/cards"><b>卡片库</b><div class="gsub only">按部位/系别查效果，附官方核实与差异标注</div></div>
       <div class="gcard" data-go="#/ro/dungeon"><b>副本</b><div class="gsub only">9 个副本条目：等级门槛、入场方式、奖励与注意事项 · 2026-12-21</div></div>
     </div>
@@ -1423,6 +1456,105 @@ table.mt tr.mapgrp td{background:#f4f6f9;padding:6px 10px;font-size:12px;color:#
     <div class="tblwrap"><table class="mt" id="ddTable"></table></div>
 
     <p class="src">来源：B 站「兴宝铺」<a href="https://www.bilibili.com/video/BV18t8h6JE6c/" target="_blank" rel="noreferrer">《仙境传说呆呆任务怪物地点攻略》</a>（BV18t8h6JE6c）实拍演示与片中表格。</p>
+  </div>
+</div>
+
+<div class="page" id="v-pet">
+  <div class="wrap2">
+    <h1>宠物系统 <span class="badge g">基础规则</span></h1>
+    <p class="sub">按国服口径整理：捕获 → 孵化 → 喂食与亲密度 → 进化；自动喂食是逐只宠物开放的，不是所有宠物都有。</p>
+
+    <div class="petflow">
+      <div class="pstep"><span class="pnum">01</span><b>捕获</b><p>带着对应认养道具点魔物，出现拉霸机后再点一次。魔物剩余 HP 越少越容易成功；点错目标不消耗道具，拉霸途中魔物死亡道具会消失。</p></div>
+      <div class="pstep"><span class="pnum">02</span><b>孵化</b><p>用「携带用孵蛋器」唤醒宠物蛋。宠物蛋可以交易或存起来，孵化后才开始计算满足感和亲密度。</p></div>
+      <div class="pstep"><span class="pnum">03</span><b>喂食</b><p>满足感会随时间自然减少；喂对应饲料可补满足感并增加亲密度。亲密度降到 0，宠物会逃跑消失。</p></div>
+      <div class="pstep"><span class="pnum">04</span><b>进化</b><p>亲密度达到「非常亲密」后，带齐卡片和材料，在宠物菜单中选择进化。进化后变成新的宠物，部分才开放自动喂食。</p></div>
+    </div>
+
+    <div class="petgrid">
+      <section class="petcard">
+        <h3>满足感（饱食度）</h3>
+        <p class="petlead">决定「现在能不能喂」。喂太饱会掉亲密度，饿太久也会掉。</p>
+        <div class="tblwrap"><table class="mt pettbl">
+          <thead><tr><th>状态</th><th>建议</th><th>说明</th></tr></thead>
+          <tbody>
+            <tr><td><b>非常饱</b></td><td><span class="petpill no">不要喂</span></td><td>继续消耗满足感，喂了反而掉亲密度</td></tr>
+            <tr><td><b>饱</b></td><td><span class="petpill no">不要喂</span></td><td>同上，等降到「普通」或「稍微饥饿」</td></tr>
+            <tr><td><b>普通</b></td><td><span class="petpill mid">可以喂</span></td><td>亲密度涨幅只有「稍微饥饿」时的一半</td></tr>
+            <tr><td><b>稍微饥饿</b></td><td><span class="petpill ok">最佳</span></td><td>亲密度涨得最多，也是最省饲料的时机</td></tr>
+            <tr><td><b>饥饿</b></td><td><span class="petpill danger">已经晚了</span></td><td>开始掉亲密度，持续太久会离开</td></tr>
+          </tbody>
+        </table></div>
+      </section>
+
+      <section class="petcard">
+        <h3>亲密度</h3>
+        <p class="petlead">决定宠物给你什么档位的加成，也是进化的门槛。</p>
+        <div class="tblwrap"><table class="mt pettbl">
+          <thead><tr><th>阶段</th><th>定位</th><th>要点</th></tr></thead>
+          <tbody>
+            <tr><td>非常陌生 / 稍微陌生</td><td>初期档</td><td>部分进化宠、MVP 宠从这里就给效果</td></tr>
+            <tr><td><b>普通</b></td><td>过渡档</td><td>多数普通捕获宠这时还没加成</td></tr>
+            <tr><td><b>有点亲密</b></td><td>加成档</td><td>多数普通宠物从这里开始触发属性</td></tr>
+            <tr><td><b>非常亲密</b></td><td>满档</td><td>属性最强；也是进化前提</td></tr>
+          </tbody>
+        </table></div>
+        <ul class="petlist">
+          <li><b>会涨：</b>在「稍微饥饿 / 普通」时喂食。</li>
+          <li><b>会掉：</b>饥饿、喂太饱、主人死亡。</li>
+          <li><b>要进化：</b>先喂到「非常亲密」，再带齐对应卡片与材料。</li>
+        </ul>
+      </section>
+    </div>
+
+    <h2 class="sec2">自动喂食</h2>
+    <div class="petauto">
+      <div class="petcard">
+        <h3>先看标签，再看窗口</h3>
+        <ul class="petlist">
+          <li>国服图鉴里标了 <b>「可自动喂食」</b> 的宠物，才能在宠物窗口勾选自动喂食。</li>
+          <li>没有标签的不代表以后也不会有：官方会逐只开放，例如白骑士是后来才补开自动喂食。</li>
+          <li>只看「进化宠」不够，有的进化宠有、有的没有，必须逐只核图鉴。</li>
+        </ul>
+      </div>
+      <div class="petcard">
+        <h3>自动喂食会怎么工作</h3>
+        <ul class="petlist">
+          <li>满足感降到该喂的阶段时，自动从背包扣一份对应饲料喂食。</li>
+          <li>饲料要放在<b>背包</b>；手推车、仓库里的不算。</li>
+          <li>饲料吃完后不会凭空生成，宠物照样会饿；长时间不在还是建议收回蛋。</li>
+          <li>自动喂食开关按<b>角色</b>保存，换角色要重新确认。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="note warn"><b>容易踩的坑：</b>「能进化」不等于「能自动喂食」；「进化后」也不等于一定会自动喂食。挂机前先在图鉴确认这只宠有「可自动喂食」标签，再检查背包饲料够不够。</div>
+
+    <h2 class="sec2">宠物速查示例：可波</h2>
+    <div class="petexample">
+      <div class="petcard">
+        <h3>可波 <span class="badge">宠物蛋 #9145</span></h3>
+        <ul class="petlist">
+          <li><b>捕获：</b>圆滚滚的冰锋球（可用神圣猫咪胡须 ×10 兑换）</li>
+          <li><b>饲料：</b>宠物饲料</li>
+          <li><b>自动喂食：</b><span class="petpill no">无</span> 国服图鉴只标「可捕获、可进化」，需要手动喂</li>
+          <li><b>进化：</b>非常亲密后，带材料进化为暗灰冰风鹰 / 冰风鹰</li>
+        </ul>
+      </div>
+      <div class="petcard">
+        <h3>可波的亲密度加成</h3>
+        <div class="tblwrap"><table class="mt pettbl">
+          <thead><tr><th>亲密度</th><th>效果</th></tr></thead>
+          <tbody>
+            <tr><td>普通</td><td>—</td></tr>
+            <tr><td>有点亲密</td><td>ATK+1%、MATK+1%</td></tr>
+            <tr><td>非常亲密</td><td>ATK+2%、MATK+2%</td></tr>
+          </tbody>
+        </table></div>
+        <p class="petlead" style="margin:8px 0 0">当前在「普通」想升到「非常亲密」：先喂到「稍微饥饿」再喂，别在「饱 / 非常饱」时硬塞。</p>
+      </div>
+    </div>
+
+    <p class="src">来源：国服官方资料站《宠物系统》（rodata.zhaouc.com）、RO百宝箱国服宠物图鉴（rocalc.cn/blog/pets）；宠物耗时与逐只饲料量可参考台服官方宠物图鉴攻略（gnjoy.com.tw）。国服未公开的精确数值以游戏内实际显示为准。</p>
   </div>
 </div>
 
@@ -3086,7 +3218,7 @@ route();
 
 <script>
 /* ===== 站点路由 ===== */
-const PAGES={home:'#v-home',ro:'#v-ro',archive:'#v-archive',magegear:'#v-magegear',marketbuilds:'#v-marketbuilds',enchant:'#v-enchant',daidai:'#v-daidai',level:'#v-level',status:'#v-status',dungeon:'#v-dungeon',gear:'#v-gear',quests:'#v-quests',cards:'#v-cards',ef:'#v-ef',yy:'#v-yy'};
+const PAGES={home:'#v-home',ro:'#v-ro',archive:'#v-archive',magegear:'#v-magegear',marketbuilds:'#v-marketbuilds',enchant:'#v-enchant',daidai:'#v-daidai',level:'#v-level',pet:'#v-pet',status:'#v-status',dungeon:'#v-dungeon',gear:'#v-gear',quests:'#v-quests',cards:'#v-cards',ef:'#v-ef',yy:'#v-yy'};
 const LEVEL_ALIAS={eden:1,illus:1,plan:1,daily:1};
 function parseHash(){
   const h=(location.hash||'#/');
