@@ -1146,6 +1146,15 @@ table.mt tr.mapgrp td{background:#f4f6f9;padding:6px 10px;font-size:12px;color:#
   .petkv{grid-template-columns:1fr}
   .petstep li{padding:12px 12px 12px 40px}
 }
+
+/* ===== 常用链接 ===== */
+.qlink-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.qlink{display:block;background:#fff;border:1px solid var(--line);border-radius:6px;padding:12px 14px;text-decoration:none;color:#1c2026;transition:.15s;min-width:0}
+.qlink:hover{border-color:#a9c6b5;box-shadow:0 2px 10px rgba(30,40,60,.06)}
+.qlink b{display:block;font-size:14px;margin-bottom:3px;color:#1c7a52}
+.qlink b:after{content:' ↗';font-size:11px;font-weight:400;color:#9aa1aa}
+.qlink span{display:block;font-size:12px;line-height:1.65;color:#7d848d}
+@media(max-width:680px){.qlink-grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}.qlink{padding:10px 12px}}
 </style>
 </head>
 <body>
@@ -1174,6 +1183,7 @@ table.mt tr.mapgrp td{background:#f4f6f9;padding:6px 10px;font-size:12px;color:#
     <button type="button" data-m="pet">宠物</button>
     <button type="button" data-m="cards">卡片库 · 配装</button>
     <button type="button" data-m="dungeon">副本</button>
+    <button type="button" data-m="links">常用链接</button>
   </div>
 </div>
 
@@ -1223,6 +1233,7 @@ table.mt tr.mapgrp td{background:#f4f6f9;padding:6px 10px;font-size:12px;color:#
   <div class="wrap2">
     <h1>仙境传说 · 起源 <span class="badge g">正式服</span></h1>
     <div class="grid-k">
+      <div class="gcard" data-go="#/ro/links"><b>常用链接</b><div class="gsub only">RO百宝箱资料库：物品、卡片、怪物、转蛋、附魔与数据表</div></div>
       <div class="gcard" data-go="#/ro/gear"><b>装备</b><div class="gsub only">按版本查装备属性与对应孔位附魔：EP17.2 全自动、EP19 雪花、EP20 冰晶</div></div>
       <div class="gcard" data-go="#/ro/quests"><b>任务流程</b><div class="gsub only">EP18 / EP19 / EP20 主线；EP19 内分主线、支线 13 条、每日 19 条</div></div>
       <div class="gcard" data-go="#/ro/enchant"><b>附魔搭配</b><div class="gsub only">按槽位选石，多方案并排比数值</div></div>
@@ -1233,6 +1244,45 @@ table.mt tr.mapgrp td{background:#f4f6f9;padding:6px 10px;font-size:12px;color:#
       <div class="gcard" data-go="#/ro/cards"><b>卡片库</b><div class="gsub only">按部位/系别查效果，附官方核实与差异标注</div></div>
       <div class="gcard" data-go="#/ro/dungeon"><b>副本</b><div class="gsub only">9 个副本条目：等级门槛、入场方式、奖励与注意事项 · 2026-12-21</div></div>
     </div>
+  </div>
+</div>
+
+<div id="v-links" class="page">
+  <div class="wrap2">
+    <div class="arch-back" data-go="#/ro">← 仙境传说</div>
+    <h1>常用链接 <span class="badge g">RO百宝箱 · 正式服</span></h1>
+    <p class="sub">RO百宝箱资料库、转蛋与数据表入口，按常用顺序整理；外部链接均在新窗口打开。</p>
+
+    <h2 class="sec2">数据库</h2>
+    <div class="qlink-grid">
+      <a class="qlink" href="https://rocalc.cn/ziliaoku" target="_blank" rel="noopener"><b>资料库总入口</b><span>正式服四转数据库总览</span></a>
+      <a class="qlink" href="https://rocalc.cn/ziliaoku/cro/item" target="_blank" rel="noopener"><b>物品</b><span>全部道具查询</span></a>
+      <a class="qlink" href="https://rocalc.cn/ziliaoku/cro/item?kind=card&amp;art=card" target="_blank" rel="noopener"><b>卡片</b><span>卡片效果与掉落</span></a>
+      <a class="qlink" href="https://rocalc.cn/ziliaoku/cro/monster" target="_blank" rel="noopener"><b>怪物</b><span>怪物属性、等级与掉落</span></a>
+      <a class="qlink" href="https://rocalc.cn/ziliaoku/cro/monster?rank=mvp" target="_blank" rel="noopener"><b>MVP</b><span>MVP 清单与掉落</span></a>
+      <a class="qlink" href="https://rocalc.cn/ziliaoku/cro/item?kind=weapon" target="_blank" rel="noopener"><b>武器</b><span>武器属性与孔数</span></a>
+      <a class="qlink" href="https://rocalc.cn/ziliaoku/cro/item?kind=armor" target="_blank" rel="noopener"><b>防具</b><span>防具属性与套装</span></a>
+      <a class="qlink" href="https://rocalc.cn/ziliaoku/cro/item?kind=costume" target="_blank" rel="noopener"><b>时装</b><span>时装与外观装备</span></a>
+      <a class="qlink" href="https://rocalc.cn/ziliaoku/cro/item?kind=enchant" target="_blank" rel="noopener"><b>附魔</b><span>附魔池与效果</span></a>
+      <a class="qlink" href="https://rocalc.cn/ziliaoku/cro/stones" target="_blank" rel="noopener"><b>附魔石</b><span>18 个职业附魔石</span></a>
+      <a class="qlink" href="https://rocalc.cn/ziliaoku/cro/pet" target="_blank" rel="noopener"><b>宠物</b><span>宠物图鉴与亲密度效果</span></a>
+      <a class="qlink" href="https://rocalc.cn/ziliaoku/cro/map" target="_blank" rel="noopener"><b>地图</b><span>地图与魔物分布</span></a>
+    </div>
+
+    <h2 class="sec2">转蛋</h2>
+    <div class="qlink-grid">
+      <a class="qlink" href="https://rocalc.cn/ziliaoku/cro/gacha" target="_blank" rel="noopener"><b>转蛋专区</b><span>33 个转蛋与奖品概率</span></a>
+      <a class="qlink" href="https://rocalc.cn/ziliaoku/cro/gacha/108751" target="_blank" rel="noopener"><b>圆梦转蛋</b><span>2026-12-08 上线 · 62 种奖品</span></a>
+      <a class="qlink" href="https://rocalc.cn/zhuandan" target="_blank" rel="noopener"><b>转蛋模拟器</b><span>选择转蛋模拟抽奖</span></a>
+    </div>
+
+    <h2 class="sec2">数据表</h2>
+    <div class="qlink-grid">
+      <a class="qlink" href="https://rocalc.cn/ziliaoku/cro/tables#element" target="_blank" rel="noopener"><b>属性克制表</b><span>防御 1–4 级属性倍率</span></a>
+      <a class="qlink" href="https://rocalc.cn/ziliaoku/cro/tables#size" target="_blank" rel="noopener"><b>体型修正表</b><span>小 / 中 / 大 体型修正</span></a>
+    </div>
+
+    <p class="src">来源：RO百宝箱（rocalc.cn）正式服资料库；链接以站点当前页面为准。</p>
   </div>
 </div>
 
@@ -3253,7 +3303,7 @@ route();
 
 <script>
 /* ===== 站点路由 ===== */
-const PAGES={home:'#v-home',ro:'#v-ro',archive:'#v-archive',magegear:'#v-magegear',marketbuilds:'#v-marketbuilds',enchant:'#v-enchant',daidai:'#v-daidai',level:'#v-level',pet:'#v-pet',status:'#v-status',dungeon:'#v-dungeon',gear:'#v-gear',quests:'#v-quests',cards:'#v-cards',ef:'#v-ef',yy:'#v-yy'};
+const PAGES={home:'#v-home',ro:'#v-ro',links:'#v-links',archive:'#v-archive',magegear:'#v-magegear',marketbuilds:'#v-marketbuilds',enchant:'#v-enchant',daidai:'#v-daidai',level:'#v-level',pet:'#v-pet',status:'#v-status',dungeon:'#v-dungeon',gear:'#v-gear',quests:'#v-quests',cards:'#v-cards',ef:'#v-ef',yy:'#v-yy'};
 const LEVEL_ALIAS={eden:1,illus:1,plan:1,daily:1};
 function parseHash(){
   const h=(location.hash||'#/');
