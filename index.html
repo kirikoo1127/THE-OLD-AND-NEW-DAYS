@@ -1714,7 +1714,7 @@ table.mt tr.mapgrp td{background:#f4f6f9;padding:6px 10px;font-size:12px;color:#
 </div>
 <div class="lv-taskpanel" data-lvtask="daily">
 <h2 class="sec2">180+ 大日常 <span class="badge g">地区日常</span></h2>
-<p class="sub">180 级以上地区的大日常任务汇总：任务 NPC、位置、每日任务名称与内容。经验为加成前基础值（来源：泰服官网副本页；海底下层为 RO 小册子）。</p>
+<p class="sub">180 级以上地区的大日常任务汇总：任务 NPC、位置、每日任务名称与内容。经验为加成前基础值（来源：泰服官网副本页；海底下层为 RO 小册子）；“每只均摊”＝任务经验 ÷ 要求击杀数。</p>
 <div id="dailyWrap"></div>
 </div>
 </div>
@@ -4464,11 +4464,11 @@ const DAILY=[
   loc:'采矿村落 艾因贝赫（einbech）143, 244',
   navi:'/navi einbech 143/244',
   tasks:[
-   {name:'研究新毒瓦斯', desc:'在冒险家处处理「夺命毒雾」和「绝命毒雾」的时候收集数据。', exp:'27,512,240', jexp:'19,258,560'},
-   {name:'研究特殊矿石魔1', desc:'调查绿色矿石魔和红色矿石魔，控制数量的同时收集研究资料。', exp:'27,836,640', jexp:'19,485,600'},
-   {name:'研究特殊矿石魔2', desc:'调查白色矿石魔和紫色矿石魔，控制数量的同时收集研究资料。', exp:'27,838,400', jexp:'19,486,880'},
-   {name:'研究深渊矿工魔', desc:'收集深渊矿工魔的数据（深渊会吞掉，别当小猫咪）。', exp:'6,938,800', jexp:'4,857,160'},
-   {name:'研究矿山虫', desc:'收集统称「矿山虫」的白色三叶铁甲虫和珠宝蜘蛛的数据。', exp:'13,854,240', jexp:'9,697,960'}
+   {name:'研究新毒瓦斯', desc:'在冒险家处处理「夺命毒雾」和「绝命毒雾」的时候收集数据。', exp:'27,512,240', jexp:'19,258,560', k:40},
+   {name:'研究特殊矿石魔1', desc:'调查绿色矿石魔和红色矿石魔，控制数量的同时收集研究资料。', exp:'27,836,640', jexp:'19,485,600', k:40},
+   {name:'研究特殊矿石魔2', desc:'调查白色矿石魔和紫色矿石魔，控制数量的同时收集研究资料。', exp:'27,838,400', jexp:'19,486,880', k:40},
+   {name:'研究深渊矿工魔', desc:'收集深渊矿工魔的数据（深渊会吞掉，别当小猫咪）。', exp:'6,938,800', jexp:'4,857,160', k:10},
+   {name:'研究矿山虫', desc:'收集统称「矿山虫」的白色三叶铁甲虫和珠宝蜘蛛的数据。', exp:'13,854,240', jexp:'9,697,960', k:20}
   ]
  },
  {
@@ -4486,8 +4486,8 @@ const DAILY=[
   entryNpc:'奥丁神殿3层入口传送门',
   entryCoord:'276, 236',
   tasks:[
-   {name:'X世纪XX方体恶魔', desc:'击杀两种天使方体恶魔各30只，共60只。', exp:'50,190,280', jexp:'35,133,280'},
-   {name:'瓦尔基里是什么', desc:'击杀神圣彩色皮影魔30只、神圣皮影魔30只。', exp:'44,210,160', jexp:'30,947,160'}
+   {name:'X世纪XX方体恶魔', desc:'击杀两种天使方体恶魔各30只，共60只。', exp:'50,190,280', jexp:'35,133,280', k:60},
+   {name:'瓦尔基里是什么', desc:'击杀神圣彩色皮影魔30只、神圣皮影魔30只。', exp:'44,210,160', jexp:'30,947,160', k:60}
   ]
  },
  {
@@ -4505,10 +4505,10 @@ const DAILY=[
   entryNpc:'伽铁',
   entryCoord:'140, 163',
   tasks:[
-   {name:'09层的魔物', desc:'在达纳托斯塔9层处理鸦魔首领、鸦魔男爵各20个就可以了，如果带来10个悲哀的碎片可获得额外奖励。', exp:'31,151,220', jexp:'21,805,854'},
-   {name:'10层的魔物', desc:'在达纳托斯塔10层处理恶灵邪恶箱、亡灵魔书、千年老妖各15个就可以了，如果带来10个绝望的碎片可获得额外奖励。', exp:'34,770,420', jexp:'24,339,294'},
-   {name:'11层的魔物', desc:'在达纳托斯塔11层处理体谅堕天使、幸福堕天使各15个就可以了。如果带来10个憎恨的碎片可获得额外奖励。', exp:'45,811,170', jexp:'32,067,819'},
-   {name:'12层的魔物', desc:'在达纳托斯12层处理达纳托斯的愤怒、达纳托斯的恐惧各10个就可以了。如果带来10个苦恼的碎片可获得额外奖励。', exp:'30,736,590', jexp:'21,515,613'}
+   {name:'09层的魔物', desc:'在达纳托斯塔9层处理鸦魔首领、鸦魔男爵各20个就可以了，如果带来10个悲哀的碎片可获得额外奖励。', exp:'31,151,220', jexp:'21,805,854', k:40},
+   {name:'10层的魔物', desc:'在达纳托斯塔10层处理恶灵邪恶箱、亡灵魔书、千年老妖各15个就可以了，如果带来10个绝望的碎片可获得额外奖励。', exp:'34,770,420', jexp:'24,339,294', k:45},
+   {name:'11层的魔物', desc:'在达纳托斯塔11层处理体谅堕天使、幸福堕天使各15个就可以了。如果带来10个憎恨的碎片可获得额外奖励。', exp:'45,811,170', jexp:'32,067,819', k:30},
+   {name:'12层的魔物', desc:'在达纳托斯12层处理达纳托斯的愤怒、达纳托斯的恐惧各10个就可以了。如果带来10个苦恼的碎片可获得额外奖励。', exp:'30,736,590', jexp:'21,515,613', k:20}
   ]
  },
  {
@@ -4526,10 +4526,10 @@ const DAILY=[
   entryNpc:'地下4层入口传送门',
   entryCoord:'91, 110',
   tasks:[
-   {name:'特殊颜色的贝勒斯', desc:'在深渊湖水地下洞穴4层击杀紫色贝勒斯20只。', exp:'15,823,920', jexp:'11,076,720'},
-   {name:'调查新种宝箱', desc:'在深渊湖水地下洞穴4层击杀珠宝邪恶箱10只。', exp:'7,979,360', jexp:'5,585,560'},
-   {name:'俄希托斯属性研究', desc:'在深渊湖水地下洞穴4层击杀黑色俄希托斯、银色俄希托斯各20只。', exp:'32,090,640', jexp:'22,463,360'},
-   {name:'违反常理的事情', desc:'在深渊湖水地下洞穴4层击杀骷髅贝勒斯、骷髅俄希托斯各30只。', exp:'48,548,160', jexp:'33,983,640'}
+   {name:'特殊颜色的贝勒斯', desc:'在深渊湖水地下洞穴4层击杀紫色贝勒斯20只。', exp:'15,823,920', jexp:'11,076,720', k:20},
+   {name:'调查新种宝箱', desc:'在深渊湖水地下洞穴4层击杀珠宝邪恶箱10只。', exp:'7,979,360', jexp:'5,585,560', k:10},
+   {name:'俄希托斯属性研究', desc:'在深渊湖水地下洞穴4层击杀黑色俄希托斯、银色俄希托斯各20只。', exp:'32,090,640', jexp:'22,463,360', k:40},
+   {name:'违反常理的事情', desc:'在深渊湖水地下洞穴4层击杀骷髅贝勒斯、骷髅俄希托斯各30只。', exp:'48,548,160', jexp:'33,983,640', k:60}
   ]
  },
  {
@@ -4544,8 +4544,8 @@ const DAILY=[
   loc:'iz_d05_i 138, 186',
   navi:'/navi iz_d05_i 138/186',
   tasks:[
-   {name:'深海异变鱼、深海剑鱼、深海大脚龙虾', desc:'深海异变鱼、深海剑鱼、深海大脚龙虾各击杀10个。', exp:'20,107,500', jexp:'14,075,250'},
-   {name:'深海赛杜拉、深海海神', desc:'深海赛杜拉和深海海神各击杀15个。', exp:'20,107,500', jexp:'14,075,250'}
+   {name:'深海异变鱼、深海剑鱼、深海大脚龙虾', desc:'深海异变鱼、深海剑鱼、深海大脚龙虾各击杀10个。', exp:'20,107,500', jexp:'14,075,250', k:30},
+   {name:'深海赛杜拉、深海海神', desc:'深海赛杜拉和深海海神各击杀15个。', exp:'20,107,500', jexp:'14,075,250', k:30}
   ]
  }
 ];
@@ -4554,6 +4554,11 @@ const DAILY=[
   if(!box) return;
   function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
   function expCell(v){ return v==null?'<span style="color:#b9bec6">待补充</span>':esc(v); }
+  function perKill(v,k){
+    if(v==null||!k) return '<span style="color:#b9bec6">待补充</span>';
+    const n=Number(String(v).replace(/,/g,''))/k;
+    return '≈ '+n.toLocaleString('en-US',{maximumFractionDigits:1});
+  }
   let h='';
   DAILY.forEach(function(d){
     h+='<div class="card" style="margin-bottom:16px">'
@@ -4567,15 +4572,17 @@ const DAILY=[
       +'<th style="width:52px;background:#f7fafd">#</th>'
       +'<th style="width:180px;background:#f7fafd">日常任务</th>'
       +'<th style="background:#f2f8f4">日常内容</th>'
-      +'<th style="width:110px;background:#f7fafd;text-align:center">Exp</th>'
-      +'<th style="width:110px;background:#f7fafd;text-align:center">Jexp</th>'
+      +'<th style="width:106px;background:#f7fafd;text-align:center">Exp</th>'
+      +'<th style="width:106px;background:#f7fafd;text-align:center">Jexp</th>'
+      +'<th style="width:142px;background:#f7fafd;text-align:center">每只均摊<br><span style="font-weight:400;color:#8a929c">Base / Job</span></th>'
       +'</tr></thead><tbody>';
     d.tasks.forEach(function(t,i){
       h+='<tr><td class="lv">'+(i+1)+'</td>'
         +'<td class="route" style="font-weight:600">'+esc(t.name)+'</td>'
         +'<td class="mob">'+esc(t.desc)+'</td>'
         +'<td class="rmk" style="text-align:center">'+expCell(t.exp)+'</td>'
-        +'<td class="rmk" style="text-align:center">'+expCell(t.jexp)+'</td></tr>';
+        +'<td class="rmk" style="text-align:center">'+expCell(t.jexp)+'</td>'
+        +'<td class="rmk" style="text-align:center;line-height:1.65">B '+perKill(t.exp,t.k)+'<br>J '+perKill(t.jexp,t.k)+'</td></tr>';
     });
     h+='</tbody></table></div></div>';
   });
