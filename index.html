@@ -1155,6 +1155,54 @@ table.mt tr.mapgrp td{background:#f4f6f9;padding:6px 10px;font-size:12px;color:#
 .qlink b:after{content:' ↗';font-size:11px;font-weight:400;color:#9aa1aa}
 .qlink span{display:block;font-size:12px;line-height:1.65;color:#7d848d}
 @media(max-width:680px){.qlink-grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}.qlink{padding:10px 12px}}
+
+/* 装备兑换材料测算 */
+.ex-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-end;margin:4px 0 12px}
+.ex-top b{font-size:18px;color:#111}
+.ex-top span{display:block;font-size:12px;color:#777;margin-top:3px}
+.ex-legend{font-size:12px;color:#2e7d32;background:#eef8ee;border:1px solid #cfe8cf;border-radius:999px;padding:5px 10px;white-space:nowrap}
+.ex-set-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.ex-set-tabs button{border:1px solid #d8d8d2;background:#fff;border-radius:10px;padding:8px 14px;cursor:pointer;font-size:13px;color:#333}
+.ex-set-tabs button.on{background:#2f3540;color:#fff;border-color:#2f3540}
+.ex-card{border:1px solid #e6e6df;border-radius:14px;background:#fff;padding:14px;margin:10px 0}
+.ex-card-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:10px}
+.ex-card-h b{font-size:14px}
+.ex-card-h span{font-size:12px;color:#777}
+.ex-quick{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.ex-quick button{border:1px solid #deded8;background:#fafaf7;border-radius:8px;padding:5px 9px;font-size:12px;cursor:pointer;color:#333}
+.ex-quick button:hover{border-color:#b8b8ae;background:#f3f3ec}
+.ex-chips{display:flex;flex-wrap:wrap;gap:7px}
+.ex-chip{display:inline-flex;align-items:center;gap:6px;border:1px solid #dcdcd5;border-radius:9px;padding:5px 8px;font-size:12px;background:#fff;cursor:pointer;user-select:none}
+.ex-chip.on{border-color:#445b7a;background:#f3f7fd;box-shadow:0 0 0 1px #445b7a inset}
+.ex-chip input{margin:0}
+.ex-chip em{font-style:normal;font-size:10px;color:#888;background:#f1f1ee;border-radius:4px;padding:1px 4px}
+.ex-chip.on em{color:#445b7a;background:#e2ecfb}
+.ex-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+.ex-field{display:flex;flex-direction:column;gap:4px}
+.ex-field label{font-size:11px;color:#777}
+.ex-field select{height:34px;border:1px solid #d6d6d0;border-radius:8px;padding:0 8px;background:#fff;font-size:13px;color:#222}
+.ex-field select:disabled{background:#f4f4f1;color:#999}
+.ex-note{font-size:12px;line-height:1.65;color:#777;margin-top:9px;border-left:3px solid #e2e2da;padding-left:9px}
+.ex-foot{font-size:11px;line-height:1.65;color:#888;margin:12px 4px 2px}
+.ex-sumgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.ex-sum{border:1px solid #e5e5dd;border-radius:10px;padding:10px 12px;background:#fafaf6}
+.ex-sum span{display:block;font-size:11px;color:#777}
+.ex-sum b{display:block;font-size:18px;margin-top:3px;color:#1d2a3a}
+.ex-mini{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12px;color:#555;margin-top:10px}
+.ex-mini span{background:#f4f4ef;border-radius:7px;padding:4px 7px}
+.ex-error{margin-top:10px;background:#fff3f1;border:1px solid #f0cbc4;color:#b23a2a;border-radius:9px;padding:9px 11px;font-size:13px}
+.ex-empty{margin-top:10px;font-size:13px;color:#888}
+.ex-h4{font-size:13px;margin:16px 0 8px;padding-top:12px;border-top:1px dashed #ddd}
+table.ex-tbl{width:100%;border-collapse:collapse}
+table.ex-tbl thead th{position:static !important;top:auto !important;z-index:auto}
+table.ex-tbl th,table.ex-tbl td{border:1px solid #e5e5dd;padding:7px 9px}
+.ex-tbl th{white-space:nowrap}
+.ex-tbl td.num{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+@media(max-width:640px){
+  .ex-top{flex-direction:column;align-items:flex-start}
+  .ex-legend{white-space:normal}
+  .ex-chips{gap:6px}
+}
 </style>
 </head>
 <body>
@@ -1806,6 +1854,7 @@ table.mt tr.mapgrp td{background:#f4f6f9;padding:6px 10px;font-size:12px;color:#
       <button type="button" data-gv="auto">EP17.2 · 全自动(印记)</button>
       <button type="button" data-gv="snow">EP19 · 雪花防具</button>
       <button type="button" data-gv="ice">EP20 · 冰晶防具</button>
+      <button type="button" data-gv="exchange">兑换 / 材料测算</button>
       <span class="gear-soon">EP16 / EP18 暂未整理</span>
     </div>
     <div id="gearBody"></div>
@@ -5559,6 +5608,396 @@ GEAR_DATA.general = {"intro":"本篇只讲跨装备通用的三条加工线：�
 /* 由 ro-kb/tools/sync_gear_data.py 从 ro-kb/equipment/ep20-gear-flow.json 生成，请勿手改 */
 GEAR_DATA.iceFlow = {"meta":{"id":"ep20-gear-flow","title":"EP20「不死者」冰晶防具与黯淡冰晶防具流程","episode":"EP20 不死者","version_date":"2026-12-21","status":"draft","note":"可信度标注：official=国服官方；wiki=MuhRO 英文资料站；local=本地攻略沉淀；infer=推断；unverified=待核实。译名以国服为准。"},"steps":[{"no":1,"title":"完成 EP20 主线/支线并清理每日，积累神圣猫咪胡须与冰封之城声望","npc":"呼噜噜（icecastle 27/126，主线起始）","map":"冰封之城 / 蛇巢 / 蛇神神殿 / 蛇神迷宫","coords":"icecastle 27/126","cost":"无 Zeny；前置 Base Lv215+ 且完成 EP19 主线「从地面寻找地底圣所」","rules":["主线/支线单段产出神圣猫咪胡须 10~20、冰封之城声望 40~90 不等","每日任务约 3 胡须/任务 + 5 声望/任务；外服 wiki 另记每 1000 声望额外 +2 胡须","记忆迷宫「不死者无力化」入口 jor_twig 114/147，Lv215+，需完成 EP20 主线"],"source":"official: EP20主线任务流程_文字版.md:36-127；wiki: quest_refs/ep20_wiki.txt:650-736"},{"no":2,"title":"在毕毕灵处用神圣猫咪胡须兑换冰晶防具本体（11 件可选）","npc":"毕毕灵（Pipiring）","map":"冰封之城内部 icas_in","coords":"官方公告 icas_in 170/65；wiki icas_in 165/64（冲突，待核实）","cost":"神圣猫咪胡须(1001217) ×100 / 件","rules":["兑换门槛：wiki 记载需至少 1000 冰封之城声望，否则 NPC 不对话；国服公告未写，待核实","可兑换部位：铠甲、外袍、斗篷、围巾、战靴、长靴、盾牌、坠子、项链、戒指、耳环","冰晶防具均为 Lv230、防具等级 2、1 卡槽、全职业"],"source":"official: ro_ep19/EP19官方文章采集.md:6941-6949；wiki: quest_refs/ep20_wiki.txt:1622-1636"},{"no":3,"title":"精炼：常规 2 级防具精炼；声望 2000+ 可换 +9 宝箱直达 +9（不含饰品）","npc":"城镇铁匠精炼师（常规）；毕毕灵（声望商店宝箱）","map":"各城镇铁匠铺 / icas_in","coords":"见通用规则 通用精炼规则","cost":"常规精炼材料见 通用精炼规则；+9 宝箱 102227 来自声望商店 2000+ 档位","rules":["防具等级 2：0~9 以太铝/浓缩以太铝；+10 起以太混沌金属系；失败后果按档位装备消失或精炼值下降（见 通用精炼规则）","冰晶防具精炼+9宝箱(102227)：使指定冰晶防具直接达到精炼 +9；适用铠甲/外袍/斗篷/围巾/战靴/长靴/盾牌，不含饰品","宝箱不可掉落/邮件/交易/拍卖，可入仓、可向 NPC 出售","冰晶防具 +0→+9 是否有专属材料或保底：待核实"],"source":"official: ro_ep19/api_冰晶防具_1.json 102227；wiki: quest_refs/ep20_wiki.txt:1635-1636；local: 通用精炼规则"},{"no":4,"title":"在毕毕灵处给冰晶防具做雪花妙力附魔（第 4/3/2 栏，不可重置）","npc":"毕毕灵（Pipiring）","map":"icas_in","coords":"同步骤 2","cost":"按词条档位：高档 60 平凡魔力雪花魔石+20 闪烁雪花魔石+10 耀眼雪花魔石+70 神圣猫咪胡须+3,000,000z；中档 10 平凡+50 胡须+2,000,000z；低档 30 平凡+30 胡须+1,000,000z","rules":["栏位顺序：wiki 记 3→2→1；国服专题页展示第 4/3/2 栏（冲突，待核实）","前置：无阶级要求、精炼 0 即可；不可重置（No Reset）","成功率：wiki 未标概率；EP19 同体系外服资料为 100% 成功、自选词条（外服参考，待核实）","中/低档配方中闪烁、耀眼雪花魔石是否递减：wiki 未完整列出，以游戏内 NPC 界面为准"],"source":"wiki: quest_refs/ep20_wiki.txt:1638-1705、1834-1842、1979-1984；official: ro_ep20/d05w_1.jpg~d05w_2.jpg、ro_ep20/d04_ocr.txt"},{"no":5,"title":"高阶线：记忆迷宫 MVP 掉落黯淡冰晶防具 → 强化装置 +9~+11 → 蛇神系附魔升级 Lv1→10","npc":"毕毕灵（强化装置购买/附魔）","map":"记忆迷宫「不死者无力化」jor_twig 114/147","coords":"jor_twig 114/147","cost":"强化装置 102228 每件：神圣猫咪胡须×40+被侵蚀的魔力结晶×10+中和魔力结晶×10+纯粹魔力结晶×10；附魔材料见 dim 段","rules":["黯淡冰晶防具本体由终极拉斯甘德(MD_EP20_BOSS_LASGAND, Lv215) 1.5%/只掉落；具体副本名待核实","强化装置仅用于 +9~+11 黯淡冰晶防具，每个精炼 +1","附魔三栏：固定祝福/庇佑/荣耀 + Atk/Matk Lv1→10 升级 + Def Lv1→10 升级；不可重置"],"source":"official: ro_ep19/api_黯淡冰晶_1.json 102228/450270 等；wiki: quest_refs/ep20_wiki.txt:3504-4039；local: ro_ep19/ep19_items_detail.json"}],"glacier_armors":{"series":"冰晶防具（Glacier Armor Set）","level":230,"armor_level":2,"slot_count":1,"job":"全职业","items":[{"id":450264,"name":"冰晶铠甲","pos":"盔甲","weight":240,"defense":168},{"id":450265,"name":"冰晶外袍","pos":"盔甲","weight":120,"defense":120},{"id":450266,"name":"冰晶斗篷","pos":"披肩","weight":160,"defense":112},{"id":450267,"name":"冰晶围巾","pos":"披肩","weight":80,"defense":80},{"id":450268,"name":"冰晶长靴","pos":"鞋子","weight":100,"defense":70},{"id":470196,"name":"冰晶战靴","pos":"鞋子","weight":200,"defense":98},{"id":460040,"name":"冰晶盾牌","pos":"盾牌","weight":350,"defense":220},{"id":490328,"name":"冰晶坠子","pos":"饰品(右)","weight":10,"defense":0},{"id":490330,"name":"冰晶项链","pos":"饰品(右)","weight":10,"defense":0},{"id":490327,"name":"冰晶戒指","pos":"饰品(左)","weight":10,"defense":0},{"id":490329,"name":"冰晶耳环","pos":"饰品(左)","weight":10,"defense":0}]},"refine":{"armor_level":2,"standard":{"material_rule":"2 级防具：0~9 以太铝/浓缩以太铝；+10~19 以太混沌金属/高密度以太混沌金属；失败按档位装备消失或精炼值下降","reference":"通用精炼规则","verified":false,"note":"冰晶防具专属精炼材料/保底规则本地未收录，待游戏内铁匠界面核实"},"plus9_cube":{"id":102227,"name":"冰晶防具精炼+9宝箱","source":"冰封之城声望商店 2000+ 档位兑换（wiki 记载）","effect":"指定冰晶防具直接达到精炼 +9","applicable":["冰晶铠甲","冰晶外袍","冰晶斗篷","冰晶围巾","冰晶战靴","冰晶长靴","冰晶盾牌"],"excluded":["冰晶坠子","冰晶项链","冰晶戒指","冰晶耳环"],"move_info":{"drop":false,"mail":false,"trade":false,"auction":false,"npcSell":true,"storage":true}},"dim_enhancer":{"id":102228,"name":"黯淡冰晶防具强化装置","npc":"毕毕灵（Pipiring）","refine_range":"+9 ~ +11","effect":"黯淡冰晶防具精炼值 +1","materials":[{"id":1001217,"name":"神圣猫咪胡须","count":40},{"id":1001031,"name":"被侵蚀的魔力结晶","count":10},{"id":1001032,"name":"中和魔力结晶","count":10},{"id":1001249,"name":"纯粹魔力结晶（译名推断待核实）","count":10}],"failure_rule":"装置说明未写失败惩罚；是否独立保底待核实"}},"enchant":{"npc":{"name":"毕毕灵","foreign_name":"Pipiring","coords":["icas_in 170/65","icas_in 165/64"],"coords_conflict":true},"slot_order_wiki":"3→2→1","slot_order_official":"第 4 / 第 3 / 第 2 栏","slot_order_conflict":true,"grade_requirement":"无","refine_requirement":0,"reset":false,"success_rate":"wiki 未标注；EP19 同体系外服资料 100% 成功、自选词条（待核实）","recipes":[{"tier":"高档（职业主技能：狂战士/神射手/大魔法师等）","materials":[{"id":1000812,"name":"平凡魔力雪花魔石","count":60},{"id":1000813,"name":"闪烁雪花魔石","count":20},{"id":1000814,"name":"耀眼雪花魔石","count":10},{"id":1001217,"name":"神圣猫咪胡须","count":70}],"zeny":3000000,"source":"wiki: ep20_wiki.txt:1693-1705"},{"tier":"中档（射手/魔力类示例）","materials":[{"id":1000812,"name":"平凡魔力雪花魔石","count":10},{"id":1001217,"name":"神圣猫咪胡须","count":50}],"zeny":2000000,"source":"wiki: ep20_wiki.txt:1834-1842"},{"tier":"低档（POW&STA 类示例）","materials":[{"id":1000812,"name":"平凡魔力雪花魔石","count":30},{"id":1001217,"name":"神圣猫咪胡须","count":30}],"zeny":1000000,"source":"wiki: ep20_wiki.txt:1979-1984"}],"pools":{"冰晶铠甲":{"4":["雪花妙力(POW&STA)","雪花妙力(SPL&WIS)","雪花妙力(CON&CRT)","雪花妙力(Delay)"],"3":["雪花妙力(RAN)","雪花妙力(WAR)","雪花妙力(MAG)","雪花妙力(洪荒之力)"],"2":["雪花妙力(神射手)","雪花妙力(狂战士)","雪花妙力(大魔法师)"]},"冰晶披肩":{"4":["雪花妙力(DEF)","雪花妙力(MDEF)"],"3":["雪花妙力(ASPD)","雪花妙力(Cast)","雪花妙力(GUI)"],"2":["雪花妙力(Above)","雪花妙力(魄力)"]},"冰晶鞋子":{"4":["雪花妙力(MHP)","雪花妙力(MSP)","雪花妙力(Fix)"],"3":["雪花妙力(物理力量)","雪花妙力(魔法力量)","雪花妙力(精力旺盛)"],"2":["雪花妙力(L_STR)","雪花妙力(L_INT)","雪花妙力(L_DEX)"]},"冰晶坠子&项链":{"4":["雪花妙力(STR)","雪花妙力(DEX)","雪花妙力(INT)","雪花妙力(速度)"],"3":["雪花妙力(名弓)","雪花妙力(致命)","雪花妙力(斗志)","雪花妙力(魔力)"],"2":["雪花妙力(物理威力)","雪花妙力(魔法威力)","雪花妙力(全部力量)"]},"冰晶戒指&耳环":{"4":["雪花妙力(AGI)","雪花妙力(VIT)","雪花妙力(LUK)","雪花妙力(速度)"],"3":["雪花妙力(名弓)","雪花妙力(致命)","雪花妙力(斗志)","雪花妙力(魔力)"],"2":["雪花妙力(物理威力)","雪花妙力(魔法威力)","雪花妙力(全部力量)"]},"冰晶盾牌":{"4":["雪花妙力(防御)","雪花妙力(攻击)"],"3":["雪花妙力(物理抵抗力)","雪花妙力(魔法抵抗力)"],"2":["雪花妙力(守护者)","雪花妙力(智能)"]}}},"dim":{"origin":"被有毒魔力侵蚀、失去光彩的冰晶防具；EP20「不死者」在冰晶防具之上追加的高阶防具，与 EP19 黯淡冰晶武器同属毒气魔力系。附魔以蛇神的温暖/毒气/神秘命名，呼应蛇神信徒主线。","level":230,"armor_level":2,"slot_count":1,"job":"全职业","items":[{"id":450270,"name":"黯淡冰晶铠甲","pos":"盔甲","weight":240,"defense":203,"grade":["D:ATK+5%,POW+5,CON+5","C:近/远距离物理伤害+10%","B:ATK再+1%","A:ATK再+2%"]},{"id":450271,"name":"黯淡冰晶外袍","pos":"盔甲","weight":120,"defense":145,"grade":["D:MATK+5%,SPL+5,CON+5","C:全属性魔法伤害+10%","B:MATK再+1%","A:MATK再+2%"]},{"id":480283,"name":"黯淡冰晶斗篷","pos":"披肩","weight":160,"defense":147,"grade":["D:ATK+3%,POW+5,CON+5","C:P.ATK+2,近/远距离物理伤害+5%","B:P.ATK再+1","A:ATK再+2%"]},{"id":480284,"name":"黯淡冰晶围巾","pos":"披肩","weight":80,"defense":105,"grade":["D:MATK+3%,SPL+5,CON+5","C:S.MATK+2,全属性魔法伤害+5%","B:S.MATK再+1","A:MATK再+2%"]},{"id":470197,"name":"黯淡冰晶战靴","pos":"鞋子","weight":200,"defense":126,"grade":["D:ATK+2%","C:固定咏唱-1秒","B:P.ATK+2,ATK再+1%","A:ATK再+2%"]},{"id":470198,"name":"黯淡冰晶长靴","pos":"鞋子","weight":100,"defense":90,"grade":["D:MATK+2%","C:固定咏唱-1秒","B:S.MATK+2,MATK再+1%","A:MATK再+2%"]}],"acquire":[{"type":"掉落","monster":"终极拉斯甘德","monster_db":"MD_EP20_BOSS_LASGAND","monster_level":215,"drop_rate_percent":1.5,"maps":[],"instance_note":"rodata 地图列表为空；对应记忆迷宫「不死者无力化」或终章副本，具体副本名待核实","source":"local: ro_ep19/ep19_items_detail.json；wiki: ep20_wiki.txt:3504"},{"type":"强化装置购买","npc":"毕毕灵（Pipiring）","item_id":102228,"item_name":"黯淡冰晶防具强化装置","refine_range":"+9 ~ +11","effect":"每件精炼 +1","materials":[{"id":1001217,"name":"神圣猫咪胡须","count":40},{"id":1001031,"name":"被侵蚀的魔力结晶","count":10},{"id":1001032,"name":"中和魔力结晶","count":10},{"id":1001249,"name":"纯粹魔力结晶（译名推断待核实）","count":10}]}],"enchant":{"npc":"毕毕灵（Pipiring）","slot_order_wiki":"3→2→1","reset":false,"slots":[{"wiki_slot":"Slot 1","official_slot":"第 2 栏","armor":{"name":"蛇神的祝福","id":312126},"garment":{"name":"蛇神的庇佑","id":312157},"footgear":{"name":"蛇神的荣耀","id":312188},"materials":[{"id":1001033,"name":"毒气咒术（译名推断待核实）","count":1},{"id":1001250,"name":"纯粹魔力萃取（译名推断待核实）","count":40},{"id":1001251,"name":"蛇神鳞片（译名推断待核实）","count":2}],"zeny":8000000},{"wiki_slot":"Slot 2","official_slot":"第 3 栏","line":"ATK / MATK 双线 Lv1→10，可 Enchant Upgrade","armor":"蛇神的温暖(ATK/MATK)","garment":"蛇神的毒气(ATK/MATK)","footgear":"蛇神的神秘(ATK/MATK)"},{"wiki_slot":"Slot 3","official_slot":"第 4 栏","line":"DEF 线 Lv1→10，可 Enchant Upgrade","armor":"蛇神的温暖(DEF)","garment":"蛇神的毒气(DEF)","footgear":"蛇神的神秘(DEF)"}],"upgrade_chain_armor_atk":[{"from":"Lv1","to":"Lv2","materials":[{"id":1001031,"count":45},{"id":1001032,"count":45},{"id":1001249,"count":45}],"zeny":2000000},{"from":"Lv2","to":"Lv3","materials":[{"id":1001031,"count":50},{"id":1001032,"count":50},{"id":1001034,"count":10},{"id":1001249,"count":50}],"zeny":2500000},{"from":"Lv3","to":"Lv4","materials":[{"id":1001034,"count":15},{"id":1001037,"count":10},{"id":1001249,"count":55}],"zeny":3000000},{"from":"Lv4","to":"Lv5","materials":[{"id":1001034,"count":20},{"id":1001037,"count":15},{"id":1001249,"count":60}],"zeny":3500000},{"from":"Lv5","to":"Lv6","materials":[{"id":1001034,"count":25},{"id":1001037,"count":20},{"id":1001250,"count":4}],"zeny":4000000},{"from":"Lv6","to":"Lv7","materials":[{"id":1001034,"count":10,"note":"闪耀雪花魔石萃取液, ID 待核实"},{"id":1001037,"count":25},{"id":1001250,"count":9}],"zeny":4500000},{"from":"Lv7","to":"Lv8","materials":[{"id":1001034,"count":15,"note":"闪耀雪花魔石萃取液"},{"id":1001037,"count":10,"note":"光辉雪花魔石萃取液, ID 待核实"},{"id":1001250,"count":15}],"zeny":5000000},{"from":"Lv8","to":"Lv9","materials":[{"id":1001034,"count":20,"note":"闪耀雪花魔石萃取液"},{"id":1001037,"count":15,"note":"光辉雪花魔石萃取液"},{"id":1001250,"count":22},{"id":1001251,"count":1}],"zeny":5500000},{"from":"Lv9","to":"Lv10","materials":[{"id":1001034,"count":25,"note":"闪耀雪花魔石萃取液"},{"id":1001037,"count":20,"note":"光辉雪花魔石萃取液"},{"id":1001250,"count":30},{"id":1001251,"count":2}],"zeny":6000000}],"upgrade_note":"MATK 线、DEF 线及披肩/鞋子同构，材料档位一致；wiki: ep20_wiki.txt:3659-4039、4298-4536、4860-4900 区间"},"set_bonus":{"physical_3pc":"铠甲+斗篷+战靴：近/远距离物理伤害+5%，变动咏唱-5%，技能后延迟-5%，ATK 增加精炼总和的 2 倍","magic_3pc":"外袍+围巾+长靴：全属性魔法伤害+5%，变动咏唱-5%，技能后延迟-5%，MATK 增加精炼值总和的 2 倍","with_dim_weapon":{"refine_bonus":"武器精炼每+3，ATK（魔法线 MATK）+10","grade_bonus_physical":"C: P.ATK+6,POW+5,CON+5；B: P.ATK+5,POW+5,CON再+5；A: P.ATK+4,POW+5,CON再+5","grade_bonus_magic":"C: S.MATK+6,SPL+5,CON+5；B: S.MATK+5,SPL+5,CON再+5；A: S.MATK+4,SPL+5,CON再+5","weapon_type_damage":"双手剑/双手矛/双手杖/双手斧/拳刃/弓/风魔飞镖/枪系列：对全属性敌人物理伤害+20%（魔法线为魔法伤害+20%）"},"enchant_set":"祝福/庇佑/荣耀与同系 ATK/MATK/DEF Lv10 搭配：体型/属性/种族（玩家除外）物理或魔法伤害+10%，近/远距离物理+15% 或全属性魔法+15%；庇佑+荣耀在位时 P.ATK+10、S.MATK+10"},"dim_weapon_reference":{"note":"黯淡冰晶武器属 EP19 线，备查","count":26,"level":230,"weapon_level":5,"slot_count":1,"drop_maps":["蛇神的吐息1/2层","废弃坑洞1/2层","蛇神的根部1/2楼","深邃根部洞穴"],"drop_rate_approx":"约 0.1%/只","enhancer":{"id":101637,"name":"黯淡冰晶强化装置","refine_range":"+9~+11","materials":[{"id":"花叶","name":"雪花的花叶","count":40},{"id":1001031,"count":10},{"id":1001032,"count":10}]}}},"material_ids":[{"id":1001217,"name":"神圣猫咪胡须","use":"冰晶防具兑换 + 冰晶附魔 + 黯淡防具强化装置"},{"id":1000812,"name":"平凡魔力雪花魔石","use":"冰晶附魔素材"},{"id":1000813,"name":"闪烁雪花魔石","use":"冰晶附魔素材"},{"id":1000814,"name":"耀眼雪花魔石","use":"冰晶附魔素材"},{"id":1001031,"name":"被侵蚀的魔力结晶","use":"黯淡防具强化/附魔升级"},{"id":1001032,"name":"中和魔力结晶","use":"黯淡防具强化/附魔升级"},{"id":1001249,"name":"纯粹魔力结晶（译名待核实）","use":"黯淡防具强化/附魔升级"},{"id":1001033,"name":"毒气咒术（译名待核实）","use":"黯淡防具第2栏固定附魔"},{"id":1001250,"name":"纯粹魔力萃取（译名待核实）","use":"黯淡防具附魔/升级"},{"id":1001251,"name":"蛇神鳞片（译名待核实）","use":"黯淡防具附魔升级 Lv8 起"},{"id":1001034,"name":"雪花魔石萃取液","use":"黯淡防具附魔升级"},{"id":1001037,"name":"冰晶萃取液","use":"黯淡防具附魔升级"}],"sources":[{"type":"official","url":"https://ro.zhaouc.com/event/ep20/index.html","ref":"EP20 官方专题页：任务/记忆迷宫/全新道具（防具/卡片/附魔/附魔内容）"},{"type":"official","url":"https://ro.zhaouc.com/event/ep20/index01.html","ref":"EP20 第二专题页：霸肋门德生物圈深层1楼"},{"type":"official","url":"https://mp.weixin.qq.com/s/_8d7rDr99U8v2AvOq1SSjQ","ref":"10月13日维护公告（EP20 上线）；本地摘录 ro_ep19/EP19官方文章采集.md:6914-6995"},{"type":"official_local","ref":"ro_ep19/ep19_items_detail.json（冰晶/黯淡冰晶防具属性与 MVP 掉落表）"},{"type":"official_local","ref":"ro_ep19/api_冰晶防具_1.json（102227 宝箱描述）"},{"type":"official_local","ref":"ro_ep19/api_黯淡冰晶_1.json（6 件黯淡防具 + 26 把黯淡武器 + 101637/102228 描述）"},{"type":"official_local","ref":"ro_ep20/01-d_02_1.jpg~01-d_02_8.jpg（冰晶/黯淡防具描述与阶级追加 OCR）"},{"type":"official_local","ref":"ro_ep20/d05w_1.jpg~d05w_3.jpg（各部位附魔池 OCR）"},{"type":"official_local","ref":"ro_ep20/d04_ocr.txt（雪花妙力/蛇神系附魔数值表）"},{"type":"wiki","ref":"quest_refs/ep20_wiki.txt:1622-1636（NPC/声望商店）;1638-3300（冰晶防具附魔）;3504-4900（黯淡冰晶防具）;650-736（日常/副本）"},{"type":"local","ref":"EP20主线任务流程_文字版.md:125-127（日常/记忆迷宫/胡须声望）"},{"type":"local","ref":"梦幻法师装备配置笔记.md:263-301（EP19 兑换/附魔/魔石加工 NPC 对照）"},{"type":"local","ref":"通用精炼规则（2 级防具精炼通用规则）"}],"gaps":["毕毕灵坐标 170/65 与 165/64 冲突，待游戏内核实","冰晶防具兑换/附魔的 1000 声望门槛（wiki 记载，国服公告未写）","冰晶防具 +0→+9 常规精炼材料与保底规则","中/低档附魔配方中闪烁、耀眼雪花魔石递减数量；附魔成功率与自选/随机规则","1001249/1001033/1001250/1001251 国服正式译名；闪耀/光辉雪花魔石萃取液道具 ID","黯淡冰晶防具掉落的具体副本名/地图；强化装置失败规则；第2栏固定附魔可否覆盖；是否存在二次升阶形态"]};
 
+/* ===== 装备兑换 / 精炼 / 升阶材料期望测算 ===== */
+const GEAR_EXCHANGE = (function(){
+  const GRADES = ['D','C','B','A'];
+  const G = {
+    D: {p:{9:.10,10:.20,11:.70}, gem:'blue',  gemN:1, zeny:100000, star:1, label:'D', gemName:'以太天蓝宝石'},
+    C: {p:{10:.20,11:.60},       gem:'yellow',gemN:1, zeny:125000, star:3, label:'C', gemName:'以太黄宝石'},
+    B: {p:{11:.50},              gem:'purple',gemN:1, zeny:200000, star:5, label:'B', gemName:'以太紫宝石'},
+    A: {p:{11:.40},              gem:'amber', gemN:2, zeny:500000, star:7, label:'A', gemName:'以太琥珀'}
+  };
+  const MAT = {
+    whisker:{n:'神圣猫咪胡须', id:1001217},
+    enc:{n:'被侵蚀的魔力结晶', id:1001031},
+    neutral:{n:'中和魔力结晶', id:1001032},
+    pure:{n:'纯粹魔力结晶', id:1001249},
+    alu:{n:'浓缩以太铝', id:1000333},
+    device:{n:'黯淡冰晶防具强化装置', id:102228},
+    blue:{n:'以太天蓝宝石', id:1000325},
+    yellow:{n:'以太黄宝石', id:1000326},
+    purple:{n:'以太紫宝石', id:1000327},
+    amber:{n:'以太琥珀', id:1000328},
+    star:{n:'以太星尘'},
+    bless:{n:'庇佑以太星尘'},
+    blacksmith:{n:'铁匠的祝福'},
+    iceBox:{n:'冰晶防具精炼+9宝箱', id:102227},
+    snowBox:{n:'雪花防具 +9 宝箱'},
+    leaf:{n:'雪花的花叶'},
+    dimBody:{n:'黯淡冰晶防具本体'},
+    baseBlue:{n:'天蓝宝石'},
+    baseYellow:{n:'黄宝石'},
+    basePurple:{n:'紫宝石'},
+    baseAmber:{n:'琥珀'},
+    etherStone:{n:'以太魔石'}
+  };
+  const RATES_PAID = [1,1,1,1,.70,.60,.60,.40,.40]; // 浓缩以太铝：0→9，失败 -1
+  const state = {
+    set:'dim',
+    picks:{dim:['450271','480284','470198'], ice:['450265','450267','450268'], snow:['450207','480160','470116']},
+    refine:11,
+    grade:'A',
+    mode:'5x',
+    star:0,
+    box:true
+  };
+
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  function num(v,digits){
+    if(!isFinite(v)) return '—';
+    if(Math.abs(v-Math.round(v))<1e-6) return Math.round(v).toLocaleString('zh-CN');
+    return v.toLocaleString('zh-CN',{minimumFractionDigits:digits==null?2:digits,maximumFractionDigits:digits==null?2:digits});
+  }
+  function fmt(v){ return num(v,2); }
+  function ceilNum(v){ return Math.ceil(v-1e-9).toLocaleString('zh-CN'); }
+
+  const eCache={};
+  function expPaidTo(target){
+    if(target<=0) return 0;
+    target=Math.min(9,target);
+    if(eCache[target]!=null) return eCache[target];
+    let E=new Array(target+1).fill(0);
+    for(let iter=0;iter<20000;iter++){
+      let N=E.slice(), max=0;
+      for(let i=0;i<target;i++){
+        const p=RATES_PAID[i];
+        const prv=Math.max(0,i-1);
+        N[i]=1+p*E[i+1]+(1-p)*E[prv];
+        max=Math.max(max,Math.abs(N[i]-E[i]));
+      }
+      E=N;
+      if(max<1e-11) break;
+    }
+    eCache[target]=E[0];
+    return E[0];
+  }
+  const E9=expPaidTo(9);
+  function dimRefineCycles(grade, refine, mode, pList){
+    // 返回每件期望精炼轮数（每轮都把精炼从0补到目标精炼）
+    const steps=grade==='none'?0:GRADES.indexOf(grade)+1;
+    if(!steps) return refine>0?1:0;
+    if(mode==='5x') return 1+steps; // 初始1轮 + 每次升阶成功后补回终点精炼
+    const P=pList.reduce((a,b)=>a*b,1);
+    const runs=1/P;
+    let sum=1, prod=1;
+    pList.forEach(function(p){ prod*=p; sum+=prod; });
+    return runs*sum;
+  }
+  function itemIdMap(){
+    const map={};
+    const flow=GEAR_DATA.iceFlow||{};
+    ((flow.glacier_armors||{}).items||[]).forEach(function(it){ map[it.name]=it.id; });
+    ((flow.dim||{}).items||[]).forEach(function(it){ map[it.name]=it.id; });
+    return map;
+  }
+  function itemsFor(set){
+    const ids=itemIdMap();
+    if(set==='dim'){
+      const out=[];
+      (GEAR_DATA.ice.dimPairs||[]).forEach(function(pair){
+        [pair.m,pair.p].forEach(function(it){
+          out.push({id:String(ids[it.name]||it.id||''), name:it.name, group:/外袍|围巾|长靴/.test(it.name)?'魔法':'物理'});
+        });
+      });
+      return out;
+    }
+    if(set==='ice'){
+      const out=[];
+      (GEAR_DATA.ice.pairs||[]).forEach(function(pair){
+        [pair.m,pair.p].forEach(function(it){
+          out.push({id:String(ids[it.name]||it.id||''), name:it.name, group:/外袍|围巾|长靴|项链|耳环/.test(it.name)?'魔法':'物理'});
+        });
+      });
+      const sh=GEAR_DATA.ice.shield;
+      if(sh) out.push({id:String(ids[sh.name]||sh.id||''), name:sh.name, group:'通用'});
+      return out;
+    }
+    return (GEAR_DATA.snow.items||[]).map(function(it){
+      return {id:String(it.id), name:it.name, group:/外袍|围巾|长靴|项链|耳环/.test(it.name)?'魔法':'物理'};
+    });
+  }
+  function selectedItems(){
+    const items=itemsFor(state.set);
+    const pick=state.picks[state.set]||[];
+    return items.filter(function(it){ return pick.indexOf(it.id)>=0; });
+  }
+  function gradePList(grade, refine, star){
+    if(grade==='none') return [];
+    const idx=GRADES.indexOf(grade);
+    const list=[];
+    for(let i=0;i<=idx;i++){
+      const meta=G[GRADES[i]];
+      const base=meta.p[refine];
+      if(base==null) return null;
+      list.push(Math.min(1,base+(star||0)/100));
+    }
+    return list;
+  }
+  function compute(){
+    const items=selectedItems(), n=items.length;
+    const res={n:n, set:state.set, refine:state.refine, grade:state.grade, mode:state.mode, star:state.star,
+      mats:{}, total:0, cycles:n?0:0, devices:0, gradeAttempts:[], error:'', bodyNote:'', exchange:null};
+    function add(k,v){ if(v) res.mats[k]=(res.mats[k]||0)+v; }
+    if(!n) return res;
+    if(state.set==='dim'){
+      const pList=gradePList(state.grade,state.refine,state.star);
+      if(state.grade!=='none' && !pList){ res.error='这个阶级至少需要更高的精炼值（D +9 / C +10 / B、A +11）。'; return res; }
+      const steps=state.grade==='none'?0:GRADES.indexOf(state.grade)+1;
+      let cyclesPer, attempts, mult, bodyPer;
+      if(state.mode==='5x'){
+        cyclesPer=dimRefineCycles(state.grade,state.refine,'5x',pList);
+        attempts=pList.map(function(p){return 1/p;});
+        mult=5; bodyPer=1;
+      } else {
+        if(!steps){ bodyPer=1; cyclesPer=state.refine>0?1:0; attempts=[]; mult=1; }
+        else {
+          const P=pList.reduce((a,b)=>a*b,1), runs=1/P;
+          bodyPer=runs;
+          cyclesPer=dimRefineCycles(state.grade,state.refine,'1x',pList);
+          attempts=[]; let reach=1;
+          for(let i=0;i<pList.length;i++){ attempts.push(runs*reach); reach*=pList[i]; }
+          mult=1;
+        }
+      }
+      const cycles=n*cyclesPer;
+      const devices=cycles*Math.max(0,state.refine-9);
+      res.cycles=cycles; res.devices=devices; res.bodyPer=bodyPer;
+      add('dimBody', n*bodyPer);
+      add('alu', cycles*E9);
+      add('device', devices);
+      add('whisker', devices*40);
+      add('enc', devices*10);
+      add('neutral', devices*10);
+      add('pure', devices*10);
+      let zeny=0;
+      for(let i=0;i<steps;i++){
+        const meta=G[GRADES[i]];
+        const att=attempts[i]*n;
+        const a=attempts[i]*mult*n;
+        res.gradeAttempts.push({grade:GRADES[i], p:pList[i], attempts:att, mats:a});
+        add(meta.gem, a*meta.gemN);
+        zeny += a*meta.zeny;
+        if(state.star>0) add('bless', att*state.star*meta.star);
+      }
+      res.zeny=zeny;
+    } else if(state.set==='ice'){
+      add('whisker', n*100);
+      if(state.refine===9){
+        if(state.box) add('iceBox', n);
+        else add('alu', n*E9);
+      }
+      res.cycles=state.refine===9 ? n : 0;
+    } else if(state.set==='snow'){
+      add('leaf', n*100);
+      if(state.refine===9){
+        add('leaf', n*200);
+        add('snowBox', n);
+      }
+      res.cycles=state.refine===9 ? n : 0;
+    }
+    // 升阶宝石的 NPC 兑换链
+    const m=res.mats;
+    if(m.blue||m.yellow||m.purple||m.amber||m.bless){
+      const blue=m.blue||0, yellow=m.yellow||0, purple=m.purple||0, amber=m.amber||0, bless=m.bless||0;
+      const starDust=blue*15+yellow*30+purple*50+amber*75+bless*5;
+      const etherStone=blue*3+yellow*6+purple*10+amber*15;
+      const exZeny=blue*400000+yellow*800000+purple*1300000+amber*2000000+bless*100000;
+      res.exchange={starDust:starDust, etherStone:etherStone, baseBlue:blue, baseYellow:yellow, basePurple:purple, baseAmber:amber,
+        blacksmith:bless, zeny:(res.zeny||0)+exZeny};
+    }
+    return res;
+  }
+
+  function setItems(){
+    const items=itemsFor(state.set), picked=state.picks[state.set]||[];
+    return items.map(function(it){
+      const on=picked.indexOf(it.id)>=0;
+      return '<label class="ex-chip'+(on?' on':'')+'"><input type="checkbox" data-ex-item="'+esc(it.id)+'"'+(on?' checked':'')+'>'+
+        '<span>'+esc(it.name)+'</span><em>'+esc(it.group)+'</em></label>';
+    }).join('');
+  }
+  function countOfSelected(){ return selectedItems().length; }
+  function summaryHtml(r){
+    if(r.error) return '<div class="ex-error">'+esc(r.error)+'</div>';
+    if(!r.n) return '<div class="ex-empty">先勾选至少一件装备。</div>';
+    let h='<div class="ex-sumgrid">';
+    h+='<div class="ex-sum"><span>装备件数</span><b>'+r.n+'</b></div>';
+    if(r.set==='dim'){
+      h+='<div class="ex-sum"><span>终点</span><b>+'+r.refine+' / '+(r.grade==='none'?'无阶':r.grade+'阶')+'</b></div>';
+      h+='<div class="ex-sum"><span>期望精炼轮数</span><b>'+fmt(r.cycles)+'</b></div>';
+      h+='<div class="ex-sum"><span>强化装置</span><b>'+fmt(r.devices)+'</b></div>';
+      h+='<div class="ex-sum"><span>期望本体</span><b>'+fmt(r.mats.dimBody||0)+' 件</b></div>';
+    } else {
+      h+='<div class="ex-sum"><span>终点</span><b>+'+r.refine+'</b></div>';
+      h+='<div class="ex-sum"><span>精炼方式</span><b>'+(r.set==='ice'?(r.refine===9?(state.box?'+9 宝箱':'浓缩以太铝'):'仅本体'):(r.refine===9?'+9 箱':'仅本体'))+'</b></div>';
+    }
+    h+='</div>';
+    if(r.set==='dim'){
+      h+='<div class="ex-mini">';
+      r.gradeAttempts.forEach(function(a){
+        h+='<span>'+a.grade+'：成功率 '+Math.round(a.p*100)+'%，期望 '+fmt(a.attempts)+' 次（'+state.mode+'材料）</span>';
+      });
+      h+='</div>';
+    }
+    return h;
+  }
+  function matTableHtml(r){
+    const keys=Object.keys(r.mats);
+    if(!keys.length) return '';
+    const order=['dimBody','whisker','leaf','iceBox','snowBox','alu','device','enc','neutral','pure','blue','yellow','purple','amber','bless','star'];
+    keys.sort(function(a,b){
+      const ia=order.indexOf(a), ib=order.indexOf(b);
+      return (ia<0?99:ia)-(ib<0?99:ib);
+    });
+    let h='<div class="tblwrap"><table class="ex-tbl"><thead><tr><th>材料 / 道具</th><th>ID</th><th>期望需求</th><th>建议准备</th></tr></thead><tbody>';
+    keys.forEach(function(k){
+      const meta=MAT[k]||{n:k};
+      const v=r.mats[k];
+      h+='<tr><td><b>'+esc(meta.n)+'</b></td><td>'+(meta.id?esc(meta.id):'—')+'</td><td class="num">'+fmt(v)+'</td><td class="num">'+ceilNum(v)+'</td></tr>';
+    });
+    if(r.zeny){
+      h+='<tr><td><b>Zeny（升阶手续费）</b></td><td>—</td><td class="num">'+num(r.zeny)+'</td><td class="num">'+ceilNum(r.zeny)+'</td></tr>';
+    }
+    h+='</tbody></table></div>';
+    if(r.set==='dim' && r.mats.dimBody && r.mats.dimBody>r.n+0.001){
+      h+='<div class="ex-note">1 倍材料失败会毁装，本体期望按重做整件计算；5 倍材料失败不毁装，本体按 1 件/件计。</div>';
+    }
+    return h;
+  }
+  function exchangeHtml(r){
+    const ex=r.exchange; if(!ex) return '';
+    let h='<h4 class="ex-h4">升阶宝石若全部走 NPC 兑换链</h4>';
+    h+='<div class="tblwrap"><table class="ex-tbl"><thead><tr><th>兑换材料</th><th>期望需求</th><th>建议准备</th></tr></thead><tbody>';
+    [['以太星尘',ex.starDust],['以太魔石',ex.etherStone],['天蓝宝石',ex.baseBlue],['黄宝石',ex.baseYellow],['紫宝石',ex.basePurple],['琥珀',ex.baseAmber],['铁匠的祝福',ex.blacksmith],['Zeny（含兑换手续费）',ex.zeny]].forEach(function(row){
+      if(!row[1]) return;
+      h+='<tr><td>'+esc(row[0])+'</td><td class="num">'+fmt(row[1])+'</td><td class="num">'+ceilNum(row[1])+'</td></tr>';
+    });
+    h+='</tbody></table></div>';
+    h+='<div class="ex-note">兑换链：5星尘→1以太魔石；3/6/10/15以太魔石→天蓝/黄/紫/琥珀；庇佑以太星尘＝5星尘+1铁匠的祝福+10W。以上包含基础宝石本体，不包含直接购买升阶宝石时可能更便宜的情况。</div>';
+    return h;
+  }
+
+  function html(){
+    const items=itemsFor(state.set);
+    const n=countOfSelected();
+    const refineOpts=state.set==='dim'?[9,10,11]:[0,9];
+    const gradeOpts=state.set==='dim'?['none','D','C','B','A']:['none'];
+    let h='';
+    h+='<div class="ex-top"><div><b>装备兑换 / 强化材料测算</b><span>选装备 → 选精炼和阶级 → 按期望算材料</span></div><div class="ex-legend">默认 5 倍升阶材料：失败不毁装</div></div>';
+    h+='<div class="ex-set-tabs">'+
+      '<button type="button" data-ex-set="dim"'+(state.set==='dim'?' class="on"':'')+'>黯淡冰晶防具</button>'+
+      '<button type="button" data-ex-set="ice"'+(state.set==='ice'?' class="on"':'')+'>冰晶防具</button>'+
+      '<button type="button" data-ex-set="snow"'+(state.set==='snow'?' class="on"':'')+'>雪花防具</button>'+
+      '</div>';
+    h+='<div class="ex-card"><div class="ex-card-h"><b>1. 选择装备</b><span>已选 '+n+' / '+items.length+' 件</span></div>';
+    h+='<div class="ex-quick">'+
+      '<button type="button" data-ex-quick="magic">魔法三件套</button>'+
+      '<button type="button" data-ex-quick="phys">物理三件套</button>'+
+      '<button type="button" data-ex-quick="all">全选</button>'+
+      '<button type="button" data-ex-quick="none">清空</button>'+
+      '</div>';
+    h+='<div class="ex-chips" id="exItems">'+setItems()+'</div></div>';
+    h+='<div class="ex-card"><div class="ex-card-h"><b>2. 目标</b><span>'+(state.set==='dim'?'精炼 + 阶级':'仅本体兑换 / 精炼 +9')+'</span></div>';
+    h+='<div class="ex-controls">';
+    h+='<div class="ex-field"><label>目标精炼</label><select data-ex-refine>'+refineOpts.map(function(v){return '<option value="'+v+'"'+(state.refine===v?' selected':'')+'>+'+v+'</option>';}).join('')+'</select></div>';
+    h+='<div class="ex-field"><label>目标阶级</label><select data-ex-grade'+(state.set==='dim'?'':' disabled')+'>'+gradeOpts.map(function(v){return '<option value="'+v+'"'+(state.grade===v?' selected':'')+'>'+(v==='none'?'无阶':v+' 阶')+'</option>';}).join('')+'</select></div>';
+    if(state.set==='dim'){
+      h+='<div class="ex-field"><label>升阶材料</label><select data-ex-mode><option value="5x"'+(state.mode==='5x'?' selected':'')+'>5 倍（失败不毁装）</option><option value="1x"'+(state.mode==='1x'?' selected':'')+'>1 倍（失败毁装）</option></select></div>';
+      h+='<div class="ex-field"><label>追加庇佑</label><select data-ex-star>'+[0,1,2,3,4,5,6,7,8,9,10].map(function(v){return '<option value="'+v+'"'+(state.star===v?' selected':'')+'>+'+v+'%</option>';}).join('')+'</select></div>';
+    }
+    if(state.set==='ice'){
+      h+='<div class="ex-field"><label>精炼 +9</label><select data-ex-box><option value="1"'+(state.box?' selected':'')+'>用 +9 宝箱（声望 2000）</option><option value="0"'+(!state.box?' selected':'')+'>用浓缩以太铝精炼</option></select></div>';
+    }
+    h+='</div>';
+    if(state.set==='dim'){
+      h+='<div class="ex-note">精炼 0→9 按浓缩以太铝（失败 -1）期望；+9→+11 用黯淡冰晶防具强化装置，每 +1 消耗 1 个。升阶成功会清空精炼，终点会重新补回 +'+state.refine+'。</div>';
+    } else if(state.set==='ice'){
+      h+='<div class="ex-note">冰晶防具本体 100 胡须/件；+9 箱按 2000 声望档位 1 个/件计。该页不展开冰晶防具的高精炼/升阶（+10 以上材料风险另计）。</div>';
+    } else {
+      h+='<div class="ex-note">雪花防具本体 100 花叶/件；+9 箱另耗 200 花叶/件（共 300 花叶/件）。</div>';
+    }
+    h+='</div>';
+    const r=compute();
+    h+='<div class="ex-card ex-result"><div class="ex-card-h"><b>3. 期望结果</b><span>向上取整为采购建议</span></div>';
+    h+=summaryHtml(r);
+    if(r.error) { h+='</div>'; return h; }
+    h+=matTableHtml(r);
+    h+=exchangeHtml(r);
+    h+='</div>';
+    h+='<div class="ex-foot">口径：升阶成功时精炼归 0；5 倍材料失败不毁装；1 倍材料失败毁装并按整件重做；未计入黯淡防具本体掉落成本、白板、卡片、附魔、声望时间成本。</div>';
+    return h;
+  }
+
+  function bind(root){
+    root.querySelectorAll('[data-ex-set]').forEach(function(b){
+      b.onclick=function(){
+        state.set=b.dataset.exSet;
+        state.refine=state.set==='dim'?11:9;
+        state.grade=state.set==='dim'?'A':'none';
+        if(state.set==='ice') state.box=true;
+        render();
+      };
+    });
+    root.querySelectorAll('[data-ex-item]').forEach(function(cb){
+      cb.onchange=function(){
+        const id=cb.dataset.exItem, arr=state.picks[state.set]||[];
+        const i=arr.indexOf(id);
+        if(cb.checked){ if(i<0) arr.push(id); } else if(i>=0) arr.splice(i,1);
+        state.picks[state.set]=arr; render();
+      };
+    });
+    root.querySelectorAll('[data-ex-quick]').forEach(function(b){
+      b.onclick=function(){
+        const q=b.dataset.exQuick, items=itemsFor(state.set);
+        let arr=[];
+        if(q==='all') arr=items.map(function(it){return it.id;});
+        else if(q==='none') arr=[];
+        else {
+          const g=q==='magic'?'魔法':'物理';
+          arr=items.filter(function(it){return it.group===g;}).map(function(it){return it.id;});
+          if(q==='magic' && state.set==='dim') arr=arr.slice(0,3);
+          if(q==='phys' && state.set==='dim') arr=arr.slice(0,3);
+        }
+        state.picks[state.set]=arr; render();
+      };
+    });
+    const ref=root.querySelector('[data-ex-refine]');
+    if(ref) ref.onchange=function(){ state.refine=parseInt(ref.value,10); 
+      if(state.set==='dim' && state.grade!=='none'){
+        const idx=GRADES.indexOf(state.grade);
+        const min=[9,10,11,11][idx];
+        if(state.refine<min) state.grade='none';
+      }
+      render();
+    };
+    const gr=root.querySelector('[data-ex-grade]');
+    if(gr) gr.onchange=function(){ state.grade=gr.value; render(); };
+    const md=root.querySelector('[data-ex-mode]');
+    if(md) md.onchange=function(){ state.mode=md.value; render(); };
+    const st=root.querySelector('[data-ex-star]');
+    if(st) st.onchange=function(){ state.star=parseInt(st.value,10); render(); };
+    const bx=root.querySelector('[data-ex-box]');
+    if(bx) bx.onchange=function(){ state.box=bx.value==='1'; render(); };
+  }
+  function render(){
+    const body=document.getElementById('gearBody');
+    if(!body) return;
+    body.innerHTML=html();
+    bind(body);
+  }
+  return {html:html, bind:bind};
+})();
+
 /* ===== 装备：按版本查看属性与孔位附魔 ===== */
 (function(){
   const body=document.getElementById('gearBody');
@@ -5860,6 +6299,11 @@ GEAR_DATA.iceFlow = {"meta":{"id":"ep20-gear-flow","title":"EP20「不死者」�
 
   function draw(){
     tabs.forEach(function(b){ b.classList.toggle('on', b.dataset.gv===cur); });
+    if(cur==='exchange'){
+      body.innerHTML = GEAR_EXCHANGE.html();
+      GEAR_EXCHANGE.bind(body);
+      return;
+    }
     body.innerHTML = cur==='general' ? generalHtml() : (cur==='snow' ? snowHtml() : (cur==='ice' ? iceHtml() : autoHtml()));
   }
   tabs.forEach(function(b){ b.addEventListener('click', function(){ cur=b.dataset.gv; draw(); }); });
