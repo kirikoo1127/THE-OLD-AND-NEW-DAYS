@@ -1198,6 +1198,9 @@ table.ex-tbl thead th{position:static !important;top:auto !important;z-index:aut
 table.ex-tbl th,table.ex-tbl td{border:1px solid #e5e5dd;padding:7px 9px}
 .ex-tbl th{white-space:nowrap}
 .ex-tbl td.num{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.ex-total{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:10px 0 0;padding:12px 14px;border-radius:10px;background:#f2f8ff;border:1px solid #cfe3fb}
+.ex-total span{font-size:13px;color:#31506f}
+.ex-total b{font-size:22px;color:#0b5fa5;font-variant-numeric:tabular-nums}
 @media(max-width:640px){
   .ex-top{flex-direction:column;align-items:flex-start}
   .ex-legend{white-space:normal}
@@ -5623,6 +5626,7 @@ const GEAR_EXCHANGE = (function(){
     neutral:{n:'中和魔力结晶', id:1001032},
     pure:{n:'纯粹魔力结晶', id:1001249},
     alu:{n:'浓缩以太铝', id:1000333},
+    hiAlu:{n:'高浓缩以太铝', id:1000334},
     device:{n:'黯淡冰晶防具强化装置', id:102228},
     blue:{n:'以太天蓝宝石', id:1000325},
     yellow:{n:'以太黄宝石', id:1000326},
@@ -5642,9 +5646,11 @@ const GEAR_EXCHANGE = (function(){
     etherStone:{n:'以太魔石'}
   };
   const RATES_PAID = [1,1,1,.90,.70,.60,.60,.40,.40]; // 浓缩以太铝：0→9，失败 -1；2级防具收费率，+4=90%
+  const PRICE = {leaf:29437.375, hiAlu:4074072.6666666665, rate:1400000};
+  const SNOW_ENCH_PER_ITEM = 140.7106525 / 3; // 9 槽期望 140.71 元，摊到 3 件
   const state = {
     set:'dim',
-    picks:{dim:['450271','480284','470198'], ice:['450265','450267','450268'], snow:['450207','480160','470116']},
+    picks:{dim:['450271','480284','470198'], ice:['450265','450267','450268'], snow:['450206','480159','470115']},
     refine:11,
     grade:'A',
     mode:'5x',
@@ -5798,12 +5804,18 @@ const GEAR_EXCHANGE = (function(){
       }
       res.cycles=state.refine===9 ? n : 0;
     } else if(state.set==='snow'){
-      add('leaf', n*100);
-      if(state.refine===9){
-        add('leaf', n*200);
-        add('snowBox', n);
+      if(state.refine<=9){
+        add('leaf', n*100);
+        if(state.refine===9){ add('leaf', n*200); add('snowBox', n); res.cycles=n; }
+      } else {
+        const p2 = state.refine===10 ? 0.20 : 0.03;
+        const attempts = 1 / p2;
+        const hiPerAttempt = state.refine===10 ? 1 : 1.2;
+        add('leaf', n * 300 * attempts);
+        add('snowBox', n * attempts);
+        add('hiAlu', n * attempts * hiPerAttempt);
+        res.cycles = n * attempts;
       }
-      res.cycles=state.refine===9 ? n : 0;
     }
     // 升阶宝石的 NPC 兑换链
     const m=res.mats;
@@ -5839,7 +5851,7 @@ const GEAR_EXCHANGE = (function(){
       h+='<div class="ex-sum"><span>期望本体</span><b>'+fmt(r.mats.dimBody||0)+' 件</b></div>';
     } else {
       h+='<div class="ex-sum"><span>终点</span><b>+'+r.refine+'</b></div>';
-      h+='<div class="ex-sum"><span>精炼方式</span><b>'+(r.set==='ice'?(r.refine===9?(state.box?'+9 宝箱':'浓缩以太铝'):'仅本体'):(r.refine===9?'+9 箱':'仅本体'))+'</b></div>';
+      h+='<div class="ex-sum"><span>精炼方式</span><b>'+(r.set==='ice'?(r.refine===9?(state.box?'+9 宝箱':'浓缩以太铝'):'仅本体'):(r.refine===9?'+9 箱':(r.refine>9?'+9 箱 + 高浓缩以太铝':'仅本体')))+'</b></div>';
     }
     h+='</div>';
     if(r.set==='dim'){
@@ -5874,6 +5886,32 @@ const GEAR_EXCHANGE = (function(){
     }
     return h;
   }
+  function snowCraftPerItem(refine){
+    let leaves=0, hi=0;
+    if(refine<=0){ leaves=100; }
+    else if(refine===9){ leaves=300; }
+    else if(refine===10){ leaves=1500; hi=5; }
+    else { leaves=10000; hi=40; }
+    return (leaves*PRICE.leaf + hi*PRICE.hiAlu) / PRICE.rate;
+  }
+  function costTableHtml(r){
+    if(state.set!=='snow'){
+      return '<div class="ex-note">成本列目前只接入雪花防具：花叶、+9 箱、高浓缩以太铝和附魔。冰晶 / 黯淡冰晶的价格未接入。</div>';
+    }
+    const items=selectedItems();
+    if(!items.length) return '';
+    const craft=snowCraftPerItem(state.refine), ench=SNOW_ENCH_PER_ITEM;
+    const totalCraft=craft*items.length, totalEnch=ench*items.length;
+    let h='<h4 class="ex-h4">成本汇总</h4>';
+    h+='<div class="tblwrap"><table class="ex-tbl"><thead><tr><th>装备</th><th>制作成本</th><th>附魔成本</th><th>合计</th></tr></thead><tbody>';
+    items.forEach(function(it){
+      h+='<tr><td><b>'+esc(it.name)+'</b></td><td class="num">¥'+fmt(craft)+'</td><td class="num">¥'+fmt(ench)+'</td><td class="num">¥'+fmt(craft+ench)+'</td></tr>';
+    });
+    h+='</tbody><tfoot><tr><td><b>合计（'+items.length+' 件）</b></td><td class="num"><b>¥'+fmt(totalCraft)+'</b></td><td class="num"><b>¥'+fmt(totalEnch)+'</b></td><td class="num"><b>¥'+fmt(totalCraft+totalEnch)+'</b></td></tr></tfoot></table></div>';
+    h+='<div class="ex-total"><span>合计总价</span><b>¥'+fmt(totalCraft+totalEnch)+' 元</b></div>';
+    h+='<div class="ex-note">雪花防具口径：花叶 29,437.375 Z、高浓缩以太铝 4,074,072.67 Z、1 元=1,400,000 Z；+10/+11 按不带祝福、失败重做 +9 装备计算；附魔按 9 槽期望 140.71 元摊到 3 件，每件 46.90 元。</div>';
+    return h;
+  }
   function exchangeHtml(r){
     const ex=r.exchange; if(!ex) return '';
     let h='<h4 class="ex-h4">升阶宝石若全部走 NPC 兑换链</h4>';
@@ -5890,7 +5928,7 @@ const GEAR_EXCHANGE = (function(){
   function html(){
     const items=itemsFor(state.set);
     const n=countOfSelected();
-    const refineOpts=state.set==='dim'?[9,10,11]:[0,9];
+    const refineOpts=state.set==='dim'?[9,10,11]:(state.set==='snow'?[0,9,10,11]:[0,9]);
     const gradeOpts=state.set==='dim'?['none','D','C','B','A']:['none'];
     let h='';
     h+='<div class="ex-top"><div><b>装备兑换 / 强化材料测算</b><span>选装备 → 选精炼和阶级 → 按期望算材料</span></div><div class="ex-legend">默认 5 倍升阶材料：失败不毁装</div></div>';
@@ -5907,7 +5945,7 @@ const GEAR_EXCHANGE = (function(){
       '<button type="button" data-ex-quick="none">清空</button>'+
       '</div>';
     h+='<div class="ex-chips" id="exItems">'+setItems()+'</div></div>';
-    h+='<div class="ex-card"><div class="ex-card-h"><b>2. 目标</b><span>'+(state.set==='dim'?'精炼 + 阶级':'仅本体兑换 / 精炼 +9')+'</span></div>';
+    h+='<div class="ex-card"><div class="ex-card-h"><b>2. 目标</b><span>'+(state.set==='dim'?'精炼 + 阶级':(state.set==='snow'?'精炼 +0 / +9 / +10 / +11':'仅本体兑换 / 精炼 +9'))+'</span></div>';
     h+='<div class="ex-controls">';
     h+='<div class="ex-field"><label>目标精炼</label><select data-ex-refine>'+refineOpts.map(function(v){return '<option value="'+v+'"'+(state.refine===v?' selected':'')+'>+'+v+'</option>';}).join('')+'</select></div>';
     h+='<div class="ex-field"><label>目标阶级</label><select data-ex-grade'+(state.set==='dim'?'':' disabled')+'>'+gradeOpts.map(function(v){return '<option value="'+v+'"'+(state.grade===v?' selected':'')+'>'+(v==='none'?'无阶':v+' 阶')+'</option>';}).join('')+'</select></div>';
@@ -5924,17 +5962,18 @@ const GEAR_EXCHANGE = (function(){
     } else if(state.set==='ice'){
       h+='<div class="ex-note">冰晶防具本体 100 胡须/件；+9 箱按 2000 声望档位 1 个/件计。该页不展开冰晶防具的高精炼/升阶（+10 以上材料风险另计）。</div>';
     } else {
-      h+='<div class="ex-note">雪花防具本体 100 花叶/件；+9 箱另耗 200 花叶/件（共 300 花叶/件）。</div>';
+      h+='<div class="ex-note">雪花防具本体 100 花叶/件；+9 箱另耗 200 花叶/件（共 300 花叶/件）；+10/+11 在 +9 箱基础上用高浓缩以太铝，失败重做。</div>';
     }
     h+='</div>';
     const r=compute();
     h+='<div class="ex-card ex-result"><div class="ex-card-h"><b>3. 期望结果</b><span>向上取整为采购建议</span></div>';
     h+=summaryHtml(r);
     if(r.error) { h+='</div>'; return h; }
+    h+=costTableHtml(r);
     h+=matTableHtml(r);
     h+=exchangeHtml(r);
     h+='</div>';
-    h+='<div class="ex-foot">口径：升阶成功时精炼归 0；5 倍材料失败不毁装；1 倍材料失败毁装并按整件重做；未计入黯淡防具本体掉落成本、白板、卡片、附魔、声望时间成本。</div>';
+    h+='<div class="ex-foot">口径：升阶成功时精炼归 0；5 倍材料失败不毁装；1 倍材料失败毁装并按整件重做；材料表不含白板、卡片、附魔、声望时间成本；附魔成本见上方成本汇总。</div>';
     return h;
   }
 
