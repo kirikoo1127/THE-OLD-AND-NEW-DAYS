@@ -1240,6 +1240,7 @@ table.ex-tbl th,table.ex-tbl td{border:1px solid #e5e5dd;padding:7px 9px}
   <div class="si">
     <button type="button" data-m="hub">概览</button>
     <button type="button" data-m="gear">装备</button>
+    <button type="button" data-m="market">市场</button>
     <button type="button" data-m="quests">任务</button>
     <button type="button" data-m="enchant">附魔搭配</button>
     <button type="button" data-m="status">素质配点</button>
@@ -1872,10 +1873,17 @@ table.ex-tbl th,table.ex-tbl td{border:1px solid #e5e5dd;padding:7px 9px}
       <button type="button" data-gv="snow">EP19 · 雪花防具</button>
       <button type="button" data-gv="ice">EP20 · 冰晶防具</button>
       <button type="button" data-gv="exchange">兑换 / 材料测算</button>
-      <button type="button" data-gv="market">材料市场</button>
       <span class="gear-soon">EP16 / EP18 暂未整理</span>
     </div>
     <div id="gearBody"></div>
+  </div>
+</div>
+
+<div id="v-market" class="page">
+  <div class="wrap2">
+    <h1>市场 <span class="badge g">价格记录</span></h1>
+    <p class="sub">记录装备、升阶与附魔材料的市场单价；默认不载入，点击「载入价格」后才显示本机保存的价格。</p>
+    <div id="marketBody"></div>
   </div>
 </div>
 
@@ -3370,7 +3378,7 @@ route();
 
 <script>
 /* ===== 站点路由 ===== */
-const PAGES={home:'#v-home',ro:'#v-ro',links:'#v-links',archive:'#v-archive',magegear:'#v-magegear',marketbuilds:'#v-marketbuilds',enchant:'#v-enchant',daidai:'#v-daidai',level:'#v-level',pet:'#v-pet',status:'#v-status',dungeon:'#v-dungeon',gear:'#v-gear',quests:'#v-quests',cards:'#v-cards',ef:'#v-ef',yy:'#v-yy'};
+const PAGES={home:'#v-home',ro:'#v-ro',links:'#v-links',archive:'#v-archive',magegear:'#v-magegear',marketbuilds:'#v-marketbuilds',enchant:'#v-enchant',daidai:'#v-daidai',level:'#v-level',pet:'#v-pet',status:'#v-status',dungeon:'#v-dungeon',gear:'#v-gear',market:'#v-market',quests:'#v-quests',cards:'#v-cards',ef:'#v-ef',yy:'#v-yy'};
 const LEVEL_ALIAS={eden:1,illus:1,plan:1,daily:1};
 function parseHash(){
   const h=(location.hash||'#/');
@@ -3397,6 +3405,7 @@ function renderSite(){
   document.getElementById('roNav').classList.toggle('on', g==='ro');
   document.querySelectorAll('#gameNav button').forEach(b=>b.classList.toggle('on', b.dataset.g===g));
   document.querySelectorAll('#roNav button').forEach(b=>b.classList.toggle('on', b.dataset.m===(mKey||'hub')));
+  if(key==='market' && typeof window.showMarketView==='function') window.showMarketView();
   if(key==='enchant' && typeof route==='function') route();
   if(key==='level' && typeof window.showLevelView==='function') window.showLevelView(levelSub);
   window.scrollTo(0,0);
@@ -6058,7 +6067,7 @@ const GEAR_EXCHANGE = (function(){
     h+=matTableHtml(r);
     h+=exchangeHtml(r);
     h+='</div>';
-    h+='<div class="ex-foot">口径：本页只列材料与数量；除升阶手续费外不折算 Zeny。升阶成功时精炼归 0；5 倍材料失败不毁装；1 倍材料失败毁装并按整件重做。市场价格在「材料市场」页单独记录。</div>';
+    h+='<div class="ex-foot">口径：本页只列材料与数量；除升阶手续费外不折算 Zeny。升阶成功时精炼归 0；5 倍材料失败不毁装；1 倍材料失败毁装并按整件重做。市场价格在「市场」栏目单独记录。</div>';
     return h;
   }
 
@@ -6122,7 +6131,7 @@ const GEAR_EXCHANGE = (function(){
   }
   function marketHtml(){
     let h='';
-    h+='<div class="ex-top"><div><b>材料市场</b><span>只记录材料单价；兑换页不读取价格，点击「载入价格」才显示已保存的价格</span></div><div class="ex-legend">单位：Zeny / 个</div></div>';
+    h+='<div class="ex-top"><div><b>市场</b><span>只记录材料单价；兑换页不读取价格，点击「载入价格」才显示已保存的价格</span></div><div class="ex-legend">单位：Zeny / 个</div></div>';
     h+='<div class="ex-card"><div class="ex-card-h"><b>价格记录</b><span>'+(marketState.loaded?'已载入':'未载入（点击载入价格）')+'</span></div>';
     h+='<div class="ex-note">这里只存单价，不自动带入「兑换 / 材料测算」。填好价格后点「保存价格」，以后点「载入价格」才会显示。材料清单里的数量仍只按兑换/精炼计算。</div>';
     h+='<div class="ex-market-actions"><button type="button" data-mk-action="load">载入价格</button><button type="button" data-mk-action="save">保存价格</button><button type="button" data-mk-action="clear">清空</button><span class="mk-msg">'+esc(marketState.msg||'')+'</span></div>';
@@ -6163,11 +6172,12 @@ const GEAR_EXCHANGE = (function(){
     };
   }
   function renderMarket(){
-    const body=document.getElementById('gearBody');
+    const body=document.getElementById('marketBody');
     if(!body) return;
     body.innerHTML=marketHtml();
     bindMarket(body);
   }
+  window.showMarketView=renderMarket;
   function render(){
     const body=document.getElementById('gearBody');
     if(!body) return;
@@ -6481,11 +6491,6 @@ const GEAR_EXCHANGE = (function(){
     if(cur==='exchange'){
       body.innerHTML = GEAR_EXCHANGE.html();
       GEAR_EXCHANGE.bind(body);
-      return;
-    }
-    if(cur==='market'){
-      body.innerHTML = GEAR_EXCHANGE.marketHtml();
-      GEAR_EXCHANGE.bindMarket(body);
       return;
     }
     body.innerHTML = cur==='general' ? generalHtml() : (cur==='snow' ? snowHtml() : (cur==='ice' ? iceHtml() : autoHtml()));
