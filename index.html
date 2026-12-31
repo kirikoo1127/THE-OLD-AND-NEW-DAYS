@@ -1198,6 +1198,14 @@ table.ex-tbl thead th{position:static !important;top:auto !important;z-index:aut
 table.ex-tbl th,table.ex-tbl td{border:1px solid #e5e5dd;padding:7px 9px}
 .ex-tbl th{white-space:nowrap}
 .ex-tbl td.num{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.ex-exp{border:0;background:transparent;padding:0;font:inherit;font-weight:700;color:#1d2a3a;cursor:pointer;text-align:left}
+.ex-exp:before{content:'▸ ';color:#3f6da6;font-weight:600}
+.ex-exp.on:before{content:'▾ '}
+.ex-exp:hover{color:#0b5fa5}
+.ex-sub td{background:#f7f9fc;color:#42526a;font-size:12px;line-height:1.75}
+.ex-sub div{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}
+.ex-sub em{font-style:normal;color:#7a8494}
+.ex-sub b{color:#1d2a3a}
 .ex-total{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:10px 0 0;padding:12px 14px;border-radius:10px;background:#f2f8ff;border:1px solid #cfe3fb}
 .ex-total span{font-size:13px;color:#31506f}
 .ex-total b{font-size:22px;color:#0b5fa5;font-variant-numeric:tabular-nums}
@@ -5648,6 +5656,10 @@ const GEAR_EXCHANGE = (function(){
   const RATES_PAID = [1,1,1,.90,.70,.60,.60,.40,.40]; // 浓缩以太铝：0→9，失败 -1；2级防具收费率，+4=90%
   const PRICE = {leaf:29437.375, hiAlu:4074072.6666666665, rate:1400000};
   const SNOW_ENCH_PER_ITEM = 140.7106525 / 3; // 9 槽期望 140.71 元，摊到 3 件
+  const SUB = {
+    iceBox: {rows:[['神圣猫咪胡须',500]], note:'冰封之城声望商店 2000+ 档位兑换；1 个箱子 = 500 胡须，兑换本身不另收 Zeny。'},
+    snowBox: {rows:[['雪花的花叶',200]], note:'雪花防具 +9 宝箱：1 个 = 200 花叶，兑换本身不另收 Zeny。'}
+  };
   const state = {
     set:'dim',
     picks:{dim:['450271','480284','470198'], ice:['450265','450267','450268'], snow:['450206','480159','470115']},
@@ -5655,7 +5667,8 @@ const GEAR_EXCHANGE = (function(){
     grade:'A',
     mode:'5x',
     star:0,
-    box:true
+    box:true,
+    expanded:{}
   };
 
   function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
@@ -5797,12 +5810,55 @@ const GEAR_EXCHANGE = (function(){
       }
       res.zeny=zeny;
     } else if(state.set==='ice'){
-      add('whisker', n*100);
-      if(state.refine===9){
-        if(state.box) add('iceBox', n);
-        else add('alu', n*E9);
+      const target=state.refine;
+      let steps=0, pList=[], attempts=[], cyclesPer=1, bodyPer=1, mult=1;
+      if(state.grade!=='none'){
+        pList=gradePList(state.grade,target,state.star);
+        if(!pList){ res.error='这个阶级至少需要更高的精炼值（D +9 / C +10 / B、A +11）。'; return res; }
+        steps=GRADES.indexOf(state.grade)+1;
+        if(state.mode==='5x'){
+          cyclesPer=1+steps; bodyPer=1; mult=5;
+          attempts=pList.map(function(p){return 1/p;});
+        } else {
+          const P=pList.reduce(function(a,b){return a*b;},1), runs=1/P;
+          bodyPer=runs;
+          let sum=1, prod=1;
+          pList.forEach(function(p){ prod*=p; sum+=prod; });
+          cyclesPer=runs*sum;
+          attempts=[]; let reach=1;
+          for(let i=0;i<pList.length;i++){ attempts.push(runs*reach); reach*=pList[i]; }
+        }
       }
-      res.cycles=state.refine===9 ? n : 0;
+      const cycles=n*cyclesPer;
+      // 每个“目标精炼成品”需要的 +9 件数：+9=1；+10=5；+11=33.333
+      let buildAttempts=1, hiPerBuild=0;
+      if(target===10){ buildAttempts=1/0.20; hiPerBuild=5; }
+      else if(target===11){ buildAttempts=1/(0.20*0.15); hiPerBuild=40; }
+      res.cycles=cycles;
+      // 本体：+9 箱路线失败不毁装，5 倍升阶同一件可反复补精炼；+10/+11 失败毁装，按 buildAttempts 乘算
+      add('whisker', (target>=10 ? cycles*buildAttempts : n*bodyPer)*100);
+      if(target>=9){
+        if(state.box){
+          add('iceBox', cycles*buildAttempts);
+          add('whisker', cycles*buildAttempts*500);
+        } else {
+          add('alu', cycles*buildAttempts*E9);
+        }
+        if(hiPerBuild) add('hiAlu', cycles*hiPerBuild);
+      }
+      if(steps){
+        let zeny=0;
+        for(let i=0;i<steps;i++){
+          const meta=G[GRADES[i]];
+          const att=attempts[i]*n;
+          const a=attempts[i]*mult*n;
+          res.gradeAttempts.push({grade:GRADES[i], p:pList[i], attempts:att, mats:a});
+          add(meta.gem, a*meta.gemN);
+          zeny += a*meta.zeny;
+          if(state.star>0) add('bless', att*state.star*meta.star);
+        }
+        res.zeny=zeny;
+      }
     } else if(state.set==='snow'){
       if(state.refine<=9){
         add('leaf', n*100);
@@ -5849,12 +5905,16 @@ const GEAR_EXCHANGE = (function(){
       h+='<div class="ex-sum"><span>期望精炼轮数</span><b>'+fmt(r.cycles)+'</b></div>';
       h+='<div class="ex-sum"><span>强化装置</span><b>'+fmt(r.devices)+'</b></div>';
       h+='<div class="ex-sum"><span>期望本体</span><b>'+fmt(r.mats.dimBody||0)+' 件</b></div>';
+    } else if(r.set==='ice'){
+      h+='<div class="ex-sum"><span>终点</span><b>+'+r.refine+' / '+(r.grade==='none'?'无阶':r.grade+'阶')+'</b></div>';
+      h+='<div class="ex-sum"><span>目标精炼成品</span><b>'+fmt(r.cycles)+' 件</b></div>';
+      h+='<div class="ex-sum"><span>精炼方式</span><b>'+(r.refine===0?'仅本体':(state.box?'+9 宝箱 + 高浓缩以太铝':'浓缩以太铝 + 高浓缩以太铝'))+'</b></div>';
     } else {
       h+='<div class="ex-sum"><span>终点</span><b>+'+r.refine+'</b></div>';
-      h+='<div class="ex-sum"><span>精炼方式</span><b>'+(r.set==='ice'?(r.refine===9?(state.box?'+9 宝箱':'浓缩以太铝'):'仅本体'):(r.refine===9?'+9 箱':(r.refine>9?'+9 箱 + 高浓缩以太铝':'仅本体')))+'</b></div>';
+      h+='<div class="ex-sum"><span>精炼方式</span><b>'+(r.refine===9?'+9 箱':(r.refine>9?'+9 箱 + 高浓缩以太铝':'仅本体'))+'</b></div>';
     }
     h+='</div>';
-    if(r.set==='dim'){
+    if(r.set==='dim' || r.set==='ice'){
       h+='<div class="ex-mini">';
       r.gradeAttempts.forEach(function(a){
         h+='<span>'+a.grade+'：成功率 '+Math.round(a.p*100)+'%，期望 '+fmt(a.attempts)+' 次（'+state.mode+'材料）</span>';
@@ -5866,7 +5926,7 @@ const GEAR_EXCHANGE = (function(){
   function matTableHtml(r){
     const keys=Object.keys(r.mats);
     if(!keys.length) return '';
-    const order=['dimBody','whisker','leaf','iceBox','snowBox','alu','device','enc','neutral','pure','blue','yellow','purple','amber','bless','star'];
+    const order=['dimBody','whisker','leaf','iceBox','snowBox','alu','hiAlu','device','enc','neutral','pure','blue','yellow','purple','amber','bless','star'];
     keys.sort(function(a,b){
       const ia=order.indexOf(a), ib=order.indexOf(b);
       return (ia<0?99:ia)-(ib<0?99:ib);
@@ -5875,12 +5935,29 @@ const GEAR_EXCHANGE = (function(){
     keys.forEach(function(k){
       const meta=MAT[k]||{n:k};
       const v=r.mats[k];
-      h+='<tr><td><b>'+esc(meta.n)+'</b></td><td>'+(meta.id?esc(meta.id):'—')+'</td><td class="num">'+fmt(v)+'</td><td class="num">'+ceilNum(v)+'</td></tr>';
+      const sub=SUB[k];
+      const open=!!state.expanded[k];
+      let name=esc(meta.n);
+      if(sub){
+        name='<button type="button" class="ex-exp'+(open?' on':'')+'" data-ex-exp="'+k+'">'+name+'</button>';
+      } else {
+        name='<b>'+name+'</b>';
+      }
+      h+='<tr><td>'+name+'</td><td>'+(meta.id?esc(meta.id):'—')+'</td><td class="num">'+fmt(v)+'</td><td class="num">'+ceilNum(v)+'</td></tr>';
+      if(sub && open){
+        const detail=sub.rows.map(function(row){
+          return '<span>'+esc(row[0])+' × '+num(row[1])+' = <b>'+num(row[1]*v)+'</b></span>';
+        }).join('');
+        h+='<tr class="ex-sub"><td colspan="4"><div>'+detail+'<em>'+esc(sub.note)+'</em></div></td></tr>';
+      }
     });
     if(r.zeny){
       h+='<tr><td><b>Zeny（升阶手续费）</b></td><td>—</td><td class="num">'+num(r.zeny)+'</td><td class="num">'+ceilNum(r.zeny)+'</td></tr>';
     }
     h+='</tbody></table></div>';
+    if(r.set==='ice'){
+      h+='<div class="ex-note">冰晶防具本体 100 胡须/件；+9 箱 500 胡须/个（声望 2000+，可点材料展开）；+10/+11 用高浓缩以太铝。兑换本体/箱子本身不收 Zeny，升阶才收 Zeny 手续费。</div>';
+    }
     if(r.set==='dim' && r.mats.dimBody && r.mats.dimBody>r.n+0.001){
       h+='<div class="ex-note">1 倍材料失败会毁装，本体期望按重做整件计算；5 倍材料失败不毁装，本体按 1 件/件计。</div>';
     }
@@ -5928,8 +6005,8 @@ const GEAR_EXCHANGE = (function(){
   function html(){
     const items=itemsFor(state.set);
     const n=countOfSelected();
-    const refineOpts=state.set==='dim'?[9,10,11]:(state.set==='snow'?[0,9,10,11]:[0,9]);
-    const gradeOpts=state.set==='dim'?['none','D','C','B','A']:['none'];
+    const refineOpts=state.set==='dim'?[9,10,11]:(state.set==='snow'?[0,9,10,11]:[0,9,10,11]);
+    const gradeOpts=(state.set==='dim'||state.set==='ice')?['none','D','C','B','A']:['none'];
     let h='';
     h+='<div class="ex-top"><div><b>装备兑换 / 强化材料测算</b><span>选装备 → 选精炼和阶级 → 按期望算材料</span></div><div class="ex-legend">默认 5 倍升阶材料：失败不毁装</div></div>';
     h+='<div class="ex-set-tabs">'+
@@ -5945,11 +6022,11 @@ const GEAR_EXCHANGE = (function(){
       '<button type="button" data-ex-quick="none">清空</button>'+
       '</div>';
     h+='<div class="ex-chips" id="exItems">'+setItems()+'</div></div>';
-    h+='<div class="ex-card"><div class="ex-card-h"><b>2. 目标</b><span>'+(state.set==='dim'?'精炼 + 阶级':(state.set==='snow'?'精炼 +0 / +9 / +10 / +11':'仅本体兑换 / 精炼 +9'))+'</span></div>';
+    h+='<div class="ex-card"><div class="ex-card-h"><b>2. 目标</b><span>'+(state.set==='dim'?'精炼 + 阶级':(state.set==='snow'?'精炼 +0 / +9 / +10 / +11':'精炼 +0 / +9 / +10 / +11，可升阶'))+'</span></div>';
     h+='<div class="ex-controls">';
     h+='<div class="ex-field"><label>目标精炼</label><select data-ex-refine>'+refineOpts.map(function(v){return '<option value="'+v+'"'+(state.refine===v?' selected':'')+'>+'+v+'</option>';}).join('')+'</select></div>';
-    h+='<div class="ex-field"><label>目标阶级</label><select data-ex-grade'+(state.set==='dim'?'':' disabled')+'>'+gradeOpts.map(function(v){return '<option value="'+v+'"'+(state.grade===v?' selected':'')+'>'+(v==='none'?'无阶':v+' 阶')+'</option>';}).join('')+'</select></div>';
-    if(state.set==='dim'){
+    h+='<div class="ex-field"><label>目标阶级</label><select data-ex-grade'+(state.set==='dim'||state.set==='ice'?'':' disabled')+'>'+gradeOpts.map(function(v){return '<option value="'+v+'"'+(state.grade===v?' selected':'')+'>'+(v==='none'?'无阶':v+' 阶')+'</option>';}).join('')+'</select></div>';
+    if(state.set==='dim'||state.set==='ice'){
       h+='<div class="ex-field"><label>升阶材料</label><select data-ex-mode><option value="5x"'+(state.mode==='5x'?' selected':'')+'>5 倍（失败不毁装）</option><option value="1x"'+(state.mode==='1x'?' selected':'')+'>1 倍（失败毁装）</option></select></div>';
       h+='<div class="ex-field"><label>追加庇佑</label><select data-ex-star>'+[0,1,2,3,4,5,6,7,8,9,10].map(function(v){return '<option value="'+v+'"'+(state.star===v?' selected':'')+'>+'+v+'%</option>';}).join('')+'</select></div>';
     }
@@ -5960,7 +6037,7 @@ const GEAR_EXCHANGE = (function(){
     if(state.set==='dim'){
       h+='<div class="ex-note">精炼 0→9 按浓缩以太铝（失败 -1）期望；+9→+11 用黯淡冰晶防具强化装置，每 +1 消耗 1 个。升阶成功会清空精炼，终点会重新补回 +'+state.refine+'。</div>';
     } else if(state.set==='ice'){
-      h+='<div class="ex-note">冰晶防具本体 100 胡须/件；+9 箱按 2000 声望档位 1 个/件计。该页不展开冰晶防具的高精炼/升阶（+10 以上材料风险另计）。</div>';
+      h+='<div class="ex-note">冰晶防具本体 100 胡须/件；+9 箱 500 胡须/个（声望 2000+，点材料可展开二级材料）；+10/+11 用高浓缩以太铝。冰晶防具是 2 级防具，可走 D→C→B→A 升阶；升阶成功精炼归 0。</div>';
     } else {
       h+='<div class="ex-note">雪花防具本体 100 花叶/件；+9 箱另耗 200 花叶/件（共 300 花叶/件）；+10/+11 在 +9 箱基础上用高浓缩以太铝，失败重做。</div>';
     }
@@ -6027,6 +6104,13 @@ const GEAR_EXCHANGE = (function(){
     if(st) st.onchange=function(){ state.star=parseInt(st.value,10); render(); };
     const bx=root.querySelector('[data-ex-box]');
     if(bx) bx.onchange=function(){ state.box=bx.value==='1'; render(); };
+    root.querySelectorAll('[data-ex-exp]').forEach(function(b){
+      b.onclick=function(){
+        const k=b.dataset.exExp;
+        state.expanded[k]=!state.expanded[k];
+        render();
+      };
+    });
   }
   function render(){
     const body=document.getElementById('gearBody');
