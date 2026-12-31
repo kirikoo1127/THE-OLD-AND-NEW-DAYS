@@ -5794,6 +5794,7 @@ const GEAR_EXCHANGE = (function(){
     const pick=state.picks[state.set]||[];
     return items.filter(function(it){ return pick.indexOf(it.id)>=0; });
   }
+  function iceGradeEligible(it){ return !/项链|坠子|戒指|耳环/.test(it.name); }
   function gradePList(grade, refine, star){
     if(grade==='none') return [];
     const idx=GRADES.indexOf(grade);
@@ -5807,6 +5808,7 @@ const GEAR_EXCHANGE = (function(){
     return list;
   }
   function compute(){
+    if(state.set==='ice' && (state.grade==='B'||state.grade==='A')) state.grade='none';
     const items=selectedItems(), n=items.length;
     const res={n:n, set:state.set, refine:state.refine, grade:state.grade, mode:state.mode, star:state.star,
       mats:{}, total:0, cycles:n?0:0, devices:0, gradeAttempts:[], error:'', bodyNote:'', exchange:null};
@@ -5855,10 +5857,12 @@ const GEAR_EXCHANGE = (function(){
       res.zeny=zeny;
     } else if(state.set==='ice'){
       const target=state.refine;
+      const ng=items.filter(iceGradeEligible).length;
       let steps=0, pList=[], attempts=[], cyclesPer=1, bodyPer=1, mult=1;
       if(state.grade!=='none'){
+        if(!ng){ res.error='冰晶饰品没有阶级追加，只有铠甲/外袍/斗篷/围巾/战靴/长靴/盾牌可走 D / C 阶。'; return res; }
         pList=gradePList(state.grade,target,state.star);
-        if(!pList){ res.error='这个阶级至少需要更高的精炼值（D +9 / C +10 / B、A +11）。'; return res; }
+        if(!pList){ res.error='冰晶防具只有 D / C 阶：D 至少 +9，C 至少 +10。'; return res; }
         steps=GRADES.indexOf(state.grade)+1;
         if(state.mode==='5x'){
           cyclesPer=1+steps; bodyPer=1; mult=5;
@@ -5873,14 +5877,15 @@ const GEAR_EXCHANGE = (function(){
           for(let i=0;i<pList.length;i++){ attempts.push(runs*reach); reach*=pList[i]; }
         }
       }
-      const cycles=n*cyclesPer;
+      const cycles=(n-ng)+ng*(steps?cyclesPer:1);
       // 每个“目标精炼成品”需要的 +9 件数：+9=1；+10=5；+11=33.333
       let buildAttempts=1, hiPerBuild=0;
       if(target===10){ buildAttempts=1/0.20; hiPerBuild=5; }
       else if(target===11){ buildAttempts=1/(0.20*0.15); hiPerBuild=40; }
       res.cycles=cycles;
+      const baseBodyCount=(n-ng)+(ng*(steps?bodyPer:1));
       // 本体：+9 箱路线失败不毁装，5 倍升阶同一件可反复补精炼；+10/+11 失败毁装，按 buildAttempts 乘算
-      add('whisker', (target>=10 ? cycles*buildAttempts : n*bodyPer)*100);
+      add('whisker', (target>=10 ? cycles*buildAttempts : baseBodyCount)*100);
       if(target>=9){
         if(state.box){
           add('iceBox', cycles*buildAttempts);
@@ -5894,8 +5899,8 @@ const GEAR_EXCHANGE = (function(){
         let zeny=0;
         for(let i=0;i<steps;i++){
           const meta=G[GRADES[i]];
-          const att=attempts[i]*n;
-          const a=attempts[i]*mult*n;
+          const att=attempts[i]*ng;
+          const a=attempts[i]*mult*ng;
           res.gradeAttempts.push({grade:GRADES[i], p:pList[i], attempts:att, mats:a});
           add(meta.gem, a*meta.gemN);
           zeny += a*meta.zeny;
@@ -6000,7 +6005,9 @@ const GEAR_EXCHANGE = (function(){
     }
     h+='</tbody></table></div>';
     if(r.set==='ice'){
-      h+='<div class="ex-note">冰晶防具本体 100 胡须/件；+9 箱 500 胡须/个（声望 2000+，可点材料展开）；+10/+11 用高浓缩以太铝。兑换本体/箱子本身不收 Zeny，升阶才收 Zeny 手续费。</div>';
+      const boxWhisker=(r.mats.iceBox||0)*500;
+      const baseWhisker=(r.mats.whisker||0)-boxWhisker;
+      h+='<div class="ex-note">胡须勾稽：本体 '+num(baseWhisker)+'（100/件）+ +9 箱 '+num(boxWhisker)+'（500/箱×'+num(r.mats.iceBox||0)+'）= '+num(r.mats.whisker||0)+'。冰晶防具只有 D / C 阶，B / A 阶仅黯淡冰晶防具有；冰晶饰品无阶级。兑换本体/箱子不收 Zeny，升阶才收手续费。</div>';
     }
     if(r.set==='dim' && r.mats.dimBody && r.mats.dimBody>r.n+0.001){
       h+='<div class="ex-note">1 倍材料失败会毁装，本体期望按重做整件计算；5 倍材料失败不毁装，本体按 1 件/件计。</div>';
@@ -6024,7 +6031,7 @@ const GEAR_EXCHANGE = (function(){
     const items=itemsFor(state.set);
     const n=countOfSelected();
     const refineOpts=state.set==='dim'?[9,10,11]:(state.set==='snow'?[0,9,10,11]:[0,9,10,11]);
-    const gradeOpts=(state.set==='dim'||state.set==='ice')?['none','D','C','B','A']:['none'];
+    const gradeOpts=state.set==='dim'?['none','D','C','B','A']:(state.set==='ice'?['none','D','C']:['none']);
     let h='';
     h+='<div class="ex-top"><div><b>装备兑换 / 强化材料测算</b><span>选装备 → 选精炼和阶级 → 按期望算材料</span></div><div class="ex-legend">默认 5 倍升阶材料：失败不毁装</div></div>';
     h+='<div class="ex-set-tabs">'+
@@ -6055,7 +6062,7 @@ const GEAR_EXCHANGE = (function(){
     if(state.set==='dim'){
       h+='<div class="ex-note">精炼 0→9 按浓缩以太铝（失败 -1）期望；+9→+11 用黯淡冰晶防具强化装置，每 +1 消耗 1 个。升阶成功会清空精炼，终点会重新补回 +'+state.refine+'。</div>';
     } else if(state.set==='ice'){
-      h+='<div class="ex-note">冰晶防具本体 100 胡须/件；+9 箱 500 胡须/个（声望 2000+，点材料可展开二级材料）；+10/+11 用高浓缩以太铝。冰晶防具是 2 级防具，可走 D→C→B→A 升阶；升阶成功精炼归 0。</div>';
+      h+='<div class="ex-note">冰晶防具本体 100 胡须/件；+9 箱 500 胡须/个（声望 2000+，点材料可展开二级材料）；+10/+11 用高浓缩以太铝。冰晶防具只有 D→C 阶，B/A 仅黯淡冰晶防具有；饰品无阶级。升阶成功精炼归 0。</div>';
     } else {
       h+='<div class="ex-note">雪花防具本体 100 花叶/件；+9 箱另耗 200 花叶/件（共 300 花叶/件）；+10/+11 在 +9 箱基础上用高浓缩以太铝，失败重做。花叶行已含本体和 +9 箱，点 +9 箱可看拆分。</div>';
     }
