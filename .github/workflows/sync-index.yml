@@ -45,3 +45,4 @@ jobs:
             git commit -m 'sync index.html from build'
             git push
           fi
+# retry 2026-12-31
