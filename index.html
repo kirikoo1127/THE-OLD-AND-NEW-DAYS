@@ -1208,14 +1208,18 @@ table.ex-tbl th,table.ex-tbl td{border:1px solid #e5e5dd;padding:7px 9px}
 .ex-market-actions button{border:1px solid #cfd8e3;background:#f7faff;border-radius:8px;padding:6px 11px;font-size:12px;cursor:pointer;color:#24415f}
 .ex-market-actions button:hover{background:#eaf3ff;border-color:#9db8d6}
 .mk-msg{font-size:12px;color:#55718b}
-.mk-tbl td.mk-note{font-size:12px;color:#5f6771;line-height:1.65;min-width:420px}
-.mk-tbl th:nth-child(4){min-width:420px}
-.mk-tbl td.mk-cat{white-space:nowrap;vertical-align:top}
+.mk-tbl td.mk-note{font-size:12px;color:#5f6771;line-height:1.65;overflow-wrap:anywhere}
+.mk-tbl td.mk-name{vertical-align:top;overflow-wrap:anywhere}
+.mk-tbl td.mk-id{vertical-align:top;white-space:nowrap;font-variant-numeric:tabular-nums}
+.mk-tbl td.mk-cat{vertical-align:top}
 .mk-cat span{display:inline-block;font-size:11.5px;line-height:1.55;padding:2px 6px;border:1px solid #dfe3e8;border-radius:3px;background:#f7f8fa;color:#3f4550;white-space:normal}
-.mk-price-val{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600;color:#1c2026}
+.mk-price-cell{vertical-align:top;background:#fbfcf8}
+.mk-price-val{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700;color:#1c2026}
 .mk-date{white-space:nowrap;color:#7b8491;font-size:11px;font-variant-numeric:tabular-nums}
 .ex-price-date{text-align:right;margin-top:2px;font-weight:400}
 .mk-empty{font-weight:400;color:#98a0a9}
+.mk-th-price{text-align:right !important}
+.mk-th-sub{font-weight:400;font-size:10.5px;color:#8a93a0;margin-top:1px}
 .ex-sec td{background:#f2f4f7;color:#344054;font-weight:700;font-size:13px;letter-spacing:.2px}
 .ex-sub td{background:#f7f9fc;color:#42526a;font-size:12px;line-height:1.75}
 .ex-sub div{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}
@@ -1302,19 +1306,10 @@ table.g-weap-tbl thead th{position:sticky !important;top:0 !important;z-index:2 
 table.g-weap-tbl th,table.g-weap-tbl td{border:1px solid #e2e7ee;padding:6px 8px;text-align:left;vertical-align:top;background:#fff}
 table.g-weap-tbl td:first-child{min-width:150px}
 
-.mk-common{display:inline-block;margin-left:6px;padding:1px 5px;border:1px solid #c7d8ea;border-radius:3px;background:#eef5fc;color:#2f5d8a;font-style:normal;font-size:10.5px;white-space:nowrap}
-.mk-tbl td.mk-note{min-width:180px;max-width:280px;line-height:1.55}
-
-.mk-tbl{min-width:1400px}
-.mk-tbl th:nth-child(1),.mk-tbl td:nth-child(1){min-width:150px}
-.mk-tbl th:nth-child(2),.mk-tbl td:nth-child(2){min-width:64px;white-space:nowrap}
-.mk-tbl th:nth-child(3),.mk-tbl td:nth-child(3){min-width:92px;white-space:nowrap}
-.mk-tbl th:nth-child(4),.mk-tbl td:nth-child(4){min-width:210px}
-.mk-tbl th:nth-child(5),.mk-tbl td:nth-child(5){min-width:270px}
-.mk-tbl th:nth-child(6),.mk-tbl td:nth-child(6){min-width:290px}
-.mk-tbl th:nth-child(7),.mk-tbl td:nth-child(7),.mk-tbl th:nth-child(8),.mk-tbl td:nth-child(8){min-width:84px;white-space:nowrap}
-.mk-cat span{white-space:nowrap}
-.mk-tbl td.mk-note{min-width:0;max-width:none}
+.mk-common{display:block;width:max-content;margin:3px 0 0;padding:1px 5px;border:1px solid #c7d8ea;border-radius:3px;background:#eef5fc;color:#2f5d8a;font-style:normal;font-size:10.5px;white-space:nowrap}
+.mk-tbl{width:100%;min-width:960px;table-layout:fixed}
+.mk-tbl th{padding:7px 8px;vertical-align:bottom}
+.mk-tbl td{padding:7px 8px}
 </style>
 </head>
 <body>
@@ -9160,7 +9155,7 @@ const GEAR_EXCHANGE = (function(){
     h+='<div class="ex-top"><div><b>市场</b></div><div class="ex-legend">单位：Zeny / 个</div></div>';
     h+='<div class="ex-card"><div class="ex-card-h"><b>采集价格</b><span>最新采集：'+updated+' · 后台截图采集 · 每个材料单独记录更新时间</span></div>';
     const meta0=(window.RO_GEAR_ITEMS&&window.RO_GEAR_ITEMS.items)||{};
-    h+='<div class="tblwrap"><table class="ex-tbl mk-tbl"><thead><tr><th>材料</th><th>ID</th><th>分类</th><th>内容</th><th>用途</th><th>获取方式</th><th>采集价（Zeny/个）</th><th>更新日期</th></tr></thead><tbody>';
+    h+='<div class="tblwrap"><table class="ex-tbl mk-tbl"><colgroup><col style="width:14%"><col style="width:11%"><col style="width:6%"><col style="width:9%"><col style="width:18%"><col style="width:20%"><col style="width:22%"></colgroup><thead><tr><th>材料</th><th class="mk-th-price">采集价（Zeny/个）<div class="mk-th-sub">更新日期</div></th><th>ID</th><th>分类</th><th>内容</th><th>用途</th><th>获取方式</th></tr></thead><tbody>';
     MARKET_ITEMS.forEach(function(item){
       const id=(MAT[item.k]&&MAT[item.k].id)||item.id||'—';
       const mt=meta0[item.k]||{};
@@ -9168,7 +9163,7 @@ const GEAR_EXCHANGE = (function(){
       const dt=p!=null?esc(marketDateOf(item.k)):'—';
       const val=p!=null&&isFinite(p)?num(p,0):'<span class="mk-empty">未采集</span>';
       const tag=mt.common?'<em class="mk-common">游戏通用材料</em>':'';
-      h+='<tr><td><b>'+esc(item.n)+'</b>'+tag+'</td><td>'+esc(id)+'</td><td class="mk-cat"><span>'+esc(item.cat||'—')+'</span></td><td class="mk-note">'+esc(mt.desc||'')+'</td><td class="mk-note">'+esc(item.note||mt.use||'')+'</td><td class="mk-note">'+esc(mt.source||'')+'</td><td class="mk-price-val">'+val+'</td><td class="mk-date">'+dt+'</td></tr>';
+      h+='<tr><td class="mk-name"><b>'+esc(item.n)+'</b>'+tag+'</td><td class="mk-price-cell"><div class="mk-price-val">'+val+'</div><div class="mk-date ex-price-date">'+dt+'</div></td><td class="mk-id">'+esc(id)+'</td><td class="mk-cat"><span>'+esc(item.cat||'—')+'</span></td><td class="mk-note">'+esc(mt.desc||'')+'</td><td class="mk-note">'+esc(item.note||mt.use||'')+'</td><td class="mk-note">'+esc(mt.source||'')+'</td></tr>';
     });
     h+='</tbody></table></div></div>';
     return h;
