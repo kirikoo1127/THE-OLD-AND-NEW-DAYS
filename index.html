@@ -1202,6 +1202,12 @@ table.ex-tbl th,table.ex-tbl td{border:1px solid #e5e5dd;padding:7px 9px}
 .ex-exp:before{content:'▸ ';color:#3f6da6;font-weight:600}
 .ex-exp.on:before{content:'▾ '}
 .ex-exp:hover{color:#0b5fa5}
+.ex-market-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0 12px}
+.ex-market-actions button{border:1px solid #cfd8e3;background:#f7faff;border-radius:8px;padding:6px 11px;font-size:12px;cursor:pointer;color:#24415f}
+.ex-market-actions button:hover{background:#eaf3ff;border-color:#9db8d6}
+.mk-msg{font-size:12px;color:#55718b}
+.mk-tbl td.mk-note{font-size:12px;color:#6b7480}
+.mk-price{width:100%;min-width:120px;height:32px;border:1px solid #d6d6d0;border-radius:7px;padding:0 8px;font-size:13px;text-align:right;font-variant-numeric:tabular-nums}
 .ex-sub td{background:#f7f9fc;color:#42526a;font-size:12px;line-height:1.75}
 .ex-sub div{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}
 .ex-sub em{font-style:normal;color:#7a8494}
@@ -1866,6 +1872,7 @@ table.ex-tbl th,table.ex-tbl td{border:1px solid #e5e5dd;padding:7px 9px}
       <button type="button" data-gv="snow">EP19 · 雪花防具</button>
       <button type="button" data-gv="ice">EP20 · 冰晶防具</button>
       <button type="button" data-gv="exchange">兑换 / 材料测算</button>
+      <button type="button" data-gv="market">材料市场</button>
       <span class="gear-soon">EP16 / EP18 暂未整理</span>
     </div>
     <div id="gearBody"></div>
@@ -5654,12 +5661,40 @@ const GEAR_EXCHANGE = (function(){
     etherStone:{n:'以太魔石'}
   };
   const RATES_PAID = [1,1,1,.90,.70,.60,.60,.40,.40]; // 浓缩以太铝：0→9，失败 -1；2级防具收费率，+4=90%
-  const PRICE = {leaf:29437.375, hiAlu:4074072.6666666665, rate:1400000};
-  const SNOW_ENCH_PER_ITEM = 140.7106525 / 3; // 9 槽期望 140.71 元，摊到 3 件
   const SUB = {
     iceBox: {rows:[['神圣猫咪胡须',500]], note:'冰封之城声望商店 2000+ 档位兑换；1 个箱子 = 500 胡须，兑换本身不另收 Zeny。'},
     snowBox: {rows:[['雪花的花叶',200]], note:'雪花防具 +9 宝箱：1 个 = 200 花叶，兑换本身不另收 Zeny。'}
   };
+  const MARKET_ITEMS = [
+    {k:'leaf', n:'雪花的花叶', note:'雪花防具本体、+9 箱、附魔抽取'},
+    {k:'whisker', n:'神圣猫咪胡须', note:'冰晶防具本体、+9 箱、附魔'},
+    {k:'hiAlu', n:'高浓缩以太铝', note:'2 级防具 +10~+14'},
+    {k:'alu', n:'浓缩以太铝', note:'2 级防具 +0~+9'},
+    {k:'iceBox', n:'冰晶防具精炼+9宝箱', note:'冰晶防具直达 +9'},
+    {k:'snowBox', n:'雪花防具 +9 宝箱', note:'雪花防具直达 +9'},
+    {k:'device', n:'黯淡冰晶防具强化装置', note:'黯淡冰晶防具 +9~+11'},
+    {k:'enc', n:'被侵蚀的魔力结晶', note:'黯淡冰晶强化/附魔'},
+    {k:'neutral', n:'中和魔力结晶', note:'黯淡冰晶强化/附魔'},
+    {k:'pure', n:'纯粹魔力结晶', note:'黯淡冰晶强化/附魔'},
+    {k:'blue', n:'以太天蓝宝石', note:'D 阶升阶'},
+    {k:'yellow', n:'以太黄宝石', note:'C 阶升阶'},
+    {k:'purple', n:'以太紫宝石', note:'B 阶升阶'},
+    {k:'amber', n:'以太琥珀', note:'A 阶升阶'},
+    {k:'star', n:'以太星尘', note:'升阶兑换链'},
+    {k:'bless', n:'庇佑以太星尘', note:'追加庇佑'},
+    {k:'blacksmith', n:'铁匠的祝福', note:'带祝福精炼'},
+    {k:'baseBlue', n:'天蓝宝石', note:'升阶兑换链基础宝石'},
+    {k:'baseYellow', n:'黄宝石', note:'升阶兑换链基础宝石'},
+    {k:'basePurple', n:'紫宝石', note:'升阶兑换链基础宝石'},
+    {k:'baseAmber', n:'琥珀', note:'升阶兑换链基础宝石'},
+    {k:'etherStone', n:'以太魔石', note:'升阶兑换链'},
+    {k:'dimBody', n:'黯淡冰晶防具本体', note:'记忆迷宫 MVP 掉落'},
+    {k:'weaponFlat', n:'平凡魔力雪花魔石', id:1000812, note:'冰晶武器附魔'},
+    {k:'weaponBlink', n:'闪烁雪花魔石', id:1000813, note:'冰晶武器附魔'},
+    {k:'weaponBright', n:'耀眼雪花魔石', id:1000814, note:'冰晶武器附魔'}
+  ];
+  const MARKET_KEY='ro_gear_market_prices_v1';
+  const marketState={loaded:false, prices:{}, msg:''};
   const state = {
     set:'dim',
     picks:{dim:['450271','480284','470198'], ice:['450265','450267','450268'], snow:['450206','480159','470115']},
@@ -5963,32 +5998,6 @@ const GEAR_EXCHANGE = (function(){
     }
     return h;
   }
-  function snowCraftPerItem(refine){
-    let leaves=0, hi=0;
-    if(refine<=0){ leaves=100; }
-    else if(refine===9){ leaves=300; }
-    else if(refine===10){ leaves=1500; hi=5; }
-    else { leaves=10000; hi=40; }
-    return (leaves*PRICE.leaf + hi*PRICE.hiAlu) / PRICE.rate;
-  }
-  function costTableHtml(r){
-    if(state.set!=='snow'){
-      return '<div class="ex-note">成本列目前只接入雪花防具：花叶、+9 箱、高浓缩以太铝和附魔。冰晶 / 黯淡冰晶的价格未接入。</div>';
-    }
-    const items=selectedItems();
-    if(!items.length) return '';
-    const craft=snowCraftPerItem(state.refine), ench=SNOW_ENCH_PER_ITEM;
-    const totalCraft=craft*items.length, totalEnch=ench*items.length;
-    let h='<h4 class="ex-h4">成本汇总</h4>';
-    h+='<div class="tblwrap"><table class="ex-tbl"><thead><tr><th>装备</th><th>制作成本</th><th>附魔成本</th><th>合计</th></tr></thead><tbody>';
-    items.forEach(function(it){
-      h+='<tr><td><b>'+esc(it.name)+'</b></td><td class="num">¥'+fmt(craft)+'</td><td class="num">¥'+fmt(ench)+'</td><td class="num">¥'+fmt(craft+ench)+'</td></tr>';
-    });
-    h+='</tbody><tfoot><tr><td><b>合计（'+items.length+' 件）</b></td><td class="num"><b>¥'+fmt(totalCraft)+'</b></td><td class="num"><b>¥'+fmt(totalEnch)+'</b></td><td class="num"><b>¥'+fmt(totalCraft+totalEnch)+'</b></td></tr></tfoot></table></div>';
-    h+='<div class="ex-total"><span>合计总价</span><b>¥'+fmt(totalCraft+totalEnch)+' 元</b></div>';
-    h+='<div class="ex-note">雪花防具口径：花叶 29,437.375 Z、高浓缩以太铝 4,074,072.67 Z、1 元=1,400,000 Z；+10/+11 按不带祝福、失败重做 +9 装备计算；附魔按 9 槽期望 140.71 元摊到 3 件，每件 46.90 元。</div>';
-    return h;
-  }
   function exchangeHtml(r){
     const ex=r.exchange; if(!ex) return '';
     let h='<h4 class="ex-h4">升阶宝石若全部走 NPC 兑换链</h4>';
@@ -6039,18 +6048,17 @@ const GEAR_EXCHANGE = (function(){
     } else if(state.set==='ice'){
       h+='<div class="ex-note">冰晶防具本体 100 胡须/件；+9 箱 500 胡须/个（声望 2000+，点材料可展开二级材料）；+10/+11 用高浓缩以太铝。冰晶防具是 2 级防具，可走 D→C→B→A 升阶；升阶成功精炼归 0。</div>';
     } else {
-      h+='<div class="ex-note">雪花防具本体 100 花叶/件；+9 箱另耗 200 花叶/件（共 300 花叶/件）；+10/+11 在 +9 箱基础上用高浓缩以太铝，失败重做。</div>';
+      h+='<div class="ex-note">雪花防具本体 100 花叶/件；+9 箱另耗 200 花叶/件（共 300 花叶/件）；+10/+11 在 +9 箱基础上用高浓缩以太铝，失败重做。花叶行已含本体和 +9 箱，点 +9 箱可看拆分。</div>';
     }
     h+='</div>';
     const r=compute();
     h+='<div class="ex-card ex-result"><div class="ex-card-h"><b>3. 期望结果</b><span>向上取整为采购建议</span></div>';
     h+=summaryHtml(r);
     if(r.error) { h+='</div>'; return h; }
-    h+=costTableHtml(r);
     h+=matTableHtml(r);
     h+=exchangeHtml(r);
     h+='</div>';
-    h+='<div class="ex-foot">口径：升阶成功时精炼归 0；5 倍材料失败不毁装；1 倍材料失败毁装并按整件重做；材料表不含白板、卡片、附魔、声望时间成本；附魔成本见上方成本汇总。</div>';
+    h+='<div class="ex-foot">口径：本页只列材料与数量；除升阶手续费外不折算 Zeny。升阶成功时精炼归 0；5 倍材料失败不毁装；1 倍材料失败毁装并按整件重做。市场价格在「材料市场」页单独记录。</div>';
     return h;
   }
 
@@ -6112,13 +6120,61 @@ const GEAR_EXCHANGE = (function(){
       };
     });
   }
+  function marketHtml(){
+    let h='';
+    h+='<div class="ex-top"><div><b>材料市场</b><span>只记录材料单价；兑换页不读取价格，点击「载入价格」才显示已保存的价格</span></div><div class="ex-legend">单位：Zeny / 个</div></div>';
+    h+='<div class="ex-card"><div class="ex-card-h"><b>价格记录</b><span>'+(marketState.loaded?'已载入':'未载入（点击载入价格）')+'</span></div>';
+    h+='<div class="ex-note">这里只存单价，不自动带入「兑换 / 材料测算」。填好价格后点「保存价格」，以后点「载入价格」才会显示。材料清单里的数量仍只按兑换/精炼计算。</div>';
+    h+='<div class="ex-market-actions"><button type="button" data-mk-action="load">载入价格</button><button type="button" data-mk-action="save">保存价格</button><button type="button" data-mk-action="clear">清空</button><span class="mk-msg">'+esc(marketState.msg||'')+'</span></div>';
+    h+='<div class="tblwrap"><table class="ex-tbl mk-tbl"><thead><tr><th>材料</th><th>ID</th><th>用途</th><th>单价（Zeny）</th></tr></thead><tbody>';
+    MARKET_ITEMS.forEach(function(item){
+      const id=(MAT[item.k]&&MAT[item.k].id)||item.id||'—';
+      const p=marketState.loaded && marketState.prices[item.k]!=null ? marketState.prices[item.k] : '';
+      h+='<tr><td><b>'+esc(item.n)+'</b></td><td>'+esc(id)+'</td><td class="mk-note">'+esc(item.note||'')+'</td><td><input class="mk-price" type="number" min="0" step="1" data-mk-price="'+item.k+'" value="'+esc(p)+'" placeholder="未载入"></td></tr>';
+    });
+    h+='</tbody></table></div></div>';
+    return h;
+  }
+  function saveMarket(root){
+    const prices={};
+    root.querySelectorAll('[data-mk-price]').forEach(function(inp){
+      const v=inp.value.trim();
+      if(v!=='') prices[inp.dataset.mkPrice]=Number(v);
+    });
+    try{ localStorage.setItem(MARKET_KEY,JSON.stringify(prices)); }catch(e){}
+    marketState.prices=prices; marketState.loaded=true; marketState.msg='价格已保存';
+  }
+  function bindMarket(root){
+    const load=root.querySelector('[data-mk-action="load"]');
+    if(load) load.onclick=function(){
+      let prices={};
+      try{ prices=JSON.parse(localStorage.getItem(MARKET_KEY)||'{}')||{}; }catch(e){ prices={}; }
+      marketState.prices=prices; marketState.loaded=true;
+      marketState.msg=Object.keys(prices).length?'已载入保存的价格':'没有已保存的价格';
+      renderMarket();
+    };
+    const save=root.querySelector('[data-mk-action="save"]');
+    if(save) save.onclick=function(){ saveMarket(root); renderMarket(); };
+    const clear=root.querySelector('[data-mk-action="clear"]');
+    if(clear) clear.onclick=function(){
+      try{ localStorage.removeItem(MARKET_KEY); }catch(e){}
+      marketState.prices={}; marketState.loaded=false; marketState.msg='已清空';
+      renderMarket();
+    };
+  }
+  function renderMarket(){
+    const body=document.getElementById('gearBody');
+    if(!body) return;
+    body.innerHTML=marketHtml();
+    bindMarket(body);
+  }
   function render(){
     const body=document.getElementById('gearBody');
     if(!body) return;
     body.innerHTML=html();
     bind(body);
   }
-  return {html:html, bind:bind};
+  return {html:html, bind:bind, marketHtml:marketHtml, bindMarket:bindMarket};
 })();
 
 /* ===== 装备：按版本查看属性与孔位附魔 ===== */
@@ -6425,6 +6481,11 @@ const GEAR_EXCHANGE = (function(){
     if(cur==='exchange'){
       body.innerHTML = GEAR_EXCHANGE.html();
       GEAR_EXCHANGE.bind(body);
+      return;
+    }
+    if(cur==='market'){
+      body.innerHTML = GEAR_EXCHANGE.marketHtml();
+      GEAR_EXCHANGE.bindMarket(body);
       return;
     }
     body.innerHTML = cur==='general' ? generalHtml() : (cur==='snow' ? snowHtml() : (cur==='ice' ? iceHtml() : autoHtml()));
