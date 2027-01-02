@@ -12,7 +12,7 @@ permissions:
 
 env:
   # 构建产物地址：每次改完页面重新上传 index.html，只换这一行
-  BUILD_URL: https://aka.doubaocdn.com/s/CG3DjXa4I8
+  BUILD_URL: https://aka.doubaocdn.com/s/jcMeVVyKCc
 
 jobs:
   sync:
@@ -35,6 +35,8 @@ jobs:
           grep -q '被侵略的普隆德拉' index.html
           grep -q 'v-future' index.html
           grep -q '国服走到哪，台服已经走到哪' index.html
+          grep -q '破坏飞空艇作战' index.html
+          grep -q '调查巴格的研究室' index.html
           ! grep -q 'DLIST' index.html
           ! grep -q 'refine-upgrade.md' index.html
           echo 'html verification ok'
