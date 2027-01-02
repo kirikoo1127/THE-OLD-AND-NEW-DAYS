@@ -1310,6 +1310,114 @@ table.g-weap-tbl td:first-child{min-width:150px}
 .mk-tbl{width:100%;min-width:960px;table-layout:fixed}
 .mk-tbl th{padding:7px 8px;vertical-align:bottom}
 .mk-tbl td{padding:7px 8px}
+
+/* ===== 台服未来视 ===== */
+.fut-hero{position:relative;margin:8px 0 16px;padding:22px 22px 18px;border-radius:16px;background:linear-gradient(135deg,#11263b 0%,#1d3e4d 55%,#2c5b50 100%);color:#fff;overflow:hidden}
+.fut-hero:after{content:'';position:absolute;right:-90px;top:-110px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.12),rgba(255,255,255,0) 68%);pointer-events:none}
+.fut-hero-k{font-size:12px;letter-spacing:.18em;color:#a9d9d0;font-weight:700}
+.fut-hero-title{font-size:28px;line-height:1.3;font-weight:800;margin:7px 0 4px;letter-spacing:.02em}
+.fut-hero-sub{margin:0;max-width:820px;color:#d4e3e6;font-size:13px;line-height:1.7}
+.fut-now{display:grid;grid-template-columns:1fr 1fr 1.35fr;gap:10px;margin:16px 0 10px}
+.fut-now>div{padding:10px 12px;border:1px solid rgba(255,255,255,.16);border-radius:10px;background:rgba(255,255,255,.07)}
+.fut-now span{display:block;font-size:11px;color:#a9c6c9;letter-spacing:.08em}
+.fut-now b{display:block;margin-top:3px;font-size:14px;color:#fff;line-height:1.55}
+.fut-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.fut-stat{padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.11)}
+.fut-stat span{display:block;font-size:11px;color:#b4cdd1}
+.fut-stat b{display:block;font-size:19px;line-height:1.35;color:#fff;font-variant-numeric:tabular-nums}
+.fut-stat i{display:block;font-style:normal;font-size:11px;color:#b4cdd1;margin-top:1px}
+.fut-eta{font-size:11.5px;line-height:1.6;color:#c2d7da;margin:11px 0 0}
+.fut-h2{margin-top:22px !important}
+.fut-note{font-size:13px;color:#5f6b78;line-height:1.75;margin:-2px 0 10px}
+.fut-cmp-wrap{overflow:auto;border:1px solid #dfe4ea;border-radius:12px;background:#fff;margin:0 0 8px}
+table.fut-cmp{width:100%;min-width:820px;border-collapse:collapse;margin:0;font-size:12.5px}
+table.fut-cmp th{position:static !important;top:auto !important;background:#f3f6f8 !important;color:#334155;font-size:12px;letter-spacing:.03em;text-align:left;padding:10px 12px;border-bottom:1px solid #dfe4ea;white-space:nowrap}
+table.fut-cmp td{padding:10px 12px;border-bottom:1px solid #eef1f4;vertical-align:top;line-height:1.6;color:#334155}
+table.fut-cmp tr:last-child td{border-bottom:0}
+table.fut-cmp td.ver{font-weight:700;color:#172033;white-space:nowrap}
+table.fut-cmp td.lag{white-space:nowrap;font-variant-numeric:tabular-nums;color:#334155}
+table.fut-cmp tr.st-next td{background:#fbfcf8}
+table.fut-cmp tr.st-skip td{color:#98a1ac}
+table.fut-cmp tr.st-live td.ver:before{content:'● ';color:#2f855a}
+table.fut-cmp tr.st-next td.ver:before{content:'○ ';color:#3b6ea5}
+table.fut-cmp tr.st-skip td.ver:before{content:'– ';color:#a3aab4}
+.fut-pill{display:inline-block;font-size:11px;line-height:1.5;padding:1px 7px;border-radius:99px;margin-right:4px;font-weight:700;white-space:nowrap}
+.fut-pill.p-live{background:#dcfce7;color:#166534}
+.fut-pill.p-next{background:#dbeafe;color:#1d4ed8}
+.fut-pill.p-skip{background:#eef0f3;color:#667085}
+.fut-focus-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 8px}
+.fut-focus{border:1px solid #dfe4ea;border-top:4px solid #64748b;border-radius:12px;padding:12px 13px;background:#fff;box-shadow:0 2px 8px rgba(15,23,42,.035)}
+.fut-focus-h{display:flex;align-items:center;gap:7px;margin-bottom:7px}
+.fut-focus-h b{font-size:13px;color:#1c2733;line-height:1.3}
+.fut-focus-tag{display:inline-block;font-size:11px;font-weight:800;padding:1px 6px;border-radius:5px;background:#eef2f6;color:#334155;white-space:nowrap}
+.fut-focus ul{margin:0;padding-left:16px}
+.fut-focus li{font-size:12px;line-height:1.68;color:#4a5663;margin:0 0 4px}
+.fut-focus li:last-child{margin-bottom:0}
+.fut-focus.f-skill{border-top-color:#d97706;background:linear-gradient(180deg,#fffaf3,#fff 72px)}
+.fut-focus.f-skill .fut-focus-tag{background:#ffedd5;color:#9a3412}
+.fut-focus.f-story{border-top-color:#4f46e5;background:linear-gradient(180deg,#f5f6ff,#fff 72px)}
+.fut-focus.f-story .fut-focus-tag{background:#e0e7ff;color:#3730a3}
+.fut-focus.f-dungeon{border-top-color:#15803d;background:linear-gradient(180deg,#f4fbf5,#fff 72px)}
+.fut-focus.f-dungeon .fut-focus-tag{background:#dcfce7;color:#166534}
+.fut-focus.f-gear{border-top-color:#be185d;background:linear-gradient(180deg,#fff5fa,#fff 72px)}
+.fut-focus.f-gear .fut-focus-tag{background:#fce7f3;color:#9d174d}
+.fut-filter{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 12px}
+.fut-filter button{border:1px solid #d7dee7;background:#fff;color:#3b4a5a;border-radius:99px;padding:5px 11px;font-size:12px;cursor:pointer;line-height:1.5}
+.fut-filter button em{font-style:normal;font-size:11px;color:#8a96a3;margin-left:2px}
+.fut-filter button:hover{border-color:#9db8d6;background:#f5f9ff}
+.fut-filter button.on{background:#1f3d4f;border-color:#1f3d4f;color:#fff}
+.fut-filter button.on em{color:#bcd4d9}
+.fut-sec{margin:0 0 4px}
+.fut-sec-h{display:flex;align-items:baseline;gap:10px;margin:16px 0 9px;padding-bottom:6px;border-bottom:2px solid #e4e9ee}
+.fut-sec-h h2{font-size:18px;margin:0;color:#1b2836}
+.fut-sec-h span{font-size:12px;color:#7c8794}
+.fut-ev{position:relative;border:1px solid #dfe4ea;border-left:5px solid #64748b;border-radius:12px;padding:13px 15px 12px;margin:0 0 11px;background:#fff;box-shadow:0 2px 8px rgba(15,23,42,.035)}
+.fut-ev.ev-skill{border-left-color:#d97706;background:linear-gradient(90deg,#fff7ed 0,#fff 180px)}
+.fut-ev.ev-story{border-left-color:#4f46e5;background:linear-gradient(90deg,#f3f4ff 0,#fff 180px)}
+.fut-ev.ev-dungeon{border-left-color:#15803d;background:linear-gradient(90deg,#f1fbf3 0,#fff 180px)}
+.fut-ev.ev-gear{border-left-color:#be185d;background:linear-gradient(90deg,#fff3f9 0,#fff 180px)}
+.fut-ev.ev-system{border-left-color:#0369a1;background:linear-gradient(90deg,#f0f9ff 0,#fff 180px)}
+.fut-ev-top{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-bottom:5px}
+.fut-date{font-size:12px;font-variant-numeric:tabular-nums;color:#64748b;font-weight:600}
+.fut-server{display:inline-block;font-size:11px;font-weight:800;padding:1px 7px;border-radius:99px;line-height:1.5}
+.fut-server.s-cn{background:#fee2e2;color:#b91c1c}
+.fut-server.s-tw{background:#dbeafe;color:#1d4ed8}
+.fut-server.s-kr{background:#ede9fe;color:#6d28d9}
+.fut-ver{font-size:11.5px;font-weight:700;color:#334155;background:#f1f5f9;border-radius:5px;padding:1px 7px}
+.fut-tags{display:inline-flex;flex-wrap:wrap;gap:4px}
+.fut-tag{display:inline-block;font-size:11px;font-weight:800;padding:1px 7px;border-radius:5px;line-height:1.55;letter-spacing:.02em}
+.fut-tag.t-skill{background:#ffedd5;color:#9a3412;border:1px solid #fdba74}
+.fut-tag.t-story{background:#e0e7ff;color:#3730a3;border:1px solid #a5b4fc}
+.fut-tag.t-dungeon{background:#dcfce7;color:#166534;border:1px solid #86efac}
+.fut-tag.t-gear{background:#fce7f3;color:#9d174d;border:1px solid #f9a8d4}
+.fut-tag.t-system{background:#e0f2fe;color:#075985;border:1px solid #7dd3fc}
+.fut-tag.t-tw{background:#dbeafe;color:#1e40af;border:1px solid #93c5fd}
+.fut-tag.t-future{background:#ede9fe;color:#5b21b6;border:1px solid #c4b5fd}
+.fut-ev h3{font-size:16px;line-height:1.45;margin:0 0 4px;color:#142131}
+.fut-lead{font-size:13px;line-height:1.72;color:#364454;margin:0 0 7px}
+.fut-points{margin:0 0 7px;padding-left:18px}
+.fut-points li{font-size:12.5px;line-height:1.72;color:#43505e;margin:0 0 5px}
+.fut-points li:last-child{margin-bottom:0}
+.fut-src{font-size:11px;line-height:1.6;color:#8a96a3;padding-top:6px;border-top:1px dashed #e5eaf0}
+.fut-src a{color:#5a7ca0;text-decoration:none;margin-right:2px}
+.fut-src a:hover{text-decoration:underline}
+.fut-empty{display:none;font-size:13px;color:#8a96a3;padding:10px 2px}
+@media(max-width:980px){
+  .fut-focus-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fut-now{grid-template-columns:1fr 1fr}
+  .fut-now>div:last-child{grid-column:1/-1}
+}
+@media(max-width:680px){
+  .fut-hero{padding:17px 15px 14px;border-radius:13px}
+  .fut-hero-title{font-size:23px}
+  .fut-stats{grid-template-columns:1fr 1fr}
+  .fut-focus-grid{grid-template-columns:1fr}
+  .fut-now{grid-template-columns:1fr}
+  .fut-now>div:last-child{grid-column:auto}
+  .fut-sec-h{flex-direction:column;gap:1px;align-items:flex-start}
+  .fut-ev{padding:12px 12px 11px}
+  .fut-ev h3{font-size:15px}
+}
 </style>
 </head>
 <body>
@@ -1339,6 +1447,7 @@ table.g-weap-tbl td:first-child{min-width:150px}
     <button type="button" data-m="pet">宠物</button>
     <button type="button" data-m="cards">卡片库 · 配装</button>
     <button type="button" data-m="dungeon">副本</button>
+    <button type="button" data-m="future">未来视</button>
     <button type="button" data-m="links">常用链接</button>
   </div>
 </div>
@@ -1399,8 +1508,17 @@ table.g-weap-tbl td:first-child{min-width:150px}
       <div class="gcard" data-go="#/ro/pet"><b>宠物</b><div class="gsub only">捕获、孵化、满足感、亲密度、喂食时机、自动喂食与进化</div></div>
       <div class="gcard" data-go="#/ro/cards"><b>卡片库 · 配装</b><div class="gsub only">按部位/系别查效果，附官方核实与差异标注</div></div>
       <div class="gcard" data-go="#/ro/dungeon"><b>副本</b><div class="gsub only">9 个副本条目：等级门槛、入场方式、奖励与注意事项 · 2026-12-21</div></div>
+      <div class="gcard" data-go="#/ro/future"><b>未来视</b><div class="gsub only">国服 / 台服版本对照；技能改版、新主线、新副本、新装备高亮时间线</div></div>
       <div class="gcard" data-go="#/ro/links"><b>常用链接</b><div class="gsub only">RO百宝箱资料库：物品、卡片、怪物、转蛋、附魔与数据表</div></div>
     </div>
+  </div>
+</div>
+
+<div id="v-future" class="page">
+  <div class="wrap2">
+    <div class="arch-back" data-go="#/ro">← 仙境传说</div>
+    <h1>台服未来视 <span class="badge g">国服对照</span></h1>
+    <div id="futureBody"></div>
   </div>
 </div>
 
@@ -3470,6 +3588,10 @@ const SITE_GAMES = [
         "title": "任务"
       },
       {
+        "id": "future",
+        "title": "未来视"
+      },
+      {
         "id": "dungeon",
         "title": "副本"
       },
@@ -3511,6 +3633,8 @@ const SITE_GAMES = [
       "pages/gear/gear_exchange.js",
       "pages/gear/gear.js",
       "pages/quests/quests_data.js",
+      "pages/future/future_data.js",
+      "pages/future/future.js",
       "pages/quests/quests.js",
       "pages/dungeon/dungeons_data.js",
       "pages/dungeon/dungeon_page.js",
@@ -3582,7 +3706,7 @@ const SITE_GAMES = [
 /* ===== core: router ===== */
 
 /* ===== 站点路由 ===== */
-const PAGES={home:'#v-home',ro:'#v-ro',links:'#v-links',archive:'#v-archive',magegear:'#v-magegear',marketbuilds:'#v-marketbuilds',enchant:'#v-enchant',daidai:'#v-daidai',level:'#v-level',pet:'#v-pet',status:'#v-status',dungeon:'#v-dungeon',gear:'#v-gear',market:'#v-market',quests:'#v-quests',cards:'#v-cards',ef:'#v-ef',yy:'#v-yy'};
+const PAGES={home:'#v-home',ro:'#v-ro',links:'#v-links',archive:'#v-archive',magegear:'#v-magegear',marketbuilds:'#v-marketbuilds',enchant:'#v-enchant',daidai:'#v-daidai',level:'#v-level',pet:'#v-pet',status:'#v-status',dungeon:'#v-dungeon',gear:'#v-gear',market:'#v-market',quests:'#v-quests',future:'#v-future',cards:'#v-cards',ef:'#v-ef',yy:'#v-yy'};
 const LEVEL_ALIAS={eden:1,illus:1,plan:1,daily:1};
 function parseHash(){
   const h=(location.hash||'#/');
@@ -9303,6 +9427,390 @@ const GEAR_EXCHANGE = (function(){
 /* ===== ro: pages/quests/quests_data.js ===== */
 /* 由 scripts/build_quests_data.py 自动从 EP18/EP19/EP20主线任务流程_文字版.md 生成，请勿手改 */
 const QUESTS_DATA = {"ep18":{"key":"ep18","title":"EP18「祈祷的方向」主线任务流程","intro":"适用：国服《仙境传说：起源》EP18 主线  \n说明：按常见图文攻略 + 国服任务结构整理；部分 NPC 译名国台服略有差异，进游戏以任务追踪/头顶名字为准。","chapters":[{"id":"q-ep18-01","num":"01","title":"前置准备","steps":0,"html":"<ul class=\"q-ul\"><li><strong>等级</strong>：Base Lv 170</li><li><strong>前置任务</strong>：完成 EP17.2「追踪幻影」，以及拉赫神殿相关前置</li><li><strong>建议携带</strong>：<ul class=\"q-ul\"><li>强韧木藤条 ×1（修运输车用；若顺路做「宝可梦大战」支线，再多备 1 根）</li><li>肉 ×1</li><li>钢铁 ×4（3 个交主线，1 个交每日）</li><li>550 Zeny（后面买净化圣物）</li></ul></li><li><strong>接取地点</strong>：霸肋门德大宅，飞机场旁房间（EP17.2 结尾处），找【聪明的爱丽】</li><li>接取后获得 <strong>懒洋洋爱丽人偶帽</strong>，后续大部分对话都要戴着它；只做到需要交任务时再摘。</li></ul>\n<h3 class=\"q-subhead\">流程速览</h3><div class=\"q-overview\"><div class=\"q-ov\"><span class=\"q-ovn\">1</span><span>大宅接任务 → 拉赫 → 菲依雅大神殿 → 拉赫城连环对话</span></div><div class=\"q-ov\"><span class=\"q-ovn\">2</span><span>单人欧兹迷宫 → 进入灰狼村 → 解锁日常、凑声望</span></div><div class=\"q-ov\"><span class=\"q-ovn\">3</span><span>灰狼森林清任务 → 再进欧兹迷宫 → 拉赫买圣物 → 伊达平原</span></div><div class=\"q-ov\"><span class=\"q-ovn\">4</span><span>托尔军事基地 → 狼群的聚集地 → 神殿</span></div><div class=\"q-ov\"><span class=\"q-ovn\">5</span><span>大神官别墅 → 神殿交任务，主线结束</span></div></div>"},{"id":"q-ep18-02","num":"02","title":"一、开场：大宅 → 拉赫 → 菲依雅大神殿","steps":7,"html":"<div class=\"q-steps\"><div class=\"q-step\"><span class=\"q-num\">1</span><div class=\"q-txt\">到霸肋门德大宅飞机场旁房间找【聪明的爱丽】，拿到 <strong>懒洋洋爱丽人偶帽</strong>，戴上。</div></div><div class=\"q-step\"><span class=\"q-num\">2</span><div class=\"q-txt\">前往 <strong>拉赫</strong>，依次与【演说家】→【焦躁的神官】→【焦躁的神官（选第 1 个选项）】对话，获得 <strong>紫水晶碎片×20</strong>。</div></div><div class=\"q-step\"><span class=\"q-num\">3</span><div class=\"q-txt\">前往 <strong>菲依雅大神殿</strong>，与【焦躁的神官】对话；按指引走到第二处，再与【焦躁的神官】对话，获得 <strong>紫水晶碎片×30</strong>（此时共 50 个）。</div></div><div class=\"q-step\"><span class=\"q-num\">4</span><div class=\"q-txt\">进入 <strong>神殿圣域 1 层 北边地区</strong>：可用世界移动券进 <code>ra_san01</code>，或完成「阴霾的神殿」前置后找 NPC 进入。走到中间传送点进去。</div></div><div class=\"q-step\"><span class=\"q-num\">5</span><div class=\"q-txt\">打开 <code>Alt+U</code> 勾选【尼乐研】NPC 导航，跟随找到 NPC；到达后依次与【丹特】→【尼尔】→【菲依雅祭祀】对话。</div></div><div class=\"q-step\"><span class=\"q-num\">6</span><div class=\"q-txt\">按指引找【尼乐研】对话。</div></div><div class=\"q-step\"><span class=\"q-num\">7</span><div class=\"q-txt\">再按指引找【尼尔】对话。</div></div></div>"},{"id":"q-ep18-03","num":"03","title":"二、拉赫城连环对话 → 单人欧兹迷宫","steps":5,"html":"<div class=\"q-steps\"><div class=\"q-step\"><span class=\"q-num\">8</span><div class=\"q-txt\">回到 <strong>拉赫</strong>，按任务追踪依次对话： <strong>村民 ×3 → 马蓝 → 米里亚姆 → 商人 → 商人 → 米里亚姆 → 马蓝 → 商人 → 米里亚姆 → 饺子 → 马克 → 马蓝 → 商人 → 箱子</strong>。 完成后从左侧传送点出城。</div></div><div class=\"q-step\"><span class=\"q-num\">9</span><div class=\"q-txt\">出城后与上方【商人】对话。</div></div><div class=\"q-step\"><span class=\"q-num\">10</span><div class=\"q-txt\">按地图继续向左过两张图，到欧兹迷宫入口；<strong>建单人队伍</strong>，与【商人】对话进入单人副本 <strong>欧兹迷宫</strong>。</div></div><div class=\"q-step\"><span class=\"q-num\">11</span><div class=\"q-txt\">副本内流程：<ul class=\"q-sub\"><li>依次与 3 个【米里亚姆】对话；</li><li>跟着她过桥，在左侧击杀 2 只【灰烬蟾蜍】；</li><li>往下找【马蓝】对话，再跟随到下一处【马蓝】；</li><li>击杀刷出的【灰烬蟾蜍】和【抓手】，等 NPC 对话结束；</li><li>到出口找【马蓝】对话，点击【绳索】出副本（路上的马蓝可无视）。</li></ul></div></div><div class=\"q-step\"><span class=\"q-num\">12</span><div class=\"q-txt\">出副本后点击门口【黄色泡泡】触发对话；再到左下角依次与【马蓝】→【伊姆里尔】→【马蓝】对话，被传送进 <strong>灰狼村</strong>。</div></div></div>"},{"id":"q-ep18-04","num":"04","title":"三、灰狼村：解锁日常与凑声望","steps":1,"html":"<div class=\"q-steps\"><div class=\"q-step\"><span class=\"q-num\">13</span><div class=\"q-txt\">进村后： 【艾贝尔】→【爱希尔】→【史卡尼亚】→【朱蓝】【卡亚尔】【雷德潇】→【亚贺】→【艾莎】【灰太狼】（交 <strong>肉×1</strong>） 获得 <strong>紫水晶碎片×10</strong>；回【史卡尼亚】对话再得 <strong>10 个</strong>，并接每日任务：击杀灰烬波利 20 只。<ul class=\"q-sub\"><li>找【伊姆里尔】对话，获得 <strong>紫水晶碎片×50</strong>；再对话一次。</li><li>按顺序跑一圈解锁任务：</li><li>【民俗学者 谷德罗】→【哈扎尔】，点击【运输车】修理，重复对话直到修好（消耗 <strong>强韧木藤条×1</strong>），再与【哈扎尔】对话。</li><li>【布丹】【狄娜乐】→【埃泽基尔】→【亚米拉】→【莎妮娜】→【艾璐音】→【老人】→【民俗学者 谷德罗】，获得 <strong>紫水晶碎片×20</strong>。</li><li>找【埃泽基尔】连续对话 4 次：第 2 次交 <strong>钢铁×3</strong>；第 3 次得 <strong>紫水晶碎片×20</strong>；第 4 次接每日任务（需要 <strong>钢铁×1 + 坚不可摧结晶×10</strong>，结晶打灰狼掉落）。</li><li>从右下角传送点出村，到 <strong>灰狼村外</strong>。</li></ul></div></div></div>\n<div class=\"q-note\"><p><strong>声望卡点</strong>：主线推进到中段会要求灰狼村声望达标（约 1000）。<br>低战力路线：优先做 <strong>送水、找小卡拉米、蛤蟆洞</strong> 3 个低难度日常，基本就能凑够；打不过的支线可以先放，少掉的声望用次日送水补。<br>无战斗支线「宝可梦大战」需要消耗 <strong>强韧木藤条×1</strong>，可顺手做来补声望。</p></div>"},{"id":"q-ep18-05","num":"05","title":"四、灰狼森林清场 → 喜羊羊","steps":1,"html":"<div class=\"q-steps\"><div class=\"q-step\"><span class=\"q-num\">14</span><div class=\"q-txt\">在灰狼村外按顺序：<ul class=\"q-sub\"><li>与【露营者】对话，选 <strong>第 4 个选项「让灰狼丛林更安全」</strong>；</li><li>与【运输车】对话，按指引找【魔羌】触发对话；</li><li>此图完成 4 件事：</li><li>击杀灰烬波利 ×20</li><li>击杀灰狼，收集 <strong>坚不可摧结晶×10</strong></li><li>击杀本地图魔物 ×30</li><li>收集陷阱里的猎物 ×5（陷阱点位看地图上的 × 标记，3 种猎物合计 5 个即可）</li><li>找【灰狼】对话，选 <strong>第 1 个选项「给卡米尔战斗建议」</strong>；之后一直选第 1 个选项直到击败灰狼。失败就重新对话再打；击杀后与【卡米尔】对话。</li><li>从下方传送点过图，完成 <strong>击杀风火老鹰×30</strong>；再从上方传送点回到前一张图。</li><li>找【喜羊羊】触发对话，然后去 <strong>欧兹迷宫入口</strong>，点击【绳索】进入迷宫。</li></ul></div></div></div>"},{"id":"q-ep18-06","num":"06","title":"五、欧兹迷宫二进 → 回拉赫买圣物","steps":6,"html":"<div class=\"q-steps\"><div class=\"q-step\"><span class=\"q-num\">15</span><div class=\"q-txt\">迷宫内依次：<ul class=\"q-sub\"><li>与【伊姆里尔】→【箱子】→【泡泡】→【蒸汽出口孔】→【福尔斯】对话；</li><li>完成 <strong>击杀本地图魔物×10</strong>；</li><li>再与【福尔斯】→【箱子】→【伊姆里尔】对话。</li></ul></div></div><div class=\"q-step\"><span class=\"q-num\">16</span><div class=\"q-txt\">从下方传送点进入 <strong>欧兹迷宫 2 层</strong>：<ul class=\"q-sub\"><li>与右侧【泡泡】对话；</li><li>向下找【老人】对话；</li><li>完成后自行回 <strong>拉赫</strong>。</li></ul></div></div><div class=\"q-step\"><span class=\"q-num\">17</span><div class=\"q-txt\">在拉赫：<ul class=\"q-sub\"><li>找【圣物销售员】，花 <strong>550 Zeny</strong> 买 <strong>净化圣物×1</strong>；</li><li>进旁边传送点，与房间里的【服务员】对话；</li><li>出门找【商店老板】，选 <strong>第 3 个选项「黄瓜优格酱」</strong>，从左侧传送点出去。</li></ul></div></div><div class=\"q-step\"><span class=\"q-num\">18</span><div class=\"q-txt\">出门直接与【胡林】对话。</div></div><div class=\"q-step\"><span class=\"q-num\">19</span><div class=\"q-txt\">过图到下一张图，先与门口【胡林】对话；再到地图上的 <strong>欧兹迷宫入口</strong>，点击【绳索】进迷宫，与门口【胡林】对话，再点里面的【绳索】出迷宫。</div></div><div class=\"q-step\"><span class=\"q-num\">20</span><div class=\"q-txt\">在迷宫门口：<ul class=\"q-sub\"><li>与【胡林】对话；</li><li>与【门卫】对话，获得 <strong>紫水晶碎片×3</strong>；</li><li>再与【胡林】对话，被传送回 <strong>灰狼村</strong>。</li></ul></div></div></div>"},{"id":"q-ep18-07","num":"07","title":"六、灰狼村集中交任务 → 拉赫 → 伯仁斯 → 托尔军事基地","steps":5,"html":"<div class=\"q-steps\"><div class=\"q-step\"><span class=\"q-num\">21</span><div class=\"q-txt\">回村后按顺序交任务：<ul class=\"q-sub\"><li>【胡林】→ 紫水晶碎片×20</li><li>【爱希尔】→ 紫水晶碎片×20</li><li>【伊姆里尔】→ 紫水晶碎片×20，并接欧兹迷宫 2 个每日任务（170 级 / 200 级限定）</li><li>【史卡尼亚】→ 紫水晶碎片×3</li><li>【亚贺】→【亚贺】→【朱蓝】→ 紫水晶碎片×20</li><li>【哈扎尔】→【饮用水水桶】（拿水桶）→【布丹】→ 紫水晶碎片×20</li><li>【埃泽基尔】→ 紫水晶碎片×3</li><li>【艾璐音】→ 紫水晶碎片×20</li><li>从 1 号传送点出村，与地图上 4 个【泡泡】对话后回村找【哈扎尔】→ 紫水晶碎片×20</li><li>【村落少年】→ 按顺序【苏阿德】→【土著老人】→【热血青年】→【热血壮年】→【小气的青年】→【苏阿德】→【米里亚姆】，获得紫水晶碎片×40；再找【激进的青年】。</li></ul></div></div><div class=\"q-step\"><span class=\"q-num\">22</span><div class=\"q-txt\">自行回 <strong>拉赫</strong>，找【大胡子 杰克】，选 <strong>第 2 个选项「臭蒲公英」</strong>。</div></div><div class=\"q-step\"><span class=\"q-num\">23</span><div class=\"q-txt\">前往 <strong>伯仁斯</strong>，找【丹德隆】对话。</div></div><div class=\"q-step\"><span class=\"q-num\">24</span><div class=\"q-txt\">前往 <strong>托尔火山 1 层</strong>，与中间【马蓝】对话进入军事基地；沿小路走到最里面再与【马蓝】对话，开启多人副本 <strong>托尔军事基地</strong>（有完回主教可让主教当队长，副本可集结）。</div></div><div class=\"q-step\"><span class=\"q-num\">25</span><div class=\"q-txt\">军事基地内：<ul class=\"q-sub\"><li>与【马蓝】对话；</li><li>依次到 2→3→4 号点的【锁定装置（桶状）】对话并读条；</li><li>5 号点自动触发【米里亚姆】【马蓝】对话，要求收集 <strong>5 个档案</strong>（位置看地图 × 标记）；</li><li>回 5 号点找【米里亚姆】【马蓝】对话出本，获得 <strong>紫水晶碎片×50</strong>。</li></ul></div></div></div>"},{"id":"q-ep18-08","num":"08","title":"七、狼群的聚集地 → 神殿 → 尼乐研","steps":6,"html":"<div class=\"q-steps\"><div class=\"q-step\"><span class=\"q-num\">26</span><div class=\"q-txt\">回 <strong>灰狼村</strong>，找【苏阿德】→【箱子】→【拉马库斯】对话，获得 <strong>紫水晶碎片×30</strong>。</div></div><div class=\"q-step\"><span class=\"q-num\">27</span><div class=\"q-txt\">自行去 <strong>拉赫</strong>，找【普通人】对话，开启多人副本 <strong>狼群的聚集地</strong>（可集结）。</div></div><div class=\"q-step\"><span class=\"q-num\">28</span><div class=\"q-txt\">进本后：<ul class=\"q-sub\"><li>与【米里亚姆】对话，跟随移动，自动对话结束后与【苏阿德】对话；</li><li>按指引进 3 号传送点。</li></ul></div></div><div class=\"q-step\"><span class=\"q-num\">29</span><div class=\"q-txt\">神殿内：<ul class=\"q-sub\"><li>与【神殿护卫】对话，清怪；</li><li>按地图依次到 2→3→4 号点找【拉马库斯】对话并清怪；</li><li>5 号点找【米里亚姆】对话；</li><li>6 号点找【米里亚姆】对话、清怪、再对话；</li><li>从 7 号传送点离开神殿。</li></ul></div></div><div class=\"q-step\"><span class=\"q-num\">30</span><div class=\"q-txt\">按指引到下一张图，找【米里亚姆】【苏阿德】对话，清怪；再与【米里亚姆】对话，从 3 号传送点出副本。</div></div><div class=\"q-step\"><span class=\"q-num\">31</span><div class=\"q-txt\">出本后与【尼乐研】对话，获得 <strong>紫水晶碎片×60</strong>。</div></div></div>"},{"id":"q-ep18-09","num":"09","title":"八、大神官别墅 → 主线收尾","steps":3,"html":"<div class=\"q-steps\"><div class=\"q-step\"><span class=\"q-num\">32</span><div class=\"q-txt\">前往 <strong>欧兹迷宫 1 层</strong>（拉赫左左），点击【绳索】进入：<ul class=\"q-sub\"><li>可先做 170 级每日（击杀魔物）；</li><li>从 2 号传送点进 <strong>欧兹迷宫 2 层</strong> 做 200 级每日；</li><li>回 1 层，到 3 号点【约定地点】对话，点【艾拉】开启多人副本 <strong>大神官的别墅</strong>（可集结）。</li></ul></div></div><div class=\"q-step\"><span class=\"q-num\">33</span><div class=\"q-txt\">别墅内路线：<ul class=\"q-sub\"><li>点【米里亚姆】触发对话，再点一次让她行动；</li><li>先左找【别墅佣人】对话，再右上找【别墅佣人】对话，击杀出现的 2 只魔物；</li><li>回【米里亚姆】对话；</li><li>清地图上 <strong>5 组魔物</strong> → 5 号点找【米里亚姆】；</li><li>拿 6 号点【银钥匙】→ 开 7 号点【锁着的门】清怪 → 拿 8 号点【金钥匙】；</li><li>9 号点找【米里亚姆】→ 10 号点【别墅员工】对话；</li><li>回 9 号点【米里亚姆】→ 开右侧【锁住的门】，清 <strong>5 组魔物</strong>；</li><li>12 号点左、右【华丽的骑士】各点 1 次，再点中间【华丽的门】；</li><li>与 13 号点 5 个【泡泡】中的任意一个对话，直到出现门打开的特效；</li><li>进 14 号点【优雅的门】，上走与 15 号点【舒朗】对话，击杀 <strong>舒朗（约 2350 万血）</strong>；</li><li>继续上走与 16 号点【神官尤斯】对话，击杀 <strong>死而复生的舒朗</strong> 和 <strong>欺瞒之神</strong>；</li><li>下走与 17 号点【米里亚姆】对话，从传送点离开副本。</li></ul></div></div><div class=\"q-step\"><span class=\"q-num\">34</span><div class=\"q-txt\"><strong>出本后不要点泡泡，会传回副本！</strong> 调整角度点【马蓝】对话，被传送到神殿。<ul class=\"q-sub\"><li>按 <code>Alt+U</code> 指引找【米里亚姆】；</li><li>把 <strong>懒洋洋爱丽人偶帽卸到背包</strong>；</li><li>与【米里亚姆】【爱丽的形象】对话，获得 <strong>紫水晶碎片×180</strong>。</li><li><strong>EP18 主线完成。</strong></li></ul></div></div></div>"},{"id":"q-ep18-10","num":"10","title":"九、收尾与可选日常","steps":2,"html":"<div class=\"q-steps\"><div class=\"q-step\"><span class=\"q-num\">35</span><div class=\"q-txt\">回 <strong>灰狼村</strong>，提交 170 级 / 200 级击杀魔物每日，获得 <strong>紫水晶碎片×3×2</strong>。</div></div><div class=\"q-step\"><span class=\"q-num\">36</span><div class=\"q-txt\">（可选）去 <strong>拉赫</strong> 找【普通人】→ 与身边【神官】对话选 <strong>「两者都做」</strong> → 再与【神官】对话开启多人副本 <strong>圣所净化</strong> → 通关后找【普通人】交付，获得 <strong>紫水晶碎片×4×2</strong>。</div></div></div>"},{"id":"q-ep18-11","num":"11","title":"低战力省事提示","steps":0,"html":"<ul class=\"q-ul\"><li>全程优先跟任务追踪，能绕的怪就绕，主线副本不必特意刷装备。</li><li>170 级打不动时，优先做 <strong>送水、找小卡拉米、蛤蟆洞</strong>，配合乐园看板经验，可一路慢慢升到 200 级四转。</li><li>主线后半段（托尔军事基地、狼群聚集地、大神官别墅）建议四转 225 级后再打，或直接组四转大佬带；这几个副本没有进度同步要求。</li><li>别墅 Boss：舒朗前用圣属性打更省力；二阶段注意暗属性应对。高等级可秒杀，规避石化/混乱等异常。</li></ul>"}],"totalSteps":36,"totalChapters":11},"ep19":{"key":"ep19","title":"EP19「雪花之地 伊斯加尔特」主线任务流程","intro":"适用：国服《仙境传说：起源》EP19 主线  \n流程按 Ginyuki's RO Note《EP 19《雪花之地》导航笔记》整理；NPC 译名以国服任务追踪为准。","chapters":[{"id":"q-ep19-01","num":"01","title":"前置条件与准备","steps":0,"html":"<ul class=\"q-ul\"><li><strong>等级</strong>：Base Lv 200 以上。</li><li><strong>前置任务</strong>：完成 EP18「祈祷的方向」；验证方式为「懒洋洋爱丽人偶帽」是否已换成「(服饰)懒洋洋的爱丽人偶」。</li><li><strong>建议道具</strong>：蠕虫低级魔力核心约 50 个。蠕虫变身卷轴可在被冰冻的鳞片丘陵找「日光」，用蠕虫低级魔力核心 2 个 + 2,000 Zeny 换取。</li><li><strong>传送点或地图移动券</strong>：冰霜之城（可 /memo）。</li><li><strong>建议</strong>：<ul class=\"q-ul\"><li>先把任务栏 Alt+U 里的任务全部关掉眼睛（丢进保留中），查找当前任务更方便。</li><li>先开组队；除单人副本外，遇到副本就进队。</li><li>如果没有使用蠕虫变身卷轴，在蛇巢穴内与 NPC 对话会被丢到冰鳞冰川，可以利用这个快速离开。</li><li>地图上只看得到右下角四张图，其他地区在洞穴里。</li></ul></li></ul>"},{"id":"q-ep19-02","num":"02","title":"一、乘北风而来的访客","steps":5,"html":"<div class=\"q-steps\"><div class=\"q-step\"><span class=\"q-num\">1</span><div class=\"q-txt\"><code>/navi wolfvill 223/83</code>   前往灰狼村右下角找灰狼村居民对话。</div></div><div class=\"q-step\"><span class=\"q-num\">2</span><div class=\"q-txt\">乘北风而来的访客1　<code>/navi ba_in01 223/83</code>   到霸肋门德大宅庭院北边大宅，上楼右转最右上角的房间，与聪明的爱丽 → 克鲁斯对话。</div></div><div class=\"q-step\"><span class=\"q-num\">3</span><div class=\"q-txt\">对话结束后会自动传送到中央宫；进入右边房间，再和克鲁斯对话。</div></div><div class=\"q-step\"><span class=\"q-num\">4</span><div class=\"q-txt\">跟着导航进入走廊右手边尽头房间，跟尼西对话。</div></div><div class=\"q-step\"><span class=\"q-num\">5</span><div class=\"q-txt\">对话完后会自动传到霸肋门德大宅庭院；对话结束后跟着导航到九点钟方向飞空艇机坪，跟上面的领航员小姜对话搭乘。</div></div></div>"},{"id":"q-ep19-03","num":"03","title":"二、冰封之城相遇","steps":2,"html":"<div class=\"q-steps\"><div class=\"q-step\"><span class=\"q-num\">6</span><div class=\"q-txt\">上船之后，按顺序跟领航员小姜 → 雷拉尔 → 领航员小姜对话，会到达冰鳞尽头。</div></div><div class=\"q-step\"><span class=\"q-num\">7</span><div class=\"q-txt\">跟雷拉尔对话结束后，跟着导航前往冰封之城；进入后直直往内走，跟雷拉尔 → 守护者莱昂对话，取得雪花的花叶 40 个。   如果有存点，可以直接传送。</div></div></div>"},{"id":"q-ep19-04","num":"04","title":"三、白鹰巡逻队","steps":5,"html":"<div class=\"q-steps\"><div class=\"q-step\"><span class=\"q-num\">8</span><div class=\"q-txt\">前往冰封之城左边传送点前面，找巡逻队长对话，创建副本【MD：白鹰巡逻队】。   ※这边是主线流程，与副本本身任务不同。</div></div><div class=\"q-step\"><span class=\"q-num\">9</span><div class=\"q-txt\">直接前往副本十二点钟方向，靠近之后会出现导航，跟着导航找到可疑的青年对话。</div></div><div class=\"q-step\"><span class=\"q-num\">10</span><div class=\"q-txt\">对话完后，直接从左边的传送点离开副本。</div></div><div class=\"q-step\"><span class=\"q-num\">11</span><div class=\"q-txt\">往右上走，和可疑的青年对话，取得雪花的花叶 2 个、蠕虫变身卷轴。</div></div><div class=\"q-step\"><span class=\"q-num\">12</span><div class=\"q-txt\">回到冰封之城西边传送点前，找呼噜噜对话。</div></div></div>"},{"id":"q-ep19-05","num":"05","title":"四、雷基的作战计划","steps":2,"html":"<div class=\"q-steps\"><div class=\"q-step\"><span class=\"q-num\">13</span><div class=\"q-txt\">跟着导航到冰城的餐厅内，和奥莱利波蒂对话。</div></div><div class=\"q-step\"><span class=\"q-num\">14</span><div class=\"q-txt\">到冰鳞冰川西北边找到一群蠕虫们，使用蠕虫变身卷轴后和他们对话，并取得雪花的花叶 25 个。</div></div></div>"},{"id":"q-ep19-06","num":"06","title":"五、潜入蛇巢","steps":8,"html":"<div class=\"q-steps\"><div class=\"q-step\"><span class=\"q-num\">15</span><div class=\"q-txt\">进入蛇神的吐息 2F 三点钟方向角落，找变身成蠕虫的米莉安对话，并取得雪花的花叶 25 个。</div></div><div class=\"q-step\"><span class=\"q-num\">16</span><div class=\"q-txt\">跟着导航往左下进入蛇巢穴，依序和蠕虫祭司 → 蠕虫主教 → 蠕虫主教 → 蠕虫主教对话。   └ 开启每日任务。</div></div><div class=\"q-step\"><span class=\"q-num\">17</span><div class=\"q-txt\">和九点钟方向的蓉可儿对话。</div></div><div class=\"q-step\"><span class=\"q-num\">18</span><div class=\"q-txt\">到蛇神的吐息 2F 找变身成蠕虫的米莉安对话。</div></div><div class=\"q-step\"><span class=\"q-num\">19</span><div class=\"q-txt\">到蛇巢穴左下角找蠕虫祭司对话。</div></div><div class=\"q-step\"><span class=\"q-num\">20</span><div class=\"q-txt\">再和九点钟方向的蓉可儿 → 巴格 → 蓉可儿对话。</div></div><div class=\"q-step\"><span class=\"q-num\">21</span><div class=\"q-txt\">对话结束后，跟着导航往中间找雷基对话；到十一点钟方向的飞空艇处再找雷基对话。</div></div><div class=\"q-step\"><span class=\"q-num\">22</span><div class=\"q-txt\">到蛇神的吐息 2F 十二点钟方向找蠕虫警备兵对话，再往上找米莉安对话。</div></div></div>"},{"id":"q-ep19-07","num":"07","title":"六、潜入作战中期报告","steps":1,"html":"<div class=\"q-steps\"><div class=\"q-step\"><span class=\"q-num\">23</span><div class=\"q-txt\">回到冰城的餐厅内，和奥莱利波蒂对话，取得雪花的花叶 50 个。   └ 开启破坏飞空艇作战支线。</div></div></div>"},{"id":"q-ep19-08","num":"08","title":"七、寻找线索","steps":2,"html":"<div class=\"q-steps\"><div class=\"q-step\"><span class=\"q-num\">24</span><div class=\"q-txt\">到蛇巢找雷基对话；然后到地图上出现的星号（蓝点）处找文件，找完再回去找雷基对话。</div></div><div class=\"q-step\"><span class=\"q-num\">25</span><div class=\"q-txt\">和九点钟方向的蓉可儿对话。</div></div></div>"}],"totalSteps":25,"totalChapters":8},"ep20":{"key":"ep20","title":"EP20「不死者」主线任务流程","intro":"适用：国服《仙境传说：起源》EP20 主线（2026-10-13 上线）  \n说明：按台服/泰服官方主线流程整理，NPC 译名以国服任务追踪为准，关键步骤都标了地图代码和坐标。","chapters":[{"id":"q-ep20-01","num":"01","title":"前置准备","steps":0,"html":"<ul class=\"q-ul\"><li><strong>等级</strong>：Base Lv 215</li><li><strong>前置任务</strong>：完成 EP19 主线；如果用了 EP19 任务跳过券，仍需补做 EP19 支线「从地面寻找地底圣所」</li><li><strong>接取地点</strong>：冰封之城入口（<code>icecastle 27/126</code>），找<strong>呼噜噜</strong></li><li><strong>建议准备</strong>：<ul class=\"q-ul\"><li>蠕虫变身卷轴 ×3～5：EP20 潜入时反复要变身成 Rgan，提前在 EP19 日常换好</li><li>巨大暗灰羽毛×20：<code>jor_back5</code> 打灰冰风</li><li>可波的冠毛×30：<code>jor_back5</code> 打可波系</li><li>冰冻虫壳×3、亮闪闪海带茎×3：潜水白鹰任务要用，可到对应步骤再打</li><li>基础补给；进副本前记得存点</li></ul></li></ul>\n<h3 class=\"q-subhead\">流程速览</h3><div class=\"q-overview\"><div class=\"q-ov\"><span class=\"q-ovn\">1</span><span>呼噜噜 → 雷文 → 古代冰封峡谷调查 → 回城</span></div><div class=\"q-ov\"><span class=\"q-ovn\">2</span><span>冰封之城异象 → 「峡谷探索」副本 → 每日暗号</span></div><div class=\"q-ov\"><span class=\"q-ovn\">3</span><span>变 Rgan 潜入蛇巢 → 蛇神根部 → 蛇神神殿全员对话</span></div><div class=\"q-ov\"><span class=\"q-ovn\">4</span><span>蛇神迷宫 → 白猫 Nyar → 树枝巢 → 5 只精英 Rgan 术士</span></div><div class=\"q-ov\"><span class=\"q-ovn\">5</span><span>谣言调查 → 抓巴格 → 白猫 → 击退拉斯干德 → 回城收尾</span></div></div>"},{"id":"q-ep20-02","num":"02","title":"一、新的探索地点：古代冰封峡谷","steps":6,"html":"<div class=\"q-steps\"><div class=\"q-step\"><span class=\"q-num\">1</span><div class=\"q-txt\">到冰封之城入口（<code>icecastle 27/126</code>）找<strong>呼噜噜</strong>，得知发现了新洞窟入口；再去找雷文。</div></div><div class=\"q-step\"><span class=\"q-num\">2</span><div class=\"q-txt\">到冰封之城内部（<code>icas_in 262/202</code>）找<strong>雷文</strong>；讨论后决定调查古代冰封峡谷，解锁新地图（冰封湾 4/5/6 → 寄生洞）。</div></div><div class=\"q-step\"><span class=\"q-num\">3</span><div class=\"q-txt\">到霜花雪湾5 / 古代冰封峡谷（<code>jor_back5 353/73</code>）找<strong>雷拉尔</strong>，被传到安全处；再和雷拉尔对话，古冰风灰鹰突然袭击呼噜噜，雷拉尔把你传走。</div></div><div class=\"q-step\"><span class=\"q-num\">4</span><div class=\"q-txt\">再与雷拉尔对话，发现白鹰羽毛和 Rgan 的痕迹；前往安全点（<code>jor_safty1 195/327</code>）独自搜索。</div></div><div class=\"q-step\"><span class=\"q-num\">5</span><div class=\"q-txt\">回（<code>jor_back5 355/352</code>）找<strong>米里亚姆</strong>，被传到另一处安全点（<code>jor_safty1 328/324</code>）；发现 Rgan 没来得及装好的机器，雷基判断它在吸收冰封峡谷的魔力，建议先回城。</div></div><div class=\"q-step\"><span class=\"q-num\">6</span><div class=\"q-txt\">回城到（<code>icas_in 258/192</code>）向雷文汇报，把机器交给维尔古德研究；呼噜噜随后出现。   奖励：神圣猫咪胡须×20、冰封之城声望 90。</div></div></div>"},{"id":"q-ep20-03","num":"03","title":"二、冰封之城异象与「峡谷探索」","steps":5,"html":"<div class=\"q-steps\"><div class=\"q-step\"><span class=\"q-num\">7</span><div class=\"q-txt\">上楼到（<code>icas_in 259/219</code>）找呼噜噜 → 出门往上到（<code>icas_in 109/38</code>）对话 → 往西进上方第一间房（<code>icecastle 209/237</code>），调查可疑闪光 → 到（<code>icecastle 67/222</code>）找<strong>夏拉雷</strong>确认附近居民都在 → 回（<code>icas_in 259/219</code>）找呼噜噜，选第 1 项「也没什么特别的……」；维尔古德出现。</div></div><div class=\"q-step\"><span class=\"q-num\">8</span><div class=\"q-txt\">到（<code>icas_in 141/216</code>）找<strong>维尔古德</strong>，确认那是巴格制造的吸魔道具；决定去蛇巢要说法。   奖励：神圣猫咪胡须×20、冰封之城声望 90。</div></div><div class=\"q-step\"><span class=\"q-num\">9</span><div class=\"q-txt\">出城到入口，单组队找雷拉尔，进入剧情副本<strong>峡谷探索</strong>：跟雷拉尔走 → 遇 2 只白鹰，与蓝帽白鹰对话却被袭击传送 → 找雷拉尔（被囚禁）→ 巴格出现后离开 → 再找雷拉尔 → 白猫出现救出你 → 跟雷拉尔偷听巴格与神秘男子 → 跟白猫走 → 找雷拉尔，遇到会变成白鹰的 Rgan → 继续跟白猫逃 → 找雷拉尔，打开蛇巢方向的逃生门 → 拉斯干德、巴格出现 → 被传回冰封之城。</div></div><div class=\"q-step\"><span class=\"q-num\">10</span><div class=\"q-txt\">到城内（<code>icas_in 259/194</code>）找米里亚姆；雷基、雷文到场，雷文提议潜回蛇巢查清楚。   奖励：神圣猫咪胡须×20、冰封之城声望 90。</div></div><div class=\"q-step\"><span class=\"q-num\">11</span><div class=\"q-txt\">到（<code>icas_in 100/55</code>）找侦察兵奥里奥（Oriryo Trooper），他提议设置「每日暗号」分辨真假白鹰；接受后解锁每日任务<strong>今日暗号</strong>。</div></div></div>"},{"id":"q-ep20-04","num":"04","title":"三、潜入蛇巢：蛇神根部与神殿","steps":6,"html":"<div class=\"q-steps\"><div class=\"q-step\"><span class=\"q-num\">12</span><div class=\"q-txt\">找传送师 → 副本 → 蛇巢；按导航到（<code>jor_nest 37/266</code>）找<strong>雷基</strong>，再找呼噜噜；<strong>必须先使用蠕虫变身卷轴变成 Rgan</strong> 再对话，进入蛇神根部（<code>jor_root1</code>）。</div></div><div class=\"q-step\"><span class=\"q-num\">13</span><div class=\"q-txt\">在 <code>jor_root1</code> 与 Rgan 萨满对话并击败，接讨伐任务：大 Rgan 萨满×5（1 层原地）、蛇神教会萨满×5（2 层）。</div></div><div class=\"q-step\"><span class=\"q-num\">14</span><div class=\"q-txt\">清完到 2 层右上角隐藏传送点（<code>jor_root2 234/248</code>），到里面找雷基。   奖励：神圣猫咪胡须×10、冰封之城声望 60。</div></div><div class=\"q-step\"><span class=\"q-num\">15</span><div class=\"q-txt\">与米里亚姆对话；雷基和萨满出现；再与呼噜噜对话，雷基假扮萨满打开通往最上层的路。</div></div><div class=\"q-step\"><span class=\"q-num\">16</span><div class=\"q-txt\">到最上层（<code>jor_sanct 155/85</code>）找 Rgan 对话两次，要交<strong>蛇草莓×3</strong>：回 2 层看小地图「+」标记的采集点，点击有概率获得；交回（<code>jor_sanct 155/85</code>）→ 找下一个 Rgan（<code>jor_sanct 178/125</code>）拿「马力恢复装置」→ 再与左侧 Rgan 对话。   奖励：神圣猫咪胡须×20、冰封之城声望 90。</div></div><div class=\"q-step\"><span class=\"q-num\">17</span><div class=\"q-txt\">蛇神神殿跑图，把主线要求的 Rgan NPC 逐个对话：<ul class=\"q-sub\"><li><strong>艾利利甘德</strong>：第二轮选「那有点越界了」→「我不明白你什么意思」</li><li><strong>霍尔西比甘德</strong>：选「相信」→「对」→「假装怀疑」；交可波的冠毛×30</li><li><strong>戈米亚甘德</strong>：选「回答」→「是」→「我也这么想」→「拍 Gamirabagand 肩膀」</li><li><strong>帕莫舒甘德</strong>：对话后交巨大暗灰羽毛×20</li><li><strong>多尔利洛甘德</strong>：可接每日「沉默回答的例子」</li><li><strong>中级 Rgan 们</strong>：对话「中级 Rgan 的工作」→「打扫」→「得找点活干」；到左侧高塔（<code>jor_sanct 92/139</code>）叫醒 Numkasaigargand，再去左侧水洼叫醒 Narsioramigand；另外 3 个工作点在 2 层：仓库（<code>jor_safty2 314/250</code>）、废品堆（<code>302/355</code>）、垃圾场（<code>201/361</code>）</li><li><strong>萨雷克甘德</strong>（<code>jor_sanct 153/171</code>）：跟去秘密地点接特殊任务</li><li><strong>监督者</strong>（<code>jor_sanct 26/280</code>）：进最上方传送点，清掉蛇神守卫-P×2、蛇神守卫-Y×1，回来交任务；奖励神圣猫咪胡须×10、声望 60</li></ul></div></div></div>"},{"id":"q-ep20-05","num":"05","title":"四、蛇神迷宫与白猫","steps":3,"html":"<div class=\"q-steps\"><div class=\"q-step\"><span class=\"q-num\">18</span><div class=\"q-txt\">进蛇神迷宫到（<code>jor_maze 15/39</code>）被传走 → 与米里亚姆对话后离开 → 到（<code>jor_maze 19/146</code>）被传 → 与雷拉尔对话后被 Rgan 群冲散 → 离开到（<code>jor_maze 142/63</code>）波纹墙，进入个人副本。</div></div><div class=\"q-step\"><span class=\"q-num\">19</span><div class=\"q-txt\">副本流程：与 Rgan 主教对话 → 清 Heart Hunter 和守卫 → 与 Rgan 术士对话，被识破后开打 → 清光 → 再与主教对话，得知拉斯干德在准备仪式 → 清怪前进 → 与雷拉尔对话（他感觉力量不对，继续）→ 清沿途怪 → 与萨雷克甘德对话 → 巴格出现追问雷拉尔在哪 → 清 Heart Hunter → 再与巴格对话 → 清萨满 → 再找巴格 → 白猫出现传送大家出去 → 与雷拉尔对话，跟着猫进传送门 → 外面找雷拉尔领奖。   奖励：神圣猫咪胡须×20、冰封之城声望 90。</div></div><div class=\"q-step\"><span class=\"q-num\">20</span><div class=\"q-txt\">回冰封之城（<code>icas_in 227/260</code>）找雷拉尔；讨论白猫可能是耶梦加得，雷文提议去猫出没的地方再找。</div></div></div>"},{"id":"q-ep20-06","num":"06","title":"五、寻找白猫：冰漂地带 → 树枝巢","steps":4,"html":"<div class=\"q-steps\"><div class=\"q-step\"><span class=\"q-num\">21</span><div class=\"q-txt\">到城门外（<code>icecastle 140/197</code>）找潜水白鹰，他要特殊食物：击杀冰甘古×5并收集<strong>冰冻虫壳×3</strong>、击杀亮闪闪海带×5并取得<strong>亮闪闪海带茎×3</strong>；交给他后会被传去安全区，再对话后出发找猫。   奖励：神圣猫咪胡须×15、冰封之城声望 60（分两段交付）。</div></div><div class=\"q-step\"><span class=\"q-num\">22</span><div class=\"q-txt\">沿路线到（<code>jor_twice 238/323</code>）找雷文，能感受到耶梦加得的力量；再到（<code>jor_twice 159/239</code>）找雷文，决定赶在 Rgan 前找到猫。</div></div><div class=\"q-step\"><span class=\"q-num\">23</span><div class=\"q-txt\">雷文消失后与雷拉尔对话，开启个人副本<strong>树枝巢</strong>：进城堡找雷拉尔 → 跟走清怪 → 到尽头见到猫 → 与雷文对话到结束 → 被带出副本。   奖励：神圣猫咪胡须×10、冰封之城声望 70。</div></div><div class=\"q-step\"><span class=\"q-num\">24</span><div class=\"q-txt\">与奥蕾莉对话，<strong>雷基提议把耶梦加得叫作 Nyar（尼尔）</strong>；被传回主地图后，清掉<strong>精英 Rgan 术士×5</strong>，到（<code>jor_twice 157/237</code>）找奥蕾莉。   奖励：神圣猫咪胡须×20、冰封之城声望 90。</div></div></div>"},{"id":"q-ep20-07","num":"07","title":"六、谣言与蛇神神殿深处","steps":6,"html":"<div class=\"q-steps\"><div class=\"q-step\"><span class=\"q-num\">25</span><div class=\"q-txt\">从左下角（<code>jor_twice 43/55</code>）出图；变身为 Rgan，在入口找雷拉尔。</div></div><div class=\"q-step\"><span class=\"q-num\">26</span><div class=\"q-txt\">收集 3 条 Rgan 谣言： 收集完到（<code>jor_maze 148/28</code>）找米里亚姆 → 与马蓝交换情报 → 继续深入。 奖励：神圣猫咪胡须×10、冰封之城声望 40。<ul class=\"q-sub\"><li>Hotonrokengand：<code>jor_maze 45/241</code></li><li>Naaryugand：<code>jor_maze 154/235</code></li><li>Hanawungand：<code>jor_maze 277/184</code></li></ul></div></div><div class=\"q-step\"><span class=\"q-num\">27</span><div class=\"q-txt\">走到迷宫底部（<code>jor_maze 198/44</code>）找米里亚姆，被传去安全区 → 对话至白猫出现，Rgan 和拉斯干德随后赶到 → 白猫把你传走 → 与白猫对话，白猫消失后雷基出现 → 雷基建议先回冰封之城。</div></div><div class=\"q-step\"><span class=\"q-num\">28</span><div class=\"q-txt\">回城到（<code>icas_in 110/222</code>）找雷文，决定尽快处理拉斯干德。</div></div><div class=\"q-step\"><span class=\"q-num\">29</span><div class=\"q-txt\">经蛇巢（<code>jor_nest 37/266</code>）进传送门，往左上走到标记 → 与雷拉尔对话 → 搜索 3 个标记 → 到（<code>jor_sanct 140/80</code>）与标记对话（需保持 Rgan 形态）。   奖励：神圣猫咪胡须×10、冰封之城声望 40。</div></div><div class=\"q-step\"><span class=\"q-num\">30</span><div class=\"q-txt\">到最上方找 Rgan 主教，他们在向拉斯干德祈祷，Rgan 越聚越多 → 白猫出现把你传送出来 → 与白猫对话 → 跟到（<code>jor_twig 175/118</code>）找下一只白猫，发现巴格一直藏在这里，将他抓住。</div></div></div>"},{"id":"q-ep20-08","num":"08","title":"七、终章：击退拉斯干德","steps":3,"html":"<div class=\"q-steps\"><div class=\"q-step\"><span class=\"q-num\">31</span><div class=\"q-txt\">继续到（<code>jor_twig 134/155</code>）找白猫；拉斯干德出现，想吞噬白猫力量，白猫把他拉进独立空间；与奥蕾莉对话，开启个人副本。</div></div><div class=\"q-step\"><span class=\"q-num\">32</span><div class=\"q-txt\">副本内：与奥蕾莉、拉斯干德对话后开战 → 击败拉斯干德 → 与奥蕾莉领奖「腐坏的伊米尔心脏碎片×1」→ 再对话出本。</div></div><div class=\"q-step\"><span class=\"q-num\">33</span><div class=\"q-txt\">被传回冰封之城；到（<code>icas_in2 248/112</code>）找<strong>沃金德</strong>收尾：巴格仍认为自己造出了「神」，雷基把他押回施瓦茨瓦尔特，马蓝、米里亚姆把伊米尔心脏碎片带回拉赫，雷文、奥蕾莉协助 Nyar 恢复封印，沃金德继续追剿残余 Rgan。   <strong>EP20 主线完成。</strong></div></div></div>"},{"id":"q-ep20-09","num":"09","title":"八、实用提醒与日常","steps":0,"html":"<ul class=\"q-ul\"><li><strong>变身不能断</strong>：EP20 后半在蛇巢、蛇神神殿、迷宫多处都要求保持 Rgan 形态；断变身会被传回入口，提前备好 3～5 张蠕虫变身卷轴。</li><li><strong>存点</strong>：冰封之城旅馆屋顶的白鹰可以存点，冰封之城要塞前不能 Memo；进副本前先确认集合和存点。</li><li><strong>每日任务</strong>：冰封之城「今日暗号」、蛇巢每日、各神殿日常都会给神圣猫咪胡须和声望。</li><li><strong>记忆迷宫「不死者无力化」</strong>：入口在世界树树枝「小小枝巢」（<code>jor_twig 114/147</code>），Lv215+，需完成 EP20 主线「不死者」。</li><li><strong>神圣猫咪胡须</strong>：主线和支线给的货币，在冰封之城内部（<code>icas_in 170/65</code>）可换冰晶饰品、通行附魔或白猫联盟商店；EP20 新增冰晶防具兑换 NPC 毕毕灵，100 个胡须换一件。</li></ul>"}],"totalSteps":33,"totalChapters":9}};
+
+/* ===== ro: pages/future/future_data.js ===== */
+/* ===== 台服未来视：国服 / 台服版本对照数据 ===== */
+const FUTURE_DATA = {
+  updated: '2027-01-02',
+  cnNow: '260 级 / EP20 + 时间庭园',
+  twNow: '275 级 / EP21 耶斯卡夫 + CH1 零号细胞',
+  nextStop: 'Lv275（15 个新技能）→ EP21（14 个新技能 + 黯淡冰晶技能附魔）',
+  etaNote: '国服 EP21 尚无官方日期；按国服近三年压缩节奏推算，2027 年中概率最高，属推算。',
+
+  stats: [
+    { k: 'EP17.2 公测滞后', v: '1123 天', s: '36.9 个月' },
+    { k: 'EP20 滞后', v: '630 天', s: '20.7 个月' },
+    { k: '滞后缩短', v: '493 天', s: 'EP17.2 → EP20' },
+    { k: '国服版本间隔', v: '354→266→217 天', s: 'EP18→19→20' }
+  ],
+
+  compare: [
+    { ver: 'EP17.1', tw: '2020-03-17', cn: '未单独开放', lag: '—', state: 'skip', note: '国服从 EP17.2 起步' },
+    { ver: 'EP17.2', tw: '2021-06-01', cn: '2024-06-28', lag: '1123 天 / 36.9 个月', state: 'live', note: '国服公测起点，四转同步' },
+    { ver: 'EP17.3', tw: '2022-03-22', cn: '未单独开放', lag: '—', state: 'skip', note: '未单列，按合并版本处理' },
+    { ver: 'EP18', tw: '2023-01-17', cn: '2025-06-17', lag: '882 天 / 29.0 个月', state: 'live', note: '祈祷的方向' },
+    { ver: 'EP18.1', tw: '2023-10-12', cn: '2025-12-16', lag: '796 天 / 26.1 个月', state: 'live', note: '扩充职业二次上位' },
+    { ver: 'EP19', tw: '2024-05-02', cn: '2026-03-10', lag: '677 天 / 22.2 个月', state: 'live', note: '雪花之地 伊斯加尔特' },
+    { ver: 'EP20', tw: '2025-01-21', cn: '2026-10-13', lag: '630 天 / 20.7 个月', state: 'live', note: '不死者' },
+    { ver: '时间庭园', tw: '2025-06-16', cn: '2026-12-22', lag: '554 天 / 18.2 个月', state: 'live', note: '250+ 区域 / 烈焰湖 / 生命殿堂' },
+    { ver: 'EP21 前篇', tw: '2025-12-22', cn: '未上线', lag: '—', state: 'next', note: '英雄的时代' },
+    { ver: 'Lv275', tw: '2026-02-03', cn: '未上线', lag: '—', state: 'next', note: '15 个新职业技能' },
+    { ver: 'EP21 完整', tw: '2026-03-31', cn: '未上线', lag: '—', state: 'next', note: '耶斯卡夫 + 14 个新技能' },
+    { ver: 'CH1 零号细胞', tw: '2026-12-15', cn: '未上线', lag: '—', state: 'next', note: '260+ 主线 / 新副本 / 装备线' }
+  ],
+
+  focus: [
+    {
+      key: 'skill', tag: '技能', title: '技能改动 / 改版',
+      lines: [
+        '国服 260：全职业技能平衡，承接台服 2025-11-03 大改方向',
+        '台服 Lv275：追加 15 个技能；夜行使拿到狂野射击、午夜殒落',
+        '台服 EP21：追加 14 个技能 + 黯淡冰晶 8 个技能附魔（午夜殒落 +30%）',
+        'KRO 285：全职业再调整；夜行使 Hidden Card 拉到 250%、新增瞬移'
+      ]
+    },
+    {
+      key: 'story', tag: '主线', title: '新主线',
+      lines: [
+        '国服已走完：EP18 祈祷的方向 → EP19 雪花之地 → EP20 不死者 → 时间庭园',
+        '台服前方：EP21 英雄的时代 → 耶斯卡夫 → CH1 废弃研究所 零号细胞',
+        '国服 EP21 尚无官方日期，按节奏推算在 2027 年中附近'
+      ]
+    },
+    {
+      key: 'dungeon', tag: '副本', title: '新副本',
+      lines: [
+        '国服：EP18 欺瞒别墅 → EP19 破坏飞空艇作战 / 巴格的研究室',
+        '国服：EP20 将不死者无力化 / 粘稠之海 → 时间庭园 烈焰湖 / 生命殿堂',
+        '台服前方：EP21 最终决战（超困难试炼）→ CH1 零号细胞四难度'
+      ]
+    },
+    {
+      key: 'gear', tag: '装备', title: '新装备',
+      lines: [
+        'EP19 雪花防具 / 冰晶武器 → EP20 冰晶防具 / 冰晶盾牌 + 黯淡冰晶武器',
+        '时间庭园：生命循环战靴、时间次元饰品线',
+        '台服 EP21：耶斯卡夫冠 / 耶斯卡夫防具升级线；CH1：武器随机属性 + 时间次元 / 边界符文冠冕'
+      ]
+    }
+  ],
+
+  events: [
+    /* ===== 国服进度线（含台服对照） ===== */
+    {
+      group: 'cn', date: '2026-12-22', server: 'cn', ver: '时间庭园',
+      title: '时间庭园：被遗忘的时间 + 烈焰湖 + 生命殿堂',
+      tags: ['副本', '装备', '技能'], types: ['dungeon', 'gear', 'skill'],
+      lead: '国服 12 月 22 日上线，250 级以上区域；一般地图 2 张、每日副本 1 个、挑战副本 1 个，并接入生命循环 / 时间次元装备线。',
+      points: [
+        '一般地图「被遗忘的时间」第 1 / 2 区；每日副本「烈焰湖」；挑战副本「生命殿堂」每周 1 次。',
+        '旧副本追加「遗物」系统；同时把「想念你」「宝贝请来这里」「爸妈我想念你」「当我们同在一起」等技能限制为副本内不可使用。',
+        '装备线：生命循环战靴、时间次元戒指等；具体商店与兑换以国服游戏内为准。'
+      ],
+      source: ['https://ro.zhaouc.com/news/gg/14278.html', 'https://ro.gnjoy.com.tw/notice/Guide_View?id=217570']
+    },
+    {
+      group: 'cn', date: '2026-10-13', server: 'cn', ver: 'EP20',
+      title: 'EP20 不死者：冰晶防具、冰晶盾牌与黯淡冰晶武器',
+      tags: ['主线', '副本', '装备'], types: ['story', 'dungeon', 'gear'],
+      lead: '国服 EP20 主线「不死者」上线，开放霸肋门德生物圈深层 1 楼与新的 EP20 副本线，装备进入冰晶 / 黯淡冰晶阶段。',
+      points: [
+        '新主线「不死者」；新副本「将不死者无力化」「粘稠之海」。',
+        '冰晶防具线，包含冰晶盾牌[1]；冰晶盾牌可在冰封之城内部找 EP20 附魔 NPC 做指定附魔（台服译名「畢畢靈」）。',
+        '黯淡冰晶武器线：后续 EP21 会追加雪花魔力技能附魔；国服目前先拿到武器本体。'
+      ],
+      source: ['https://ro.zhaouc.com/news/gg/wap_14055.html', 'https://ro.zhaouc.com/event/ep20/index01.html', 'https://ro.gnjoy.com.tw/notice/Notice_View?id=218293']
+    },
+    {
+      group: 'cn', date: '2026-07-21', server: 'cn', ver: 'Lv260',
+      title: '260 级开放 + 全职业技能平衡',
+      tags: ['技能', '装备'], types: ['skill', 'gear'],
+      lead: '国服 7 月 21 日开放 260 级，并做全职业技能平衡；这轮对应台服 2025-11-03 的四转 / 扩充次上位技能大改方向，具体数值以国服技能栏为准。',
+      points: [
+        '等级上限 260；新增高等级地图「魔力扭曲平原」「妙勒尼地下密穴」。',
+        '全职业技能平衡：台服同轮大改里，龙爵死侍武器 2500%→4850%、帝国盾牌投掷 14900%→17500%、夜行使 5 个主力技能 AP 回复 1→2 等。',
+        '新增 LT 改造：机械铝合金改造靴-LT、月之护符-LT 等；开放善恶冠冕 / 善恶战靴系列附魔。'
+      ],
+      source: ['https://ro.zhaouc.com/news/gg/wap_13825.html', 'https://ro.gnjoy.com.tw/notice/Guide_View?id=217959']
+    },
+    {
+      group: 'cn', date: '2026-05-19', server: 'cn', ver: '生物圈',
+      title: '霸肋门德生物圈开放 + 幻想丛书副本',
+      tags: ['副本', '装备', '系统'], types: ['dungeon', 'gear', 'system'],
+      lead: '国服 5 月 19 日开放「霸肋门德生物圈」挑战与「幻想丛书」副本，并下调四转 / 二次上位扩充经验。',
+      points: [
+        '「霸肋门德生物圈」开放挑战；「幻想丛书」开放副本。',
+        '装备无阶级升 D、D 升 C 的最低精炼等级要求降低，降低升阶门槛。',
+        '四转、二次上位扩充所需经验部分下调。'
+      ],
+      source: ['https://ro.zhaouc.com/news/gg/wap_13602.html']
+    },
+    {
+      group: 'cn', date: '2026-03-10', server: 'cn', ver: 'EP19',
+      title: 'EP19 雪花之地 伊斯加尔特：雪花防具与冰晶武器',
+      tags: ['主线', '副本', '装备'], types: ['story', 'dungeon', 'gear'],
+      lead: '国服 3 月 10 日进入雪花之地，开放新城镇、伊斯加尔特主线与雪花 / 冰晶装备体系。',
+      points: [
+        '新主线「雪花之地 伊斯加尔特」；新地图与冰封之城。',
+        'EP19 副本：破坏飞空艇作战、巴格的研究室。',
+        '装备：雪花防具、冰晶武器；后续在 EP20 继续接入冰晶防具与黯淡冰晶武器。'
+      ],
+      source: ['https://ro.zhaouc.com/news/gg/wap_13419.html', 'https://ro.gnjoy.com.tw/notice/Guide_View?id=216753']
+    },
+    {
+      group: 'cn', date: '2025-12-16', server: 'cn', ver: 'EP18.1',
+      title: '扩充职业二次上位：星帝、猎灵士、影狼&胧、反叛者等',
+      tags: ['技能', '职业'], types: ['skill'],
+      lead: '国服 12 月 16 日开放扩充职业二次上位；对应台服 EP18.1「扩充职业全面进化」。',
+      points: [
+        '开放星帝、猎灵士、影狼&胧、反叛者、超级初心者-突破、召唤师扩展职业二次上位。',
+        '反叛者 → 夜行使正式进入国服；这是后续讨论榴弹流、螺旋射击、午夜殒落的职业技能基础。'
+      ],
+      source: ['https://ro.zhaouc.com/news/gg/wap_13213.html', 'https://www.roidv.com/eplist']
+    },
+    {
+      group: 'cn', date: '2025-11-03', server: 'tw', ver: '技能大改',
+      title: '台服 2025 四转 / 扩充次上位技能调整',
+      tags: ['技能', '台服'], types: ['skill'],
+      lead: '台服 11 月 3 日做了一轮全职业大改，重点不是新增技能，而是把大量四转技能倍率、冷却、AP 回复和不可驱散状态重做。',
+      points: [
+        '龙爵：死侍武器 2500%→4850%、攻击次数 2→3；风暴斩击 2200%→4050%；狂暴粉碎 8350%→20000%。',
+        '帝国圣卫军：盾牌投掷 14900%→17500%；瞬间斩击 1600%→2200%；圣十字雨 3200%→4500%（抗性圣盾 6500%）。',
+        '夜行使：夜里的警惕、独一枪弹、螺旋射击、梅格竞直击、旷野之火 5 个技能 AP 回复 1→2；王牌出手改为不可被魔法效果解除 / 解除效果消除。'
+      ],
+      source: ['https://ro.gnjoy.com.tw/notice/Guide_View?id=217959']
+    },
+    {
+      group: 'cn', date: '2025-06-17', server: 'cn', ver: 'EP18',
+      title: 'EP18 祈祷的方向：霸肋门德大宅线',
+      tags: ['主线', '副本', '装备'], types: ['story', 'dungeon', 'gear'],
+      lead: '国服 6 月 17 日上线 EP18「祈祷的方向」，接上霸肋门德大宅故事与后续生物圈装备线。',
+      points: [
+        '新主线「祈祷的方向」；EP18 副本「欺瞒别墅」。',
+        '霸肋门德大宅 / 霸肋门德装备线；后续在 2026-05-19 接生物圈挑战与幻想丛书。'
+      ],
+      source: ['https://ro.zhaouc.com/news/gg/wap_12772.html']
+    },
+    {
+      group: 'cn', date: '2024-06-28', server: 'cn', ver: '公测',
+      title: '国服公测：直接从 EP17.2 起步，四转同步',
+      tags: ['技能', '主线', '装备'], types: ['skill', 'story', 'gear'],
+      lead: '国服 2024 年 6 月 28 日公测，直接开放 EP17.2 并同步四转；没有单独走 EP17.1 / EP17.3。',
+      points: [
+        '台服 EP17.2 是 2021-06-01，国服公测晚了 1123 天（36.9 个月）。',
+        '四转职业同步开放；EP17.2 线包含全自动装备体系。',
+        '这条起点决定了后面国服一直以“跳版本 + 压缩间隔”的方式追赶台服。'
+      ],
+      source: ['https://ro.zhaouc.com/news/hd/11860.html', 'https://www.roidv.com/eplist']
+    },
+
+    /* ===== 台服前方 / 国服未到 ===== */
+    {
+      group: 'next', date: '2025-12-22', server: 'tw', ver: 'EP21 前篇',
+      title: 'EP21 英雄的时代（前篇）',
+      tags: ['主线'], types: ['story'],
+      lead: '台服 2025 年 12 月 22 日先开 EP21 前篇「英雄的时代」，2026 年 3 月 31 日再接「耶斯卡夫」后篇。',
+      points: [
+        '主线进入「英雄的时代」；这是国服 EP20 之后的下一条主线。',
+        '国服尚未上线 EP21，前篇与后篇大概率会按国服节奏合并或紧接开放。'
+      ],
+      source: ['https://ro.gnjoy.com.tw/notice/Guide_View?id=218140']
+    },
+    {
+      group: 'next', date: '2026-02-03', server: 'tw', ver: 'Lv275',
+      title: 'Lv275：台服追加 15 个新职业技能',
+      tags: ['技能', '等级'], types: ['skill'],
+      lead: '台服 2026 年 2 月 3 日开放 275 级并追加 15 个新职业技能；这是国服 260 之后最直接的一批技能补强。',
+      points: [
+        '夜行使拿到两个新技能：狂野射击（手枪 / 步枪，7 连击，可暴击）与午夜殒落（霰弹 / 转管 / 榴弹，3 连击，无视 DEF，每 1 CON +5%，在 Hidden Card 状态下更高）。',
+        '午夜殒落直接补齐榴弹流的无视防御主输出；狂野射击另开手枪 / 步枪路线。',
+        '国服在 260 之后，先遇到的就是这批 275 技能；具体开放顺序以国服公告为准。'
+      ],
+      source: ['https://app.mycard520.com.tw/news-%E3%80%8Aro%E4%BB%99%E5%A2%83%E5%82%B3%E8%AA%AAonline%E3%80%8B%E6%96%B0%E5%B9%B4%E6%B4%BB%E5%8B%95%E3%80%8E%E9%A6%AC%E3%80%8F%E4%B8%8A%E9%96%8B%E8%B7%91%EF%BC%81/', 'https://ragnarokonline.gungho.jp/news/information/baselv275update-pre.html']
+    },
+    {
+      group: 'next', date: '2026-03-31', server: 'tw', ver: 'EP21',
+      title: 'EP21 英雄的时代-耶斯卡夫：14 个新技能 + 8 个技能附魔',
+      tags: ['技能', '主线', '副本', '装备'], types: ['skill', 'story', 'dungeon', 'gear'],
+      lead: '台服 2026 年 3 月 31 日开放 EP21 完整版「耶斯卡夫」，同时追加 14 个职业技能、黯淡冰晶武器技能附魔、耶斯卡夫新装备与超困难试炼。',
+      points: [
+        '14 个新技能：卢恩龙爵 神龙贯刺；帝国圣卫军 霸权震域；深渊追迹者 深渊之焰；禁咒魔导士 能量转换；元素支配者 心灵波流；枢机主教 神圣花雨；圣裁者 烈焰爆弹；风鹰狩猎者 狂野疾行；天帝 天气神阳 / 天气神月 / 天星地行；终极初学者 征服危机；魂灵师 铁虎乱舞 / 玄鹿灵力释放。',
+        '黯淡冰晶武器新增雪花魔力：神龙贯刺、能量轰炸、追袭射击、午夜殒落、光辉刺击、神秘粉末、深渊之焰、天气神阳。夜行使的午夜殒落按 +11 精炼为伤害 +30%。',
+        '新主线「英雄的时代-耶斯卡夫」；新副本「最终决战（超困难试炼）」，Lv250+；新装备：耶斯卡夫冠、耶斯卡夫系列防具（凯渥宝乐格升级线）；新遗物「巨蛇的遗物」。',
+        '注意：追袭射击 / 追迹突击属于深渊追迹者，不是夜行使，不能算进反叛者榴弹流。'
+      ],
+      source: ['https://ro.gnjoy.com.tw/notice/Notice_View?id=218293', 'https://ro.gnjoy.com.tw/notice/Notice_View?id=218159', 'https://ro.gnjoy.com.tw/notice/Guide_View?id=218297']
+    },
+    {
+      group: 'next', date: '2026-08-19', server: 'kr', ver: 'Lv285',
+      title: 'KRO 285 级：全职业新技能 / 再调整（更后面）',
+      tags: ['技能', '远期'], types: ['skill'],
+      lead: 'KRO 2026 年 8 月 19 日更新 285 级，19 个职业追加新技能并做全职业调整；台服与国服都还没走到这一步。',
+      points: [
+        '夜行使新增「战术重新定位」：在集中瞄准状态下消耗瞄准计数，瞬移到指定位置。',
+        '夜行使 Hidden Card：远距离物理伤害 110%～200% → 115%～250%，持续时间 60 秒 → 120 秒，且不会被解除效果驱散。',
+        '这不是台服 EP21 的内容，属于 285 线；国服时间会更晚，先按“远期”看待。'
+      ],
+      source: ['https://ragnarokonline.gungho.jp/special/baselv285-update/', 'https://www.gnjoy.com.tw/posts/note/KRO-2026Q3_2-218808']
+    },
+    {
+      group: 'next', date: '2026-12-15', server: 'tw', ver: 'CH1 零号细胞',
+      title: 'CH1 废弃研究所：零号细胞',
+      tags: ['主线', '副本', '装备'], types: ['story', 'dungeon', 'gear'],
+      lead: '台服 2026 年 12 月 15 日开放 CH1「废弃研究所：零号细胞」，260+ 新主线、四档新副本与武器随机属性 / 冠冕附魔线；这一版没有新的职业技能。',
+      points: [
+        '新主线「废弃研究所：零号细胞」，Lv260+；新副本：零号细胞 洛克斯 / 诺克斯（Lv260）、零号细胞 比塔 / 亚克（Lv270）。',
+        '新装备线：时间次元符文冠冕、边界符文冠冕；追加符文冠冕附魔。',
+        '武器随机附加能力：魔法 / 物理系列单、双手武器，至少 2 条、几率追加第 3 条随机能力；这是强化旧武器的系统，不是新职业改版。'
+      ],
+      source: ['https://ro.gnjoy.com.tw/notice/Notice_View?id=219764']
+    }
+  ]
+};
+
+/* ===== ro: pages/future/future.js ===== */
+/* ===== 台服未来视：版本对照 + 技能/主线/副本/装备时间线 ===== */
+(function(){
+  const root=document.getElementById('futureBody');
+  if(!root || typeof FUTURE_DATA==='undefined' || !FUTURE_DATA) return;
+
+  const esc=function(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
+  const TAG_CLASS={'技能':'skill','职业':'skill','主线':'story','副本':'dungeon','装备':'gear','系统':'system','台服':'tw','等级':'system','远期':'future'};
+  const SERVER={'cn':'国服','tw':'台服','kr':'KRO'};
+  const STATE={'live':'已上线','next':'国服未到','skip':'跳过'};
+  const FILTERS=[['all','全部'],['skill','技能'],['story','主线'],['dungeon','副本'],['gear','装备']];
+  let curFilter='all';
+
+  function tagHtml(tags){
+    return (tags||[]).map(function(t){
+      return '<span class="fut-tag t-'+(TAG_CLASS[t]||'system')+'">'+esc(t)+'</span>';
+    }).join('');
+  }
+
+  function sources(list){
+    if(!list || !list.length) return '';
+    return '<div class="fut-src">来源：'+list.map(function(u,i){
+      let label='官方公告';
+      try{ label=new URL(u).hostname.replace(/^www\./,''); }catch(e){}
+      return '<a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(label)+'</a>';
+    }).join(' · ')+'</div>';
+  }
+
+  function statHtml(){
+    return '<div class="fut-stats">'+FUTURE_DATA.stats.map(function(x){
+      return '<div class="fut-stat"><span>'+esc(x.k)+'</span><b>'+esc(x.v)+'</b><i>'+esc(x.s)+'</i></div>';
+    }).join('')+'</div>';
+  }
+
+  function compareHtml(){
+    let h='<div class="fut-cmp-wrap"><table class="fut-cmp"><thead><tr>'+
+      '<th>版本 / 内容</th><th>台服</th><th>国服</th><th>国服滞后</th><th>状态 / 备注</th></tr></thead><tbody>';
+    (FUTURE_DATA.compare||[]).forEach(function(r){
+      h+='<tr class="st-'+esc(r.state)+'">'+
+        '<td class="ver">'+esc(r.ver)+'</td>'+
+        '<td>'+esc(r.tw)+'</td>'+
+        '<td>'+esc(r.cn)+'</td>'+
+        '<td class="lag">'+esc(r.lag)+'</td>'+
+        '<td><span class="fut-pill p-'+esc(r.state)+'">'+esc(STATE[r.state]||'')+'</span> '+esc(r.note)+'</td>'+
+      '</tr>';
+    });
+    h+='</tbody></table></div>';
+    return h;
+  }
+
+  function focusHtml(){
+    return '<div class="fut-focus-grid">'+(FUTURE_DATA.focus||[]).map(function(f){
+      return '<div class="fut-focus f-'+esc(f.key)+'">'+
+        '<div class="fut-focus-h"><span class="fut-focus-tag">'+esc(f.tag)+'</span><b>'+esc(f.title)+'</b></div>'+
+        '<ul>'+(f.lines||[]).map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('')+'</ul>'+
+      '</div>';
+    }).join('')+'</div>';
+  }
+
+  function filterHtml(){
+    const counts={all:FUTURE_DATA.events.length};
+    FUTURE_DATA.events.forEach(function(e){ (e.types||[]).forEach(function(t){ counts[t]=(counts[t]||0)+1; }); });
+    return '<div class="fut-filter" id="futureFilter">'+FILTERS.map(function(f){
+      return '<button type="button" data-ff="'+f[0]+'" class="'+(f[0]===curFilter?'on':'')+'">'+f[1]+' <em>'+(counts[f[0]]||0)+'</em></button>';
+    }).join('')+'</div>';
+  }
+
+  function eventHtml(e){
+    const t=(e.types||[])[0]||'system';
+    let h='<article class="fut-ev ev-'+esc(t)+'" data-types="'+esc((e.types||[]).join(' '))+'" data-server="'+esc(e.server)+'">';
+    h+='<div class="fut-ev-top">'+
+      '<span class="fut-date">'+esc(e.date)+'</span>'+
+      '<span class="fut-server s-'+esc(e.server)+'">'+esc(SERVER[e.server]||'')+'</span>'+
+      '<span class="fut-ver">'+esc(e.ver)+'</span>'+
+      '<span class="fut-tags">'+tagHtml(e.tags)+'</span>'+
+    '</div>';
+    h+='<h3>'+esc(e.title)+'</h3>';
+    if(e.lead) h+='<p class="fut-lead">'+esc(e.lead)+'</p>';
+    if(e.points&&e.points.length) h+='<ul class="fut-points">'+e.points.map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('')+'</ul>';
+    h+=sources(e.source);
+    h+='</article>';
+    return h;
+  }
+
+  function eventsHtml(){
+    const cn=FUTURE_DATA.events.filter(function(e){ return e.group==='cn'; });
+    const next=FUTURE_DATA.events.filter(function(e){ return e.group==='next'; });
+    let h='';
+    h+='<section class="fut-sec"><div class="fut-sec-h"><h2>国服已经走过</h2><span>公测 → 260 / EP20 + 时间庭园</span></div>'+cn.map(eventHtml).join('')+'<div class="fut-empty" data-empty="cn">当前筛选下没有国服事件。</div></section>';
+    h+='<section class="fut-sec"><div class="fut-sec-h"><h2>台服已经走到，国服还没到</h2><span>按台服顺序预览；日期为台服 / KRO 上线日</span></div>'+next.map(eventHtml).join('')+'<div class="fut-empty" data-empty="next">当前筛选下没有前瞻事件。</div></section>';
+    return h;
+  }
+
+  function applyFilter(){
+    const rows=[].slice.call(root.querySelectorAll('.fut-ev'));
+    const vis={cn:0,next:0};
+    rows.forEach(function(el){
+      const ok=curFilter==='all' || (el.dataset.types||'').split(/\s+/).indexOf(curFilter)>=0;
+      el.style.display=ok?'':'none';
+      if(ok) vis[el.closest('.fut-sec').querySelector('[data-empty]').dataset.empty]++;
+    });
+    root.querySelectorAll('[data-empty]').forEach(function(el){
+      el.style.display=vis[el.dataset.empty]?'none':'block';
+    });
+    root.querySelectorAll('#futureFilter button').forEach(function(b){
+      b.classList.toggle('on', b.dataset.ff===curFilter);
+    });
+  }
+
+  let h='';
+  h+='<div class="fut-hero">';
+  h+='<div class="fut-hero-k">RO · 台服未来视</div>';
+  h+='<div class="fut-hero-title">国服走到哪，台服已经走到哪</div>';
+  h+='<p class="fut-hero-sub">国服技能改动 / 台服技能改版 / 新主线 / 新副本 / 新装备，按时间线排在一起；技能、主线、副本、装备四类用颜色直接标亮。</p>';
+  h+='<div class="fut-now">'+
+      '<div><span>国服现在</span><b>'+esc(FUTURE_DATA.cnNow)+'</b></div>'+
+      '<div><span>台服现在</span><b>'+esc(FUTURE_DATA.twNow)+'</b></div>'+
+      '<div><span>下一站</span><b>'+esc(FUTURE_DATA.nextStop)+'</b></div>'+
+    '</div>';
+  h+=statHtml();
+  h+='<p class="fut-eta">'+esc(FUTURE_DATA.etaNote)+' · 数据更新 '+esc(FUTURE_DATA.updated)+'</p>';
+  h+='</div>';
+
+  h+='<h2 class="sec2 fut-h2">国服 / 台服版本对应</h2>';
+  h+='<p class="fut-note">从 2024-06-28 公测算起：国服跳过 EP17.1 / 17.3，直接从 EP17.2 起步；之后每个大版本滞后从 1123 天压到 630 天。</p>';
+  h+=compareHtml();
+
+  h+='<h2 class="sec2 fut-h2">重点高亮</h2>';
+  h+=focusHtml();
+
+  h+='<h2 class="sec2 fut-h2">版本时间线</h2>';
+  h+=filterHtml();
+  h+=eventsHtml();
+
+  root.innerHTML=h;
+
+  const fEl=document.getElementById('futureFilter');
+  if(fEl) fEl.addEventListener('click',function(ev){
+    const b=ev.target.closest('button[data-ff]'); if(!b) return;
+    curFilter=b.dataset.ff; applyFilter();
+  });
+  applyFilter();
+})();
 
 /* ===== ro: pages/quests/quests.js ===== */
 /* ===== 任务：主线任务文字版（EP18 / EP19 / EP20）+ EP19 支线 / 日常 ===== */
