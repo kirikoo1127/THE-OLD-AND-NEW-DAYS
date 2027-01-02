@@ -5133,6 +5133,9 @@ const PETS=[{"id":"9001","cat":"non","name":"波利","auto":false,"evolvable":tr
   let outSort='def';
   try{ outSort=localStorage.getItem(SORTKEY)||'def'; }catch(e){ outSort='def'; }
   if(['def','per-desc','per-asc','map-exp'].indexOf(outSort)<0) outSort='def';
+  const UNDONEKEY='ro_plan_only_undone_v1';
+  let onlyUndone=false;
+  try{ onlyUndone=localStorage.getItem(UNDONEKEY)==='1'; }catch(e){ onlyUndone=false; }
   function sortRows(list){
     const a=list.slice();
     if(outSort==='def') return a;
@@ -5170,36 +5173,41 @@ const PETS=[{"id":"9001","cat":"non","name":"波利","auto":false,"evolvable":tr
       return;
     }
 
+    const baseRows=onlyUndone?allRows.filter(function(r){return !doneSet[r.k];}):allRows;
     /* 已选任务按主地图标签汇总，用于筛选下拉 */
     const maps=[], mc={};
-    allRows.forEach(function(r){
+    baseRows.forEach(function(r){
       const m=r.map||'其他';
       if(!mc[m]){ mc[m]=0; maps.push(m); }
       mc[m]++;
     });
     maps.sort(function(a,b){
-      const ta=Math.min.apply(null,allRows.filter(function(r){return (r.map||'其他')===a;}).map(function(r){return r.tier;}));
-      const tb=Math.min.apply(null,allRows.filter(function(r){return (r.map||'其他')===b;}).map(function(r){return r.tier;}));
+      const ta=Math.min.apply(null,baseRows.filter(function(r){return (r.map||'其他')===a;}).map(function(r){return r.tier;}));
+      const tb=Math.min.apply(null,baseRows.filter(function(r){return (r.map||'其他')===b;}).map(function(r){return r.tier;}));
       return ta-tb;
     });
     if(outMap!=='all' && !mc[outMap]) outMap='all';
-    const rows = sortRows(outMap==='all' ? allRows : allRows.filter(function(r){ return (r.map||'其他')===outMap; }));
+    const rows = sortRows(outMap==='all' ? baseRows : baseRows.filter(function(r){ return (r.map||'其他')===outMap; }));
 
     let kills=0,exp=0,jexp=0,doneN=0,expMissing=0;
     rows.forEach(function(r){ kills+=r.kills; if(r.exp==null) expMissing++; else exp+=r.exp; if(r.jexp!=null) jexp+=r.jexp; if(doneSet[r.k]) doneN++; });
     const allDone=allRows.filter(function(r){ return doneSet[r.k]; }).length;
 
+    const flags=[];
+    if(onlyUndone) flags.push('只看未完成');
+    if(outMap!=='all') flags.push('筛选「<b>'+outMap+'</b>」');
     st.innerHTML='已选 <b>'+allRows.length+'</b> 项'+(allDone?'（已完成 <b>'+allDone+'</b> 项）':'')
-      +(outMap!=='all'?' · 筛选「<b>'+outMap+'</b>」<b>'+rows.length+'</b> 项':'')
+      +(flags.length?' · '+flags.join(' · ')+' <b>'+rows.length+'</b> 项':'')
       +' · 合计击杀 <b>'+kills+'</b> 只 · Base 合计 <b>'+fmt(exp)+'</b> · Job 合计 <b>'+fmt(jexp)+'</b>'
       +(expMissing?'（<span style="color:#8a5a00">'+expMissing+' 项经验待补，未计入</span>）':'');
 
     let h='<div class="pfilter"><label for="planMap">主地图筛选</label>'
-      +'<select id="planMap"><option value="all">全部地图（'+allRows.length+'）</option>'
+      +'<select id="planMap"><option value="all">全部地图（'+baseRows.length+'）</option>'
       +maps.map(function(m){ return '<option value="'+m+'"'+(m===outMap?' selected':'')+'>'+m+'（'+mc[m]+'）</option>'; }).join('')
       +'</select>'
       +(outMap!=='all'?'<button type="button" class="bldclr" id="planMapReset" style="margin-left:4px">显示全部</button>':'')
-      +'<button type="button" class="bldclr'+((outSort==='per-desc'||outSort==='per-asc')?' on':'')+'" id="planSortBtn" style="margin-left:12px" title="点击切换：单位经验从高到低 → 从低到高 → 按档位">'
+      +'<button type="button" class="bldclr'+(onlyUndone?' on':'')+'" id="planOnlyUndone" style="margin-left:12px" title="只显示还没勾完成的任务；再次点击恢复全部">只看未完成</button>'
+      +'<button type="button" class="bldclr'+((outSort==='per-desc'||outSort==='per-asc')?' on':'')+'" id="planSortBtn" style="margin-left:4px" title="点击切换：单位经验从高到低 → 从低到高 → 按档位">'
       +(outSort==='per-desc'?'单位经验：高 → 低 ↓':outSort==='per-asc'?'单位经验：低 → 高 ↑':'按单位经验排序')
       +'</button>'
       +'<button type="button" class="bldclr'+(outSort==='map-exp'?' on':'')+'" id="planMapExpBtn" style="margin-left:4px" title="地图按经验合计从高到低，同地图内任务按经验从高到低">按地图 + 经验合计</button>'
@@ -5240,6 +5248,10 @@ const PETS=[{"id":"9001","cat":"non","name":"波利","auto":false,"evolvable":tr
         +'<div class="pdtm"><div class="tmbts"><button type="button" class="tmbtn tmbtn-sm" data-k="'+r.k+'" data-name="'+esc(r.name)+'" data-map="'+esc(r.map||'')+'" title="开始计时，结果保存在本机">▶ 计时</button><button type="button" class="tmbtn tmbtn-sm tmpsbtn" data-k="'+r.k+'" data-tm-pause="'+r.k+'" hidden>暂停</button></div><span class="tmavg" data-tmavg="'+r.k+'">暂无记录</span></div>'
         +'</td></tr>';
     });
+    if(!rows.length){
+      h+='<tr><td colspan="8" style="text-align:center;color:#7d848d;padding:18px">'
+        +(onlyUndone?'当前筛选下没有未完成任务。':'当前筛选下没有任务。')+'</td></tr>';
+    }
     out.innerHTML=h+'</tbody></table></div>';
     if(window.RoTimer) RoTimer.update();
   }
@@ -5329,6 +5341,13 @@ const PETS=[{"id":"9001","cat":"non","name":"波利","auto":false,"evolvable":tr
 
   out.addEventListener('click',function(e){
     if(e.target&&e.target.id==='planMapReset'){ outMap='all'; drawOut(); }
+    var ud=e.target&&e.target.closest?e.target.closest('#planOnlyUndone'):null;
+    if(ud){
+      onlyUndone=!onlyUndone;
+      try{ localStorage.setItem(UNDONEKEY,onlyUndone?'1':'0'); }catch(err){}
+      drawOut();
+      return;
+    }
     var b=e.target&&e.target.closest?e.target.closest('#planSortBtn'):null;
     if(b){
       outSort=outSort==='per-desc'?'per-asc':outSort==='per-asc'?'def':'per-desc';
