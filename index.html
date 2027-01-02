@@ -1419,6 +1419,53 @@ table.fut-cmp tr.st-skip td.ver:before{content:'– ';color:#a3aab4}
   .fut-ev{padding:12px 12px 11px}
   .fut-ev h3{font-size:15px}
 }
+
+/* ===== 未来视：四大板块双时间线 ===== */
+.fut-boards{display:grid;gap:14px;margin:0 0 8px}
+.fut-board{border:1px solid #dfe4ea;border-top:4px solid #64748b;border-radius:14px;padding:16px 16px 12px;background:#fff;box-shadow:0 2px 10px rgba(15,23,42,.035)}
+.fut-board.b-skill{border-top-color:#d97706}
+.fut-board.b-story{border-top-color:#4f46e5}
+.fut-board.b-dungeon{border-top-color:#15803d}
+.fut-board.b-gear{border-top-color:#be185d}
+.fut-board-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.fut-board-h b{font-size:16px;color:#162333}
+.fut-board-legend{margin-left:auto;display:inline-flex;align-items:center;gap:5px;font-size:11.5px;color:#64748b;white-space:nowrap}
+.fut-board-legend .lg{display:inline-block;width:9px;height:9px;border-radius:50%;margin-left:6px}
+.fut-board-legend .lg.live{background:#111827}
+.fut-board-legend .lg.next{background:#fff;border:2px solid #9ca3af;box-sizing:border-box}
+.fut-lanes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.fut-lane{border:1px solid #e8edf2;border-radius:11px;padding:12px 14px 4px;background:#fcfdfe}
+.fut-lane.lane-tw{background:#fafbfc}
+.fut-lane-h{display:flex;align-items:baseline;gap:8px;padding-bottom:8px;border-bottom:1px solid #eef1f4;margin-bottom:12px}
+.fut-lane-h b{font-size:13px;color:#1f2937}
+.fut-lane-h span{font-size:11px;color:#94a0ad;margin-left:auto}
+.fut-tl{position:relative;padding-left:18px;margin-left:3px}
+.fut-tl:before{content:'';position:absolute;left:4px;top:5px;bottom:12px;width:2px;background:#e5e7eb;border-radius:2px}
+.fut-tl-item{position:relative;padding:0 0 15px;color:#111827}
+.fut-tl-item:last-child{padding-bottom:8px}
+.fut-tl-item:before{content:'';position:absolute;left:-18px;top:4px;width:10px;height:10px;border-radius:50%;background:#111827;box-shadow:0 0 0 3px #fcfdfe}
+.lane-tw .fut-tl-item:before{box-shadow:0 0 0 3px #fafbfc}
+.fut-tl-item.next{color:#a0a8b2}
+.fut-tl-item.next:before{background:#fff;border:2px solid #a8b0ba;width:10px;height:10px;box-sizing:border-box}
+.fut-tl-top{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-bottom:2px}
+.fut-tl-date{font-size:11.5px;font-weight:700;font-variant-numeric:tabular-nums;color:#334155}
+.next .fut-tl-date{color:#9aa3ad}
+.fut-tl-ver{font-size:10.5px;font-weight:700;padding:1px 5px;border-radius:4px;background:#eef2f6;color:#475569}
+.next .fut-tl-ver{background:#f1f3f5;color:#9aa3ad}
+.fut-tl-badge{margin-left:auto;font-size:10.5px;line-height:1.5;padding:1px 6px;border-radius:99px;background:#e8f3ec;color:#25613c;white-space:nowrap}
+.next .fut-tl-badge{background:#f3f4f6;color:#9ca3af}
+.fut-tl-title{display:block;font-size:13.5px;line-height:1.45;font-weight:700;color:#111827}
+.next .fut-tl-title{color:#9aa3ad;font-weight:600}
+.fut-tl-desc{font-size:12px;line-height:1.65;color:#4b5563;margin-top:2px}
+.next .fut-tl-desc{color:#a5adb7}
+.fut-board-note{font-size:11.5px;line-height:1.65;color:#7b8794;margin-top:8px;padding-top:8px;border-top:1px dashed #e5eaf0}
+@media(max-width:680px){
+  .fut-lanes{grid-template-columns:1fr;gap:10px}
+  .fut-board{padding:13px 12px 10px}
+  .fut-board-legend{margin-left:0;width:100%;font-size:11px}
+  .fut-lane{padding:11px 12px 3px}
+  .fut-lane-h span{display:none}
+}
 </style>
 </head>
 <body>
@@ -9496,6 +9543,385 @@ const FUTURE_DATA = {
     }
   ],
 
+  boards: [
+  {
+    "key": "skill",
+    "tag": "技能",
+    "title": "技能改版",
+    "note": "KRO 285（2026-08-19）还有一轮全职业调整，台服与国服都未到，先按远期看。",
+    "cn": [
+      {
+        "date": "2024-06-28",
+        "ver": "EP17.2",
+        "title": "公测 · 四转同步",
+        "desc": "国服直接从 EP17.2 起步，四转职业同步开放。",
+        "state": "live"
+      },
+      {
+        "date": "2025-12-16",
+        "ver": "EP18.1",
+        "title": "扩充职业二次上位",
+        "desc": "星帝、猎灵士、影狼&胧、反叛者（夜行使）等开放。",
+        "state": "live"
+      },
+      {
+        "date": "2026-07-21",
+        "ver": "Lv260",
+        "title": "全职业技能平衡",
+        "desc": "承接台服 2025-11-03 大改方向，具体数值以国服技能栏为准。",
+        "state": "live"
+      },
+      {
+        "date": "待定",
+        "ver": "下一站",
+        "title": "Lv275 → EP21 新技能",
+        "desc": "15 个 Lv275 新技能 + 14 个 EP21 新技能；夜行使对应狂野射击、午夜殒落。",
+        "state": "next"
+      }
+    ],
+    "tw": [
+      {
+        "date": "2021-06-01",
+        "ver": "EP17.2",
+        "title": "四转开放",
+        "desc": "台服四转起点；国服已在公测同步。",
+        "state": "live"
+      },
+      {
+        "date": "2023-10-12",
+        "ver": "EP18.1",
+        "title": "扩充职业二次上位",
+        "desc": "台服扩充职业全面进化；国服已在 2025-12-16 开放。",
+        "state": "live"
+      },
+      {
+        "date": "2025-11-03",
+        "ver": "技能大改",
+        "title": "四转 / 扩充次上位技能调整",
+        "desc": "重点改倍率、冷却、AP 回复和不可驱散状态；国服 260 平衡已承接这轮方向。",
+        "state": "live"
+      },
+      {
+        "date": "2026-02-03",
+        "ver": "Lv275",
+        "title": "15 个新职业技能",
+        "desc": "夜行使拿到狂野射击与午夜殒落；国服尚未开放。",
+        "state": "next"
+      },
+      {
+        "date": "2026-03-31",
+        "ver": "EP21",
+        "title": "14 个新技能 + 8 个技能附魔",
+        "desc": "新增 14 个职业技能，黯淡冰晶追加 8 个雪花魔力技能附魔；国服尚未开放。",
+        "state": "next"
+      }
+    ]
+  },
+  {
+    "key": "story",
+    "tag": "主线",
+    "title": "新主线",
+    "note": "国服 EP21 尚无官方日期；台服已经把主线推进到 CH1 零号细胞。",
+    "cn": [
+      {
+        "date": "2024-06-28",
+        "ver": "EP17.2",
+        "title": "公测主线起点",
+        "desc": "国服从 EP17.2 起步，没有单独走 EP17.1 / EP17.3。",
+        "state": "live"
+      },
+      {
+        "date": "2025-06-17",
+        "ver": "EP18",
+        "title": "祈祷的方向",
+        "desc": "接上霸肋门德大宅线。",
+        "state": "live"
+      },
+      {
+        "date": "2026-03-10",
+        "ver": "EP19",
+        "title": "雪花之地 伊斯加尔特",
+        "desc": "开放冰封之城与雪花之地主线。",
+        "state": "live"
+      },
+      {
+        "date": "2026-10-13",
+        "ver": "EP20",
+        "title": "不死者",
+        "desc": "EP20 主线开放，并接冰晶防具 / 黯淡冰晶武器线。",
+        "state": "live"
+      },
+      {
+        "date": "2026-12-22",
+        "ver": "时间庭园",
+        "title": "250+ 新区域",
+        "desc": "被遗忘的时间、烈焰湖、生命殿堂。",
+        "state": "live"
+      },
+      {
+        "date": "待定",
+        "ver": "下一站",
+        "title": "EP21 → CH1 零号细胞",
+        "desc": "英雄的时代 → 耶斯卡夫 → 废弃研究所 零号细胞；国服尚未开放。",
+        "state": "next"
+      }
+    ],
+    "tw": [
+      {
+        "date": "2021-06-01",
+        "ver": "EP17.2",
+        "title": "主线起点",
+        "desc": "国服公测已同步。",
+        "state": "live"
+      },
+      {
+        "date": "2023-01-17",
+        "ver": "EP18",
+        "title": "祈祷的方向",
+        "desc": "国服 2025-06-17 已同步。",
+        "state": "live"
+      },
+      {
+        "date": "2024-05-02",
+        "ver": "EP19",
+        "title": "雪花之地 伊斯加尔特",
+        "desc": "国服 2026-03-10 已同步。",
+        "state": "live"
+      },
+      {
+        "date": "2025-01-21",
+        "ver": "EP20",
+        "title": "不死者",
+        "desc": "国服 2026-10-13 已同步。",
+        "state": "live"
+      },
+      {
+        "date": "2025-06-16",
+        "ver": "时间庭园",
+        "title": "250+ 新区域",
+        "desc": "国服 2026-12-22 已同步。",
+        "state": "live"
+      },
+      {
+        "date": "2025-12-22",
+        "ver": "EP21 前篇",
+        "title": "英雄的时代",
+        "desc": "国服尚未开放。",
+        "state": "next"
+      },
+      {
+        "date": "2026-03-31",
+        "ver": "EP21",
+        "title": "英雄的时代-耶斯卡夫",
+        "desc": "EP21 后篇，国服尚未开放。",
+        "state": "next"
+      },
+      {
+        "date": "2026-12-15",
+        "ver": "CH1",
+        "title": "废弃研究所 零号细胞",
+        "desc": "260+ 新主线，国服尚未开放。",
+        "state": "next"
+      }
+    ]
+  },
+  {
+    "key": "dungeon",
+    "tag": "副本",
+    "title": "新副本",
+    "note": "国服已经走到时间庭园；台服前方还压着 EP21 最终决战与 CH1 零号细胞。",
+    "cn": [
+      {
+        "date": "2025-06-17",
+        "ver": "EP18",
+        "title": "欺瞒别墅",
+        "desc": "EP18 主线副本。",
+        "state": "live"
+      },
+      {
+        "date": "2026-03-10",
+        "ver": "EP19",
+        "title": "破坏飞空艇作战 / 巴格的研究室",
+        "desc": "EP19 两个副本开放。",
+        "state": "live"
+      },
+      {
+        "date": "2026-05-19",
+        "ver": "生物圈",
+        "title": "霸肋门德生物圈 / 幻想丛书",
+        "desc": "生物圈挑战与幻想丛书副本开放。",
+        "state": "live"
+      },
+      {
+        "date": "2026-10-13",
+        "ver": "EP20",
+        "title": "将不死者无力化 / 粘稠之海",
+        "desc": "EP20 副本线开放。",
+        "state": "live"
+      },
+      {
+        "date": "2026-12-22",
+        "ver": "时间庭园",
+        "title": "烈焰湖 / 生命殿堂",
+        "desc": "每日副本烈焰湖，挑战副本生命殿堂每周 1 次。",
+        "state": "live"
+      },
+      {
+        "date": "待定",
+        "ver": "下一站",
+        "title": "EP21 最终决战 / CH1 零号细胞",
+        "desc": "EP21 超困难试炼与 CH1 四档副本；国服尚未开放。",
+        "state": "next"
+      }
+    ],
+    "tw": [
+      {
+        "date": "2023-01-17",
+        "ver": "EP18",
+        "title": "欺瞒别墅",
+        "desc": "国服 2025-06-17 已同步。",
+        "state": "live"
+      },
+      {
+        "date": "2024-05-02",
+        "ver": "EP19",
+        "title": "破坏飞空艇作战 / 巴格的研究室",
+        "desc": "国服 2026-03-10 已同步。",
+        "state": "live"
+      },
+      {
+        "date": "2025-01-21",
+        "ver": "EP20",
+        "title": "将不死者无力化 / 粘稠之海",
+        "desc": "国服 2026-10-13 已同步。",
+        "state": "live"
+      },
+      {
+        "date": "2025-06-16",
+        "ver": "时间庭园",
+        "title": "烈焰湖 / 生命殿堂",
+        "desc": "国服 2026-12-22 已同步。",
+        "state": "live"
+      },
+      {
+        "date": "2026-03-31",
+        "ver": "EP21",
+        "title": "最终决战（超困难试炼）",
+        "desc": "Lv250+；国服尚未开放。",
+        "state": "next"
+      },
+      {
+        "date": "2026-12-15",
+        "ver": "CH1",
+        "title": "零号细胞四档副本",
+        "desc": "洛克斯 / 诺克斯 Lv260、比塔 / 亚克 Lv270；国服尚未开放。",
+        "state": "next"
+      }
+    ]
+  },
+  {
+    "key": "gear",
+    "tag": "装备",
+    "title": "新装备",
+    "note": "EP19 到 EP20 的装备线国服已经接上；EP21 与 CH1 的冠冕、武器随机属性仍是未来视。",
+    "cn": [
+      {
+        "date": "2024-06-28",
+        "ver": "EP17.2",
+        "title": "全自动装备体系",
+        "desc": "公测同步 EP17.2 装备线。",
+        "state": "live"
+      },
+      {
+        "date": "2025-06-17",
+        "ver": "EP18",
+        "title": "霸肋门德装备线",
+        "desc": "EP18 装备起步。",
+        "state": "live"
+      },
+      {
+        "date": "2026-03-10",
+        "ver": "EP19",
+        "title": "雪花防具 / 冰晶武器",
+        "desc": "进入雪花与冰晶装备阶段。",
+        "state": "live"
+      },
+      {
+        "date": "2026-10-13",
+        "ver": "EP20",
+        "title": "冰晶防具 / 冰晶盾牌 / 黯淡冰晶武器",
+        "desc": "冰晶盾牌可做 EP20 指定附魔；黯淡冰晶技能附魔留到后续版本。",
+        "state": "live"
+      },
+      {
+        "date": "2026-12-22",
+        "ver": "时间庭园",
+        "title": "生命循环战靴 / 时间次元饰品",
+        "desc": "接时间庭园装备线。",
+        "state": "live"
+      },
+      {
+        "date": "待定",
+        "ver": "下一站",
+        "title": "EP21 耶斯卡夫冠 / CH1 符文冠冕",
+        "desc": "耶斯卡夫防具升级线、时间次元 / 边界符文冠冕；国服尚未开放。",
+        "state": "next"
+      }
+    ],
+    "tw": [
+      {
+        "date": "2021-06-01",
+        "ver": "EP17.2",
+        "title": "全自动装备体系",
+        "desc": "国服公测已同步。",
+        "state": "live"
+      },
+      {
+        "date": "2023-01-17",
+        "ver": "EP18",
+        "title": "霸肋门德装备线",
+        "desc": "国服 2025-06-17 已同步。",
+        "state": "live"
+      },
+      {
+        "date": "2024-05-02",
+        "ver": "EP19",
+        "title": "雪花防具 / 冰晶武器",
+        "desc": "国服 2026-03-10 已同步。",
+        "state": "live"
+      },
+      {
+        "date": "2025-01-21",
+        "ver": "EP20",
+        "title": "冰晶防具 / 冰晶盾牌 / 黯淡冰晶武器",
+        "desc": "国服 2026-10-13 已同步。",
+        "state": "live"
+      },
+      {
+        "date": "2025-06-16",
+        "ver": "时间庭园",
+        "title": "生命循环战靴 / 时间次元饰品",
+        "desc": "国服 2026-12-22 已同步。",
+        "state": "live"
+      },
+      {
+        "date": "2026-03-31",
+        "ver": "EP21",
+        "title": "耶斯卡夫冠 / 防具升级线",
+        "desc": "黯淡冰晶同时追加 8 个技能附魔；国服尚未开放。",
+        "state": "next"
+      },
+      {
+        "date": "2026-12-15",
+        "ver": "CH1",
+        "title": "符文冠冕 / 武器随机属性",
+        "desc": "时间次元 / 边界符文冠冕；武器随机 2 条、几率第 3 条；国服尚未开放。",
+        "state": "next"
+      }
+    ]
+  }
+],
+
   events: [
     /* ===== 国服进度线（含台服对照） ===== */
     {
@@ -9719,12 +10145,42 @@ const FUTURE_DATA = {
     return h;
   }
 
-  function focusHtml(){
-    return '<div class="fut-focus-grid">'+(FUTURE_DATA.focus||[]).map(function(f){
-      return '<div class="fut-focus f-'+esc(f.key)+'">'+
-        '<div class="fut-focus-h"><span class="fut-focus-tag">'+esc(f.tag)+'</span><b>'+esc(f.title)+'</b></div>'+
-        '<ul>'+(f.lines||[]).map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('')+'</ul>'+
-      '</div>';
+  function boardItemHtml(it,lane){
+    const next=it.state==='next';
+    const badge=next?'国服未到':(lane==='cn'?'已实装':'国服已同步');
+    return '<div class="fut-tl-item '+(next?'next':'live')+'">'+
+      '<div class="fut-tl-top">'+
+        '<span class="fut-tl-date">'+esc(it.date)+'</span>'+
+        '<span class="fut-tl-ver">'+esc(it.ver)+'</span>'+
+        '<span class="fut-tl-badge">'+badge+'</span>'+
+      '</div>'+
+      '<b class="fut-tl-title">'+esc(it.title)+'</b>'+
+      (it.desc?'<div class="fut-tl-desc">'+esc(it.desc)+'</div>':'')+
+    '</div>';
+  }
+
+  function laneHtml(title,items,lane,sub){
+    return '<div class="fut-lane lane-'+lane+'">'+
+      '<div class="fut-lane-h"><b>'+title+'</b><span>'+sub+'</span></div>'+
+      '<div class="fut-tl">'+(items||[]).map(function(it){ return boardItemHtml(it,lane); }).join('')+'</div>'+
+    '</div>';
+  }
+
+  function boardsHtml(){
+    return '<div class="fut-boards">'+(FUTURE_DATA.boards||[]).map(function(b){
+      const tagCls=TAG_CLASS[b.tag]||b.key;
+      return '<section class="fut-board b-'+esc(b.key)+'" data-board="'+esc(b.key)+'">'+
+        '<div class="fut-board-h">'+
+          '<span class="fut-tag t-'+esc(tagCls)+'">'+esc(b.tag)+'</span>'+
+          '<b>'+esc(b.title)+'</b>'+
+          '<span class="fut-board-legend"><i class="lg live"></i>国服已实装 <i class="lg next"></i>国服未到</span>'+
+        '</div>'+
+        '<div class="fut-lanes">'+
+          laneHtml('国服时间线',b.cn,'cn','已实装 / 待实装')+
+          laneHtml('台服时间线',b.tw,'tw','黑=国服已同步 · 灰=国服未到')+
+        '</div>'+
+        (b.note?'<div class="fut-board-note">'+esc(b.note)+'</div>':'')+
+      '</section>';
     }).join('')+'</div>';
   }
 
@@ -9782,7 +10238,7 @@ const FUTURE_DATA = {
   h+='<div class="fut-hero">';
   h+='<div class="fut-hero-k">RO · 台服未来视</div>';
   h+='<div class="fut-hero-title">国服走到哪，台服已经走到哪</div>';
-  h+='<p class="fut-hero-sub">国服技能改动 / 台服技能改版 / 新主线 / 新副本 / 新装备，按时间线排在一起；技能、主线、副本、装备四类用颜色直接标亮。</p>';
+  h+='<p class="fut-hero-sub">技能改版、新主线、新副本、新装备四大板块，各拆成国服 / 台服双时间线；黑色=国服已实装，灰色=国服还没到。</p>';
   h+='<div class="fut-now">'+
       '<div><span>国服现在</span><b>'+esc(FUTURE_DATA.cnNow)+'</b></div>'+
       '<div><span>台服现在</span><b>'+esc(FUTURE_DATA.twNow)+'</b></div>'+
@@ -9796,8 +10252,9 @@ const FUTURE_DATA = {
   h+='<p class="fut-note">从 2024-06-28 公测算起：国服跳过 EP17.1 / 17.3，直接从 EP17.2 起步；之后每个大版本滞后从 1123 天压到 630 天。</p>';
   h+=compareHtml();
 
-  h+='<h2 class="sec2 fut-h2">重点高亮</h2>';
-  h+=focusHtml();
+  h+='<h2 class="sec2 fut-h2">四大板块时间线</h2>';
+  h+='<p class="fut-note">每个板块左边是国服时间线，右边是台服时间线；台服黑点表示国服已同步，灰点表示国服还没到。</p>';
+  h+=boardsHtml();
 
   h+='<h2 class="sec2 fut-h2">版本时间线</h2>';
   h+=filterHtml();
